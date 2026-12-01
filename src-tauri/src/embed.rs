@@ -91,6 +91,10 @@ pub fn install(app: &AppHandle, hwdec: &str) -> Result<(), String> {
             i.set_property("sub-auto", "no")?;
             i.set_property("audio-display", "no")?;
             i.set_property("sub-font", "Roboto")?;
+            if std::env::var_os("FLUXDECK_MPV_LOG").is_some() {
+                i.set_property("terminal", "yes")?;
+                i.set_property("msg-level", "all=v")?;
+            }
             Ok(())
         })
         .map_err(|e| format!("não consegui iniciar o libmpv: {e}"))?,
@@ -272,9 +276,12 @@ fn player() -> Result<&'static Mpv, String> {
 
 pub fn load(url: &str, title: &str, start: f64, key: &str, subs: &[String], headers: &[String]) -> Result<(), String> {
     let p = player()?;
-    // cabeçalhos do addon (Referer, User-Agent…): lista do mpv com escape %tamanho%valor
-    let joined = headers.iter().map(|h| format!("%{}%{}", h.len(), h)).collect::<Vec<_>>().join(",");
-    let _ = p.command("set", &["http-header-fields", &joined]);
+    // cabeçalhos do addon e a senha da API local: um item por vez com `change-list append`, que não interpreta escapes
+    // (o formato "%tamanho%valor" do --http-header-fields chegava ao servidor como um cabeçalho inválido e dava 401)
+    let _ = p.command("change-list", &["http-header-fields", "clr", ""]);
+    for h in headers {
+        let _ = p.command("change-list", &["http-header-fields", "append", h]);
+    }
     *CURRENT_KEY.lock().unwrap() = key.to_string();
     let mut opts = format!("force-media-title={},pause=no", title.replace(',', " ").replace('=', ":"));
     if start > 5.0 {

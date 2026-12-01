@@ -86,8 +86,9 @@ fn build_args(s: &Settings, r: &PlayRequest, sock: &std::path::Path) -> Vec<Stri
     for sub in &r.subtitles {
         a.push(format!("--sub-file={sub}"));
     }
-    if !r.headers.is_empty() {
-        a.push(format!("--http-header-fields={}", r.headers.iter().map(|h| format!("%{}%{}", h.len(), h)).collect::<Vec<_>>().join(",")));
+    // um --http-header-fields-append por cabeçalho (sem escapes; o formato "%tamanho%valor" não é aceito pelo mpv)
+    for h in &r.headers {
+        a.push(format!("--http-header-fields-append={h}"));
     }
     a.extend(safe_extra_args(&s.mpv_extra_args));
     a.push(r.url.clone());

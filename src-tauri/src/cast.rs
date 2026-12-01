@@ -49,8 +49,8 @@ pub struct Device {
 /// Estado do proxy: senha do librqbit (loopback), token que a TV precisa apresentar e limite de transcodificações.
 #[derive(Clone)]
 struct ProxyState {
+    auth_header: String,
     upstream_port: u16,
-    upstream_token: Arc<String>,
     token: Arc<String>,
     transcodes: Arc<tokio::sync::Semaphore>,
 }
@@ -66,7 +66,7 @@ pub async fn ensure_proxy(upstream_port: u16, upstream_token: &str) -> anyhow::R
     let token = torrent_core::random_token()?;
     let st = ProxyState {
         upstream_port,
-        upstream_token: Arc::new(upstream_token.to_string()),
+        auth_header: torrent_core::basic_auth_header(upstream_token),
         token: Arc::new(token.clone()),
         transcodes: Arc::new(tokio::sync::Semaphore::new(MAX_TRANSCODES)),
     };
@@ -84,8 +84,9 @@ fn authorized(st: &ProxyState, q: &HashMap<String, String>) -> bool {
     q.get("t").map(|t| t.len() == st.token.len() && t.bytes().zip(st.token.bytes()).fold(0u8, |a, (x, y)| a | (x ^ y)) == 0).unwrap_or(false)
 }
 
+/// Endereço do librqbit (sem senha: ela vai no cabeçalho `Authorization`, em `st.auth_header`).
 fn upstream(st: &ProxyState, id: usize, idx: usize) -> String {
-    format!("http://fluxdeck:{}@127.0.0.1:{}/torrents/{id}/stream/{idx}", st.upstream_token, st.upstream_port)
+    format!("http://127.0.0.1:{}/torrents/{id}/stream/{idx}", st.upstream_port)
 }
 
 async fn direct(
@@ -98,7 +99,7 @@ async fn direct(
         return Err(StatusCode::FORBIDDEN);
     }
     let client = reqwest::Client::new();
-    let mut req = client.get(upstream(&st, id, idx));
+    let mut req = client.get(upstream(&st, id, idx)).header(header::AUTHORIZATION, st.auth_header.trim_start_matches("Authorization: "));
     if let Some(r) = headers.get(header::RANGE) {
         req = req.header(header::RANGE, r.clone());
     }
@@ -114,9 +115,9 @@ async fn direct(
 }
 
 /// ffprobe: dá para copiar o vídeo (h264 8-bit) ou precisa recodificar?
-async fn can_copy_video(url: &str) -> bool {
+async fn can_copy_video(url: &str, auth_header: &str) -> bool {
     let out = Command::new("ffprobe")
-        .args(["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=codec_name,pix_fmt", "-of", "csv=p=0", url])
+        .args(["-v", "error", "-headers", &format!("{auth_header}\r\n"), "-select_streams", "v:0", "-show_entries", "stream=codec_name,pix_fmt", "-of", "csv=p=0", url])
         .output()
         .await;
     match out {
@@ -135,9 +136,9 @@ async fn transcoded(State(st): State<ProxyState>, Path((id, idx)): Path<(usize, 
     // no máximo MAX_TRANSCODES ffmpeg ao mesmo tempo; a vaga só volta quando o aparelho desconecta
     let permit = st.transcodes.clone().try_acquire_owned().map_err(|_| StatusCode::TOO_MANY_REQUESTS)?;
     let url = upstream(&st, id, idx);
-    let copy = can_copy_video(&url).await;
+    let copy = can_copy_video(&url, &st.auth_header).await;
     let mut cmd = Command::new("ffmpeg");
-    cmd.args(["-loglevel", "error", "-i", &url, "-map", "0:v:0", "-map", "0:a:0?"]);
+    cmd.args(["-loglevel", "error", "-headers", &format!("{}\r\n", st.auth_header), "-i", &url, "-map", "0:v:0", "-map", "0:a:0?"]);
     if copy {
         cmd.args(["-c:v", "copy"]);
     } else {

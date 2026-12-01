@@ -21,6 +21,11 @@ pub struct Engine {
     pub token: String,
 }
 
+pub fn basic_auth_header(token: &str) -> String {
+    use base64::{engine::general_purpose::STANDARD, Engine as _};
+    format!("Authorization: Basic {}", STANDARD.encode(format!("fluxdeck:{token}")))
+}
+
 /// Token aleatório (hex, 192 bits) lido do sistema; falha em vez de cair para algo previsível.
 pub fn random_token() -> Result<String> {
     use std::io::Read;
@@ -63,9 +68,15 @@ impl Engine {
         Ok(Self { session, http_addr, token })
     }
 
-    /// URL de streaming de um arquivo de um torrent já adicionado, com as credenciais embutidas (mpv e ffmpeg aceitam).
+    /// URL de streaming de um arquivo de um torrent já adicionado. Quem abre precisa mandar `auth_header()`.
     pub fn stream_url(&self, torrent_id: usize, file_idx: usize) -> String {
-        format!("http://fluxdeck:{}@{}/torrents/{}/stream/{}", self.token, self.http_addr, torrent_id, file_idx)
+        format!("http://{}/torrents/{}/stream/{}", self.http_addr, torrent_id, file_idx)
+    }
+
+    /// Cabeçalho `Authorization` da API. Vai sempre explícito (e não como usuário:senha na URL): o ffmpeg do libmpv
+    /// só tenta de novo com a senha da URL quando não há `http-header-fields`, e o app sempre define essa opção.
+    pub fn auth_header(&self) -> String {
+        basic_auth_header(&self.token)
     }
 }
 
@@ -86,8 +97,56 @@ mod tests {
         assert_eq!(anon.await.unwrap(), 401);
         let auth = format!("fluxdeck:{}", e.token);
         assert_eq!(tokio::task::spawn_blocking(move || http_status(&base, Some(&auth))).await.unwrap(), 200);
-        assert!(e.stream_url(1, 0).contains(&format!("fluxdeck:{}@", e.token)));
+        assert!(!e.stream_url(1, 0).contains('@'), "a URL não leva a senha");
+        assert!(e.auth_header().starts_with("Authorization: Basic "));
         let _ = std::fs::remove_dir_all(dir);
+    }
+
+    /// Reproduz o uso real: torrent já completo no disco, stream com Range e senha (como o mpv faz).
+    #[tokio::test]
+    async fn stream_de_arquivo_completo_com_senha() {
+        use librqbit::{create_torrent, spawn_utils::BlockingSpawner, AddTorrent, AddTorrentOptions, AddTorrentResponse, CreateTorrentOptions};
+        let dir = std::env::temp_dir().join(format!("fluxdeck-core-stream-{}", std::process::id()));
+        let media = dir.join("media");
+        std::fs::create_dir_all(&media).unwrap();
+        let file = media.join("ep.mkv");
+        let data: Vec<u8> = (0..3_000_000u32).map(|i| (i % 251) as u8).collect();
+        std::fs::write(&file, &data).unwrap();
+        let t = create_torrent(&file, CreateTorrentOptions::default(), &BlockingSpawner::new(1)).await.unwrap();
+        let e = Engine::start(dir.join("state"), 0, 10).await.unwrap();
+        let resp = e
+            .session
+            .add_torrent(AddTorrent::from_bytes(t.as_bytes().unwrap()), Some(AddTorrentOptions { overwrite: true, output_folder: Some(media.to_string_lossy().into_owned()), ..Default::default() }))
+            .await
+            .unwrap();
+        let h = match resp {
+            AddTorrentResponse::Added(_, h) | AddTorrentResponse::AlreadyManaged(_, h) => h,
+            _ => panic!("list_only"),
+        };
+        h.wait_until_initialized().await.unwrap();
+        let url = e.stream_url(h.id(), 0);
+        let path = url.strip_prefix(&format!("http://{}", e.http_addr)).unwrap().to_string();
+        let addr = e.http_addr;
+        let auth = format!("fluxdeck:{}", e.token);
+        let (status, body_len) = tokio::task::spawn_blocking(move || raw_get(&addr.to_string(), &path, Some(&auth), Some("bytes=1000-1999"))).await.unwrap();
+        assert_eq!(status, 206, "stream com Range e senha");
+        assert_eq!(body_len, 1000);
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    fn raw_get(host: &str, path: &str, userpass: Option<&str>, range: Option<&str>) -> (u16, usize) {
+        use std::io::{Read, Write};
+        let mut s = std::net::TcpStream::connect(host).unwrap();
+        s.set_read_timeout(Some(std::time::Duration::from_secs(10))).unwrap();
+        let auth = userpass.map(|u| format!("Authorization: Basic {}\r\n", b64(u.as_bytes()))).unwrap_or_default();
+        let rg = range.map(|r| format!("Range: {r}\r\n")).unwrap_or_default();
+        write!(s, "GET {path} HTTP/1.1\r\nHost: {host}\r\n{auth}{rg}Connection: close\r\n\r\n").unwrap();
+        let mut out = Vec::new();
+        let _ = s.read_to_end(&mut out);
+        let text = String::from_utf8_lossy(&out);
+        let status = text.split_whitespace().nth(1).and_then(|c| c.parse().ok()).unwrap_or(0);
+        let body = out.windows(4).position(|w| w == b"\r\n\r\n").map(|i| out.len() - i - 4).unwrap_or(0);
+        (status, body)
     }
 
     /// GET mínimo via TCP (evita depender de um cliente HTTP só para o teste).

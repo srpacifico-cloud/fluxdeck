@@ -13,6 +13,8 @@ pub struct Playable {
     pub torrent_id: usize,
     pub file_idx: usize,
     pub size: u64,
+    /// Cabeçalhos que o player precisa mandar ao abrir `url` (a senha da API local).
+    pub headers: Vec<String>,
 }
 
 /// Adiciona o magnet, espera metadados e escolhe o arquivo (índice do addon, episódio ou maior vídeo).
@@ -68,7 +70,7 @@ pub async fn prepare_stream(
         .map_err(|e| format!("{e:#}"))?
         .ok_or("nenhum arquivo de vídeo no torrent")?;
 
-    Ok(Playable { url: engine.stream_url(handle.id(), idx), name, torrent_id: handle.id(), file_idx: idx, size })
+    Ok(Playable { url: engine.stream_url(handle.id(), idx), name, torrent_id: handle.id(), file_idx: idx, size, headers: vec![engine.auth_header()] })
 }
 
 #[tauri::command]

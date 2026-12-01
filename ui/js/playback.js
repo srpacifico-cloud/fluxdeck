@@ -114,6 +114,7 @@ async function startPlayback({ meta, videoId, season, episode, title, stream }) 
     else {
       const p = await invoke("prepare_stream", { magnet: magnetOf(stream), fileIdx: stream.fileIdx ?? null, season, episode });
       url = p.url; torrentId = p.torrentId; pInfo = p; pendingTorrent = p.torrentId;
+      headers.push(...(p.headers || []));   // senha da API local do torrent
       if (aborted()) { invoke("stop_torrent", { id: p.torrentId, deleteFiles: !!settings.deleteAfterPlay }).catch(() => {}); pendingTorrent = null; return; }
       clearInterval(waitTimer); setSplash(_t("Baixando o início do vídeo…"), "");
     }
