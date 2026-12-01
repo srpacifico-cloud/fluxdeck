@@ -274,20 +274,26 @@ fn player() -> Result<&'static Mpv, String> {
     PLAYER.get().copied().ok_or_else(|| "player embutido indisponível".to_string())
 }
 
-pub fn load(url: &str, title: &str, start: f64, key: &str, subs: &[String], headers: &[String]) -> Result<(), String> {
-    let p = player()?;
-    // cabeçalhos do addon e a senha da API local: um item por vez com `change-list append`, que não interpreta escapes
+/// Manda o `loadfile` com os cabeçalhos (senha da API local, Referer de addon…). Separado de `load` para o teste
+/// de ponta a ponta poder usar um libmpv sem janela com exatamente o mesmo caminho.
+fn open_url(p: &Mpv, url: &str, title: &str, start: f64, headers: &[String]) -> Result<(), String> {
+    // um item por vez com `change-list append`, que não interpreta escapes
     // (o formato "%tamanho%valor" do --http-header-fields chegava ao servidor como um cabeçalho inválido e dava 401)
     let _ = p.command("change-list", &["http-header-fields", "clr", ""]);
     for h in headers {
         let _ = p.command("change-list", &["http-header-fields", "append", h]);
     }
-    *CURRENT_KEY.lock().unwrap() = key.to_string();
     let mut opts = format!("force-media-title={},pause=no", title.replace(',', " ").replace('=', ":"));
     if start > 5.0 {
         opts.push_str(&format!(",start={start}"));
     }
-    p.command("loadfile", &[url, "replace", "-1", &opts]).map_err(|e| e.to_string())?;
+    p.command("loadfile", &[url, "replace", "-1", &opts]).map_err(|e| e.to_string())
+}
+
+pub fn load(url: &str, title: &str, start: f64, key: &str, subs: &[String], headers: &[String]) -> Result<(), String> {
+    let p = player()?;
+    *CURRENT_KEY.lock().unwrap() = key.to_string();
+    open_url(p, url, title, start, headers)?;
     for s in subs {
         let _ = p.command("sub-add", &[s, "auto"]);
     }
@@ -345,4 +351,91 @@ pub fn tracks() -> Result<Value, String> {
         }));
     }
     Ok(Value::Array(out))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use libmpv2::events::Event as Ev;
+    use torrent_core::{
+        librqbit::{create_torrent, spawn_utils::BlockingSpawner, AddTorrent, AddTorrentOptions, AddTorrentResponse, CreateTorrentOptions},
+        Engine,
+    };
+
+    /// Gera um vídeo curto de verdade (precisa do ffmpeg; sem ele o teste é pulado).
+    fn make_video(path: &std::path::Path) -> bool {
+        std::process::Command::new("ffmpeg")
+            .args(["-loglevel", "error", "-y", "-f", "lavfi", "-i", "testsrc=d=3:s=160x120:r=15", "-f", "lavfi", "-i", "sine=d=3", "-shortest", "-pix_fmt", "yuv420p"])
+            .arg(path)
+            .status()
+            .map(|s| s.success())
+            .unwrap_or(false)
+    }
+
+    /// libmpv sem janela e sem áudio, só para abrir e decodificar.
+    fn headless() -> Mpv {
+        unsafe { libc::setlocale(libc::LC_NUMERIC, c"C".as_ptr()) };
+        Mpv::with_initializer(|i| {
+            i.set_property("vo", "null")?;
+            i.set_property("ao", "null")?;
+            i.set_property("idle", "yes")?;
+            i.set_property("ytdl", false)?;
+            Ok(())
+        })
+        .expect("libmpv")
+    }
+
+    /// Espera o arquivo carregar (true) ou falhar (false).
+    fn wait_loaded(p: &Mpv, secs: u64) -> bool {
+        let t0 = Instant::now();
+        while t0.elapsed() < Duration::from_secs(secs) {
+            match p.wait_event(0.5) {
+                Some(Ok(Ev::FileLoaded)) => return true,
+                Some(Ok(Ev::EndFile(_))) => return false,
+                _ => {}
+            }
+        }
+        false
+    }
+
+    /// O mesmo caminho do app: torrent completo no disco, API com senha, player abrindo a URL com `open_url`.
+    /// Foi esse trecho que travou na 0.2.1/0.2.2 (HTTP 401 por causa do formato dos cabeçalhos).
+    #[tokio::test(flavor = "multi_thread")]
+    async fn player_abre_stream_com_senha() {
+        let dir = std::env::temp_dir().join(format!("fluxdeck-e2e-{}", std::process::id()));
+        let media = dir.join("media");
+        std::fs::create_dir_all(&media).unwrap();
+        let file = media.join("ep.mp4");
+        if !make_video(&file) {
+            eprintln!("ffmpeg indisponível: teste pulado");
+            return;
+        }
+        let t = create_torrent(&file, CreateTorrentOptions::default(), &BlockingSpawner::new(1)).await.unwrap();
+        let e = Engine::start(dir.join("state"), 0, 10).await.unwrap();
+        let resp = e
+            .session
+            .add_torrent(AddTorrent::from_bytes(t.as_bytes().unwrap()), Some(AddTorrentOptions { overwrite: true, output_folder: Some(media.to_string_lossy().into_owned()), ..Default::default() }))
+            .await
+            .unwrap();
+        let h = match resp {
+            AddTorrentResponse::Added(_, h) | AddTorrentResponse::AlreadyManaged(_, h) => h,
+            _ => panic!("list_only"),
+        };
+        h.wait_until_initialized().await.unwrap();
+        let url = e.stream_url(h.id(), 0);
+        let auth = e.auth_header();
+        let (ok_with, ok_without) = tokio::task::spawn_blocking(move || {
+            let p = headless();
+            open_url(&p, &url, "Teste", 0.0, &[auth]).unwrap();
+            let with = wait_loaded(&p, 20);
+            let p2 = headless();
+            open_url(&p2, &url, "Teste", 0.0, &[]).unwrap();
+            (with, wait_loaded(&p2, 5))
+        })
+        .await
+        .unwrap();
+        assert!(ok_with, "o player deve abrir o stream com o cabeçalho de senha");
+        assert!(!ok_without, "sem a senha a API deve recusar (401)");
+        let _ = std::fs::remove_dir_all(dir);
+    }
 }
