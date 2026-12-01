@@ -46,10 +46,9 @@ impl Engine {
 
         let api = Api::new(session.clone(), None, None);
         let http_addr: SocketAddr = ([127, 0, 0, 1], http_port).into();
-        let listener = TcpListener::bind_tcp(
-            http_addr,
-            BindOpts { request_dualstack: false, ..Default::default() },
-        )?;
+        // porta ocupada por outro programa: em vez de abortar o app, usa uma porta livre qualquer
+        let bind = |addr: SocketAddr| TcpListener::bind_tcp(addr, BindOpts { request_dualstack: false, ..Default::default() });
+        let listener = bind(http_addr).or_else(|_| bind(([127, 0, 0, 1], 0).into()))?;
         let http_addr = listener.bind_addr();
         let token = random_token()?;
         let http = HttpApi::new(

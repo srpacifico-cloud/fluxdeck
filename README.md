@@ -36,13 +36,15 @@ sudo apt install ./dist/fluxdeck_*_amd64.deb
 |---|---|
 | `core/` | motor de torrent (`librqbit`) e servidor HTTP local de streaming |
 | `src-tauri/` | app Tauri: player (libmpv + GTK), Trakt, cast, sincronização, MPRIS |
-| `ui/` | interface web (`index.html`, `app.js`, `player.js`, `app.css`) |
+| `ui/` | interface web: `index.html`, `app.css`, `player.js` e `js/` (uma tela ou recurso por arquivo, carregados na ordem do `index.html`) |
+| `src-tauri/src/commands/` | comandos que a interface chama (`invoke`), um arquivo por assunto |
+| `src-tauri/src/translate/` | tradução de legendas: SRT, motores, cache, Ollama |
 | `packaging/` | script que monta o `.deb` |
 | `assets/` | logo-fonte |
 
 ## Dados do usuário
-Configurações e tokens ficam em `~/.config/fluxdeck/` (permissão 0600). Biblioteca e addons ficam no armazenamento do
-webview. As chaves do Trakt nunca vão para a pasta de sincronização.
+Configurações e tokens ficam em `~/.config/fluxdeck/` (permissão 0600). Biblioteca e addons ficam no armazenamento do webview e têm uma cópia em `store.json` (restaurada sozinha se o webview for limpo).
+As chaves do Trakt nunca vão para a pasta de sincronização.
 
 ## Observações
 - `ui/addons.json` é a lista inicial de addons importada do Stremio do autor; edite ou substitua conforme o seu uso.

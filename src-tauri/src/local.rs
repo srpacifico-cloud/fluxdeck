@@ -43,6 +43,21 @@ fn largest_video(dir: &Path) -> Option<PathBuf> {
 /// Teto do que sai de um arquivo compactado (protege o disco de "zip bomb"): 60 GiB.
 const MAX_EXTRACT_BYTES: u64 = 60 * 1024 * 1024 * 1024;
 
+fn dir_bytes(dir: &Path) -> u64 {
+    let mut total = 0u64;
+    let mut stack = vec![dir.to_path_buf()];
+    while let Some(d) = stack.pop() {
+        for e in std::fs::read_dir(&d).into_iter().flatten().flatten() {
+            match e.metadata() {
+                Ok(m) if m.is_dir() => stack.push(e.path()),
+                Ok(m) => total = total.saturating_add(m.len()),
+                _ => {}
+            }
+        }
+    }
+    total
+}
+
 fn extract_zip(src: &Path, dest: &Path) -> Result<(), String> {
     let mut total: u64 = 0;
     let f = std::fs::File::open(src).map_err(|e| e.to_string())?;
@@ -110,6 +125,11 @@ pub fn resolve(path: &Path, work: &Path) -> Result<Resolved, String> {
             "zip" => extract_zip(path, &dest)?,
             "7z" => sevenz_rust2::decompress_file(path, &dest).map_err(|e| format!("7z: {e}"))?,
             _ => extract_external(path, &dest)?,
+        }
+        // zip confere o teto durante a cópia; 7z e rar saem de bibliotecas/ferramentas externas, então confere depois
+        if dir_bytes(&dest) > MAX_EXTRACT_BYTES {
+            let _ = std::fs::remove_dir_all(&dest);
+            return Err("arquivo compactado grande demais".into());
         }
     }
     let v = largest_video(&dest).ok_or("nenhum vídeo dentro do arquivo compactado")?;

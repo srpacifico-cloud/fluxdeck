@@ -12,7 +12,8 @@ for f in sorted(glob.glob(ROOT + "/tools/tr*.txt")):
         if len(p) != 6: print("LINHA RUIM", f, n, len(p), line[:60]); sys.exit(1)
         rows[p[0]] = p[1:]
 src = ""
-for f in ("app.js", "player.js"): src += open(f"{ROOT}/ui/{f}", encoding="utf-8").read()
+import glob
+for f in sorted(glob.glob(f"{ROOT}/ui/js/*.js")) + [f"{ROOT}/ui/player.js"]: src += open(f, encoding="utf-8").read()
 keys = set()
 for m in re.finditer(r'_(?:t|k)\(\s*("(?:[^"\\]|\\.)*")', src): keys.add(json.loads(m.group(1)))
 for m in re.finditer(r'_tn\([^,]+,\s*"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)"', src):

@@ -1,5 +1,5 @@
 //! Controla o mpv: lança com IPC, observa tempo/duração e avisa a UI (retomar, marcar como visto, binge).
-use std::{path::PathBuf, process::Stdio, time::Duration};
+use std::{process::Stdio, time::Duration};
 
 use serde_json::{json, Value};
 use tauri::{AppHandle, Emitter};
@@ -36,7 +36,26 @@ fn mpv_langs(code: &str) -> String {
     }
 }
 
-fn build_args(s: &Settings, r: &PlayRequest, sock: &PathBuf) -> Vec<String> {
+/// Opções do mpv que carregam script, arquivo de comandos ou abrem canal de controle: executam código,
+/// então não passam pelo campo "argumentos extras" (que um addon ou página comprometida poderia preencher).
+const BLOCKED_MPV_OPTS: &[&str] = &[
+    "script", "scripts", "script-opts", "load-scripts", "include", "input-conf", "input-commands", "input-ipc-server", "input-ipc-client", "input-file",
+    "use-filedir-conf", "config", "config-dir", "ytdl-raw-options", "ytdl-format", "ytdl", "js-memory-limit", "lavfi-complex", "log-file", "write-filename-in-watch-later-config",
+    "cover-art-files", "input-test", "input-media-keys", "player-operation-mode", "profile", "watch-later-directory", "icc-cache-dir", "gpu-shader-cache-dir", "vf-add", "af-add",
+];
+
+pub fn safe_extra_args(raw: &str) -> Vec<String> {
+    raw.split_whitespace()
+        .filter(|a| {
+            let Some(opt) = a.strip_prefix("--") else { return false }; // só opções; nada de arquivo/URL solto
+            let name = opt.split('=').next().unwrap_or("").trim_start_matches("no-");
+            !name.is_empty() && !BLOCKED_MPV_OPTS.contains(&name) && !name.starts_with("script") && !name.starts_with("input-")
+        })
+        .map(String::from)
+        .collect()
+}
+
+fn build_args(s: &Settings, r: &PlayRequest, sock: &std::path::Path) -> Vec<String> {
     let mut a = vec![
         format!("--input-ipc-server={}", sock.display()),
         format!("--hwdec={}", s.hwdec),
@@ -70,7 +89,7 @@ fn build_args(s: &Settings, r: &PlayRequest, sock: &PathBuf) -> Vec<String> {
     if !r.headers.is_empty() {
         a.push(format!("--http-header-fields={}", r.headers.iter().map(|h| format!("%{}%{}", h.len(), h)).collect::<Vec<_>>().join(",")));
     }
-    a.extend(s.mpv_extra_args.split_whitespace().map(String::from));
+    a.extend(safe_extra_args(&s.mpv_extra_args));
     a.push(r.url.clone());
     a
 }
@@ -129,4 +148,15 @@ pub async fn run(app: AppHandle, settings: Settings, req: PlayRequest) -> anyhow
         json!({"key": req.key, "time": time, "duration": duration, "ended": ended}),
     );
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::safe_extra_args;
+
+    #[test]
+    fn extra_args_block_code_execution_options() {
+        let got = safe_extra_args("--script=/tmp/x.lua --input-ipc-server=/tmp/s --no-script --scripts=a --include=/tmp/c.conf --cache-secs=30 --sub-gauss=0.5 /etc/passwd");
+        assert_eq!(got, vec!["--cache-secs=30", "--sub-gauss=0.5"]);
+    }
 }

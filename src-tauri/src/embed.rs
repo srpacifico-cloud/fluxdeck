@@ -75,7 +75,7 @@ fn current_fbo() -> i32 {
 /* ---- instala o player na janela principal ---- */
 pub fn install(app: &AppHandle, hwdec: &str) -> Result<(), String> {
     // o mpv só inicia com LC_NUMERIC=C (o GTK deixa a localidade do sistema, com vírgula decimal)
-    unsafe { libc::setlocale(libc::LC_NUMERIC, b"C\0".as_ptr() as *const _) };
+    unsafe { libc::setlocale(libc::LC_NUMERIC, c"C".as_ptr()) };
     let mpv: &'static Mpv = Box::leak(Box::new(
         Mpv::with_initializer(|i| {
             i.set_property("vo", "libmpv")?;
@@ -338,15 +338,4 @@ pub fn tracks() -> Result<Value, String> {
         }));
     }
     Ok(Value::Array(out))
-}
-
-/// Só para depuração (TP_PLAY_TEST): resumo do estado do player.
-pub fn debug_state() -> String {
-    let Ok(p) = player() else { return "sem player".into() };
-    format!(
-        "time-pos={:?} sub-pos={:?} pause={:?} faixas={:?} vo={:?} hwdec={:?} video={:?}x{:?}",
-        p.get_property::<f64>("time-pos").ok(), p.get_property::<i64>("sub-pos").ok(), p.get_property::<bool>("pause").ok(),
-        p.get_property::<i64>("track-list/count").ok(), p.get_property::<String>("current-vo").ok(), p.get_property::<String>("hwdec-current").ok(),
-        p.get_property::<i64>("video-params/w").ok(), p.get_property::<i64>("video-params/h").ok(),
-    )
 }

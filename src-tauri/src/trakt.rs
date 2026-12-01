@@ -11,9 +11,6 @@ use serde_json::{json, Value};
 const API: &str = "https://api.trakt.tv";
 const AUTH: &str = "https://auth.trakt.tv";
 
-/// PKCE (S256): o verifier fica em memória entre "pedir código" e "esperar autorização".
-static VERIFIER: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
-
 fn pkce_pair() -> (String, String) {
     use base64::{engine::general_purpose::URL_SAFE_NO_PAD as B64, Engine};
     use sha2::{Digest, Sha256};
@@ -71,7 +68,7 @@ pub fn connected() -> bool {
 }
 
 fn client() -> reqwest::Client {
-    reqwest::Client::builder().user_agent("FluxDeck/0.1").timeout(std::time::Duration::from_secs(20)).build().unwrap()
+    reqwest::Client::builder().user_agent(concat!("FluxDeck/", env!("CARGO_PKG_VERSION"))).timeout(std::time::Duration::from_secs(20)).build().unwrap()
 }
 
 fn store_token_response(v: &Value) -> Result<Tokens, String> {
@@ -85,12 +82,12 @@ fn store_token_response(v: &Value) -> Result<Tokens, String> {
 }
 
 /// Passo 1: pede o código que o usuário digita em trakt.tv/activate.
-pub async fn device_start(client_id: &str) -> Result<Value, String> {
+pub async fn device_start(verifier_slot: &std::sync::Mutex<Option<String>>, client_id: &str) -> Result<Value, String> {
     if client_id.trim().is_empty() {
         return Err("Informe o Client ID do Trakt nas configurações.".into());
     }
     let (verifier, challenge) = pkce_pair();
-    *VERIFIER.lock().unwrap() = Some(verifier);
+    *verifier_slot.lock().unwrap() = Some(verifier);
     let r = post_oauth("/oauth/device/code", &json!({ "client_id": client_id, "code_challenge": challenge, "code_challenge_method": "S256" })).await?;
     if !r.status().is_success() {
         let code = r.status();
@@ -101,12 +98,12 @@ pub async fn device_start(client_id: &str) -> Result<Value, String> {
 }
 
 /// Passo 2 (repetido): "pending" enquanto o usuário não autorizou.
-pub async fn device_poll(client_id: &str, client_secret: &str, device_code: &str) -> Result<Value, String> {
+pub async fn device_poll(verifier_slot: &std::sync::Mutex<Option<String>>, client_id: &str, client_secret: &str, device_code: &str) -> Result<Value, String> {
     let mut body = json!({ "code": device_code, "client_id": client_id });
     if !client_secret.is_empty() {
         body["client_secret"] = json!(client_secret); // descontinuado: só se você tiver um
     }
-    if let Some(v) = VERIFIER.lock().unwrap().clone() {
+    if let Some(v) = verifier_slot.lock().unwrap().clone() {
         body["code_verifier"] = json!(v);
     }
     let r = post_oauth("/oauth/device/token", &body).await?;
@@ -114,7 +111,7 @@ pub async fn device_poll(client_id: &str, client_secret: &str, device_code: &str
         200 => {
             let v: Value = r.json().await.map_err(|e| e.to_string())?;
             store_token_response(&v)?;
-            *VERIFIER.lock().unwrap() = None;
+            *verifier_slot.lock().unwrap() = None;
             "ok"
         }
         400 => "pending",

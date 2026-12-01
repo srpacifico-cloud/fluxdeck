@@ -31,7 +31,6 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use tokio::{io::AsyncReadExt, process::Command};
 
-pub const STREAM_PORT: u16 = 3030; // librqbit (loopback)
 pub const PROXY_PORT: u16 = 3031; // proxy da LAN
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
@@ -50,6 +49,7 @@ pub struct Device {
 /// Estado do proxy: senha do librqbit (loopback), token que a TV precisa apresentar e limite de transcodificações.
 #[derive(Clone)]
 struct ProxyState {
+    upstream_port: u16,
     upstream_token: Arc<String>,
     token: Arc<String>,
     transcodes: Arc<tokio::sync::Semaphore>,
@@ -59,12 +59,13 @@ static PROXY: OnceLock<String> = OnceLock::new();
 const MAX_TRANSCODES: usize = 3;
 
 /// Liga o proxy da LAN (uma vez) e devolve o token que vai na URL entregue ao aparelho (`?t=…`).
-pub async fn ensure_proxy(upstream_token: &str) -> anyhow::Result<String> {
+pub async fn ensure_proxy(upstream_port: u16, upstream_token: &str) -> anyhow::Result<String> {
     if let Some(t) = PROXY.get() {
         return Ok(t.clone());
     }
     let token = torrent_core::random_token()?;
     let st = ProxyState {
+        upstream_port,
         upstream_token: Arc::new(upstream_token.to_string()),
         token: Arc::new(token.clone()),
         transcodes: Arc::new(tokio::sync::Semaphore::new(MAX_TRANSCODES)),
@@ -84,7 +85,7 @@ fn authorized(st: &ProxyState, q: &HashMap<String, String>) -> bool {
 }
 
 fn upstream(st: &ProxyState, id: usize, idx: usize) -> String {
-    format!("http://fluxdeck:{}@127.0.0.1:{STREAM_PORT}/torrents/{id}/stream/{idx}", st.upstream_token)
+    format!("http://fluxdeck:{}@127.0.0.1:{}/torrents/{id}/stream/{idx}", st.upstream_token, st.upstream_port)
 }
 
 async fn direct(
@@ -279,7 +280,9 @@ enum Session {
     Dlna { control_url: String },
 }
 
-static SESSION: Mutex<Option<Session>> = Mutex::new(None);
+/// Aparelho que está recebendo a transmissão (um por vez). Mora no `AppState`.
+#[derive(Default)]
+pub struct CastState(Mutex<Option<Session>>);
 
 fn didl(title: &str, url: &str, mime: &str) -> String {
     let esc = |s: &str| s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;");
@@ -320,8 +323,8 @@ fn parse_hms(s: &str) -> f64 {
     s.split(':').filter_map(|p| p.split('.').next()?.parse::<f64>().ok()).fold(0.0, |a, p| a * 60.0 + p)
 }
 
-pub async fn start(device: Device, media_url: String, title: String, mime: String) -> anyhow::Result<()> {
-    stop().await;
+pub async fn start(cs: &CastState, device: Device, media_url: String, title: String, mime: String) -> anyhow::Result<()> {
+    stop(cs).await;
     match device.kind.as_str() {
         "dlna" => {
             let ctrl = device.control_url.clone().ok_or_else(|| anyhow::anyhow!("aparelho sem controlURL"))?;
@@ -332,7 +335,7 @@ pub async fn start(device: Device, media_url: String, title: String, mime: Strin
             ))
             .await?;
             soap(&ctrl, "Play", "<Speed>1</Speed>").await?;
-            *SESSION.lock().unwrap() = Some(Session::Dlna { control_url: ctrl });
+            *cs.0.lock().unwrap() = Some(Session::Dlna { control_url: ctrl });
         }
         _ => {
             let (tx, rx) = mpsc::channel::<CastCmd>();
@@ -343,7 +346,7 @@ pub async fn start(device: Device, media_url: String, title: String, mime: Strin
                 .await?
                 .map_err(|_| anyhow::anyhow!("Chromecast não respondeu"))?
                 .map_err(|e| anyhow::anyhow!(e))?;
-            *SESSION.lock().unwrap() = Some(Session::Chromecast(tx));
+            *cs.0.lock().unwrap() = Some(Session::Chromecast(tx));
         }
     }
     Ok(())
@@ -405,9 +408,9 @@ fn chromecast_thread(host: String, port: u16, url: String, title: String, mime: 
     }
 }
 
-pub async fn control(action: &str, value: Option<f64>) -> anyhow::Result<Value> {
+pub async fn control(cs: &CastState, action: &str, value: Option<f64>) -> anyhow::Result<Value> {
     enum Target { Cc(mpsc::Sender<CastCmd>), Dlna(String) }
-    let target = match SESSION.lock().unwrap().as_ref() {
+    let target = match cs.0.lock().unwrap().as_ref() {
         Some(Session::Chromecast(tx)) => Target::Cc(tx.clone()),
         Some(Session::Dlna { control_url }) => Target::Dlna(control_url.clone()),
         None => anyhow::bail!("nenhuma transmissão ativa"),
@@ -438,8 +441,8 @@ pub async fn control(action: &str, value: Option<f64>) -> anyhow::Result<Value> 
     }
 }
 
-pub async fn stop() {
-    let s = SESSION.lock().unwrap().take();
+pub async fn stop(cs: &CastState) {
+    let s = cs.0.lock().unwrap().take();
     match s {
         Some(Session::Chromecast(tx)) => { let _ = tx.send(CastCmd::Stop); }
         Some(Session::Dlna { control_url }) => { let _ = soap(&control_url, "Stop", "").await; }

@@ -118,7 +118,7 @@ async function translateSub(src, quiet = false) {
   } catch (e) { if (P.open) toast(_t("Tradução falhou: {e}", { e: tm(e) }), 6000); }
   finally { P.translating = false; if (P.open && !$("#vp-menu").hidden && P.menu === "subs") drawMenu("subs"); }
 }
-const cancelTranslate = () => { invoke("translate_cancel").catch(() => {}); toast(_t("Cancelando a tradução…"), 1500); };
+const cancelTranslate = () => { invoke("translate_cancel", { key: P.trKey }).catch(() => {}); toast(_t("Cancelando a tradução…"), 1500); };
 listen("translate-progress", ({ payload }) => {
   if (!P.open || payload.key !== P.trKey) return;
   P.trPct = Math.round(payload.done / Math.max(1, payload.total) * 100);
