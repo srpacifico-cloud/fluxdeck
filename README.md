@@ -48,3 +48,4 @@ webview. As chaves do Trakt nunca vão para a pasta de sincronização.
 - O app é uma ferramenta de streaming genérica: o conteúdo vem dos addons que **você** instala. Use apenas conteúdo que
   você tem direito de acessar.
 - Ainda sem licença definida.
+Projeto pessoal em desenvolvimento.
