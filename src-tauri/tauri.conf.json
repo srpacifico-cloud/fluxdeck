@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "FluxDeck",
+  "version": "0.1.2",
+  "identifier": "dev.local.torrentplayer",
+  "build": { "frontendDist": "../ui" },
+  "app": {
+    "windows": [{ "title": "FluxDeck", "width": 1200, "height": 780, "minWidth": 800, "minHeight": 560 }],
+    "security": { "csp": null },
+    "withGlobalTauri": true
+  },
+  "bundle": { "active": true, "targets": "all", "icon": ["icons/icon.png"] }
+}

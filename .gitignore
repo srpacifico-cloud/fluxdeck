@@ -1,0 +1,11 @@
+# compilação e pacotes gerados
+/target/
+/dist/
+/src-tauri/gen/
+
+# arquivos de trabalho / testes
+/.claude/
+*.log
+
+# imagens soltas do Gemini na raiz (o logo-fonte está em assets/)
+/Gemini_Generated_Image_*

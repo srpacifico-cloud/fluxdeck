@@ -1,0 +1,10 @@
+[package]
+name = "torrent-core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+librqbit = { version = "9.1", default-features = false, features = ["default-tls", "http-api", "tracing-subscriber-utils"] }
+tokio = { version = "1", features = ["full"] }
+anyhow = "1"
+librqbit-dualstack-sockets = "0.7"

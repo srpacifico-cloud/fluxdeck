@@ -1,0 +1,115 @@
+use std::path::PathBuf;
+
+use serde::{Deserialize, Serialize};
+
+/// Configurações persistentes (equivalente ao `server-settings.json` + `profile.settings` do Stremio).
+#[derive(Serialize, Deserialize, Clone, Debug)]
+#[serde(default, rename_all = "camelCase")]
+pub struct Settings {
+    // servidor de streaming
+    pub peer_limit: usize,
+    pub download_dir: String,
+    pub delete_after_play: bool,
+    pub cache_size_gb: u32,
+    // player
+    pub player_mode: String,
+    pub hwdec: String,
+    pub audio_lang: String,
+    pub subtitle_lang: String,
+    pub subtitle_size: u32,
+    pub subtitle_color: String,
+    pub subtitle_bold: bool,
+    pub fullscreen: bool,
+    pub binge_watching: bool,
+    pub next_episode_secs: u32,
+    pub mpv_extra_args: String,
+    pub hide_spoilers: bool,
+    pub notify_episodes: bool,
+    pub theme: String,
+    // sincronização por pasta
+    pub sync_dir: String,
+    // Trakt
+    pub trakt_client_id: String,
+    pub trakt_client_secret: String,
+    pub trakt_scrobble: bool,
+    pub trakt_auto_sync: bool,
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Self {
+            peer_limit: 500,
+            download_dir: String::new(),
+            delete_after_play: true,
+            cache_size_gb: 10,
+            player_mode: "embedded".into(),
+            hwdec: "auto-safe".into(),
+            audio_lang: String::new(),
+            subtitle_lang: "por".into(),
+            subtitle_size: 100,
+            subtitle_color: "#FFFFFF".into(),
+            subtitle_bold: false,
+            fullscreen: false,
+            binge_watching: true,
+            next_episode_secs: 35,
+            mpv_extra_args: String::new(),
+            hide_spoilers: false,
+            notify_episodes: true,
+            theme: "dark".into(),
+            sync_dir: String::new(),
+            trakt_client_id: String::new(),
+            trakt_client_secret: String::new(),
+            trakt_scrobble: true,
+            trakt_auto_sync: true,
+        }
+    }
+}
+
+impl Settings {
+    pub fn path() -> PathBuf {
+        let base = std::env::var_os("XDG_CONFIG_HOME")
+            .map(PathBuf::from)
+            .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")))
+            .unwrap_or_else(std::env::temp_dir);
+        base.join("fluxdeck").join("settings.json")
+    }
+
+    /// Renomeia a pasta de configuração antiga (settings.json, login do Trakt) para o nome novo, uma única vez.
+    pub fn migrate_legacy() {
+        let new = Self::path();
+        let Some(new_dir) = new.parent() else { return };
+        let old_dir = new_dir.with_file_name("torrent-player");
+        if !new_dir.exists() && old_dir.exists() {
+            let _ = std::fs::rename(&old_dir, new_dir);
+        }
+    }
+
+    pub fn load() -> Self {
+        std::fs::read_to_string(Self::path())
+            .ok()
+            .and_then(|s| serde_json::from_str(&s).ok())
+            .unwrap_or_default()
+    }
+
+    pub fn save(&self) -> anyhow::Result<()> {
+        let p = Self::path();
+        if let Some(dir) = p.parent() {
+            std::fs::create_dir_all(dir)?;
+        }
+        std::fs::write(&p, serde_json::to_string_pretty(self)?)?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let _ = std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o600));
+        }
+        Ok(())
+    }
+
+    pub fn download_path(&self) -> PathBuf {
+        if self.download_dir.trim().is_empty() {
+            std::env::temp_dir().join("fluxdeck")
+        } else {
+            PathBuf::from(&self.download_dir)
+        }
+    }
+}

@@ -1,0 +1,162 @@
+[
+ {
+  "name": "Cinemeta",
+  "url": "https://v3-cinemeta.strem.io",
+  "stream": false,
+  "catalog": true,
+  "subtitles": false,
+  "hasConfigInUrl": false
+ },
+ {
+  "name": "YouTube",
+  "url": "https://v3-channels.strem.io",
+  "stream": false,
+  "catalog": true,
+  "subtitles": false,
+  "hasConfigInUrl": false
+ },
+ {
+  "name": "WatchHub",
+  "url": "https://watchhub.strem.io",
+  "stream": true,
+  "catalog": false,
+  "subtitles": false,
+  "hasConfigInUrl": false
+ },
+ {
+  "name": "Public Domain Movies",
+  "url": "https://caching.stremio.net/publicdomainmovies.now.sh",
+  "stream": true,
+  "catalog": true,
+  "subtitles": false,
+  "hasConfigInUrl": true
+ },
+ {
+  "name": "OpenSubtitles",
+  "url": "https://opensubtitles.strem.io/stremio/v1",
+  "stream": false,
+  "catalog": false,
+  "subtitles": true,
+  "hasConfigInUrl": true
+ },
+ {
+  "name": "Torrentio",
+  "url": "https://torrentio.strem.fun",
+  "stream": true,
+  "catalog": false,
+  "subtitles": false,
+  "hasConfigInUrl": false
+ },
+ {
+  "name": "ThePirateBay+",
+  "url": "https://thepiratebay-plus.strem.fun",
+  "stream": true,
+  "catalog": false,
+  "subtitles": false,
+  "hasConfigInUrl": false
+ },
+ {
+  "name": "Kickass torrents",
+  "url": "https://stremio-kickass.herokuapp.com",
+  "stream": true,
+  "catalog": true,
+  "subtitles": false,
+  "hasConfigInUrl": false
+ },
+ {
+  "name": "Popcorn Time",
+  "url": "https://pct.best4stremio.space/stremioget/stremio/v1",
+  "stream": true,
+  "catalog": false,
+  "subtitles": false,
+  "hasConfigInUrl": true
+ },
+ {
+  "name": "123movies",
+  "url": "https://movies123-strem.herokuapp.com",
+  "stream": true,
+  "catalog": false,
+  "subtitles": false,
+  "hasConfigInUrl": false
+ },
+ {
+  "name": "TorrentMafya",
+  "url": "https://5a0d1888fa64-torrentmafya-stremio-addon.baby-beamup.club",
+  "stream": true,
+  "catalog": false,
+  "subtitles": false,
+  "hasConfigInUrl": false
+ },
+ {
+  "name": "CineTorrent",
+  "url": "https://150203dd784e-cinetorrent-addon.baby-beamup.club",
+  "stream": true,
+  "catalog": false,
+  "subtitles": false,
+  "hasConfigInUrl": false
+ },
+ {
+  "name": "ThePirateBay Catalog",
+  "url": "https://5db836ec3ef8-thepiratebay-ctl.baby-beamup.club",
+  "stream": true,
+  "catalog": true,
+  "subtitles": false,
+  "hasConfigInUrl": false
+ },
+ {
+  "name": "TorrentHane",
+  "url": "https://5a0d1888fa64-torrenthane.baby-beamup.club",
+  "stream": true,
+  "catalog": false,
+  "subtitles": false,
+  "hasConfigInUrl": false
+ },
+ {
+  "name": "TV en latino",
+  "url": "https://c73485b8a7a2-latamtv.baby-beamup.club",
+  "stream": true,
+  "catalog": true,
+  "subtitles": false,
+  "hasConfigInUrl": false
+ },
+ {
+  "name": "Udemy Courses",
+  "url": "https://1fe84bc728af-ftututs.baby-beamup.club",
+  "stream": true,
+  "catalog": true,
+  "subtitles": false,
+  "hasConfigInUrl": false
+ },
+ {
+  "name": "Video Courses",
+  "url": "https://1fe84bc728af-video-courses.baby-beamup.club",
+  "stream": true,
+  "catalog": true,
+  "subtitles": false,
+  "hasConfigInUrl": false
+ },
+ {
+  "name": "Streaming Catalogs",
+  "url": "https://7a82163c306e-stremio-netflix-catalog-addon.baby-beamup.club",
+  "stream": false,
+  "catalog": true,
+  "subtitles": false,
+  "hasConfigInUrl": false
+ },
+ {
+  "name": "OpenSubtitles v3",
+  "url": "https://opensubtitles-v3.strem.io",
+  "stream": false,
+  "catalog": false,
+  "subtitles": true,
+  "hasConfigInUrl": false
+ },
+ {
+  "name": "Torrentio",
+  "url": "https://torrentio.strem.fun/language=portuguese,spanish%7Cqualityfilter=720p,480p,cam,other,scr",
+  "stream": true,
+  "catalog": false,
+  "subtitles": false,
+  "hasConfigInUrl": true
+ }
+]
