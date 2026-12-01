@@ -1,0 +1,180 @@
+ (forçada) ⇒  (forced) ⇒  (forzada) ⇒  (forcée) ⇒  (erzwungen) ⇒  (forzata)
+% (clique para cancelar) ⇒ % (click to cancel) ⇒ % (clic para cancelar) ⇒ % (cliquez pour annuler) ⇒ % (zum Abbrechen klicken) ⇒ % (clicca per annullare)
+(padrão: pasta temporária do sistema) ⇒ (default: system temp folder) ⇒ (predeterminado: carpeta temporal del sistema) ⇒ (par défaut : dossier temporaire du système) ⇒ (Standard: temporärer Systemordner) ⇒ (predefinito: cartella temporanea di sistema)
+(versão {version}) ⇒ (version {version}) ⇒ (versión {version}) ⇒ (version {version}) ⇒ (Version {version}) ⇒ (versione {version})
++10s (→) ⇒ +10s (→) ⇒ +10s (→) ⇒ +10s (→) ⇒ +10s (→) ⇒ +10s (→)
+<b>nenhum modelo instalado ainda</b>: baixe um abaixo ⇒ <b>no models installed yet</b>: download one below ⇒ <b>aún no hay modelos instalados</b>: descarga uno abajo ⇒ <b>aucun modèle installé pour l'instant</b> : téléchargez-en un ci-dessous ⇒ <b>noch kein Modell installiert</b>: lade unten eines herunter ⇒ <b>nessun modello installato</b>: scaricane uno qui sotto
+<h4>Ajustes</h4> ⇒ <h4>Adjustments</h4> ⇒ <h4>Ajustes</h4> ⇒ <h4>Réglages</h4> ⇒ <h4>Einstellungen</h4> ⇒ <h4>Regolazioni</h4>
+<h4>Legendas</h4> ⇒ <h4>Subtitles</h4> ⇒ <h4>Subtítulos</h4> ⇒ <h4>Sous-titres</h4> ⇒ <h4>Untertitel</h4> ⇒ <h4>Sottotitoli</h4>
+<h4>Velocidade</h4> ⇒ <h4>Speed</h4> ⇒ <h4>Velocidad</h4> ⇒ <h4>Vitesse</h4> ⇒ <h4>Geschwindigkeit</h4> ⇒ <h4>Velocità</h4>
+<h4>Áudio</h4> ⇒ <h4>Audio</h4> ⇒ <h4>Audio</h4> ⇒ <h4>Audio</h4> ⇒ <h4>Audio</h4> ⇒ <h4>Audio</h4>
+A chave gratuita termina em <code>:fx</code> (500 mil caracteres por mês) ⇒ The free key ends in <code>:fx</code> (500,000 characters per month) ⇒ La clave gratuita termina en <code>:fx</code> (500 000 caracteres al mes) ⇒ La clé gratuite se termine par <code>:fx</code> (500 000 caractères par mois) ⇒ Der kostenlose Schlüssel endet auf <code>:fx</code> (500.000 Zeichen pro Monat) ⇒ La chiave gratuita termina con <code>:fx</code> (500.000 caratteri al mese)
+A lista vem da própria API, depois de cadastrar a chave ⇒ The list comes from the API itself, once you add the key ⇒ La lista viene de la propia API, después de registrar la clave ⇒ La liste provient de l'API elle-même, une fois la clé enregistrée ⇒ Die Liste kommt von der API selbst, sobald der Schlüssel eingetragen ist ⇒ L'elenco viene dall'API stessa, dopo aver inserito la chiave
+A pasta nova vale a partir do próximo vídeo ⇒ The new folder applies from the next video ⇒ La carpeta nueva se aplica desde el próximo vídeo ⇒ Le nouveau dossier s'applique à partir de la prochaine vidéo ⇒ Der neue Ordner gilt ab dem nächsten Video ⇒ La nuova cartella vale dal prossimo video
+A tradução roda no seu computador. ⇒ Translation runs on your computer. ⇒ La traducción se ejecuta en tu ordenador. ⇒ La traduction s'exécute sur votre ordinateur. ⇒ Die Übersetzung läuft auf deinem Computer. ⇒ La traduzione viene eseguita sul tuo computer.
+API de IA (Claude, Gemini, GPT, DeepSeek) ⇒ AI API (Claude, Gemini, GPT, DeepSeek) ⇒ API de IA (Claude, Gemini, GPT, DeepSeek) ⇒ API d'IA (Claude, Gemini, GPT, DeepSeek) ⇒ KI-API (Claude, Gemini, GPT, DeepSeek) ⇒ API di IA (Claude, Gemini, GPT, DeepSeek)
+Abra <b>{verification_url}</b> e digite o código: ⇒ Open <b>{verification_url}</b> and enter the code: ⇒ Abre <b>{verification_url}</b> e introduce el código: ⇒ Ouvrez <b>{verification_url}</b> et saisissez le code : ⇒ Öffne <b>{verification_url}</b> und gib den Code ein: ⇒ Apri <b>{verification_url}</b> e inserisci il codice:
+Abra o terminal e rode (ele pede a sua senha): <code id="ollCmd">curl -fsSL https://ollama.com/install.sh | sh</code> ⇒ Open the terminal and run (it asks for your password): <code id="ollCmd">curl -fsSL https://ollama.com/install.sh | sh</code> ⇒ Abre el terminal y ejecuta (te pedirá la contraseña): <code id="ollCmd">curl -fsSL https://ollama.com/install.sh | sh</code> ⇒ Ouvrez le terminal et lancez (il demande votre mot de passe) : <code id="ollCmd">curl -fsSL https://ollama.com/install.sh | sh</code> ⇒ Öffne das Terminal und führe aus (es fragt nach deinem Passwort): <code id="ollCmd">curl -fsSL https://ollama.com/install.sh | sh</code> ⇒ Apri il terminale ed esegui (chiede la password): <code id="ollCmd">curl -fsSL https://ollama.com/install.sh | sh</code>
+Abra um vídeo primeiro e solte a legenda nele. ⇒ Open a video first, then drop the subtitle on it. ⇒ Abre primero un vídeo y suelta el subtítulo en él. ⇒ Ouvrez d'abord une vidéo, puis déposez le sous-titre dessus. ⇒ Öffne zuerst ein Video und ziehe die Untertitel darauf. ⇒ Apri prima un video e trascina lì il sottotitolo.
+Abre o próximo episódio automaticamente ⇒ Opens the next episode automatically ⇒ Abre el siguiente episodio automáticamente ⇒ Ouvre automatiquement l'épisode suivant ⇒ Öffnet die nächste Folge automatisch ⇒ Apre automaticamente l'episodio successivo
+Abrindo o próximo episódio: T{season}E{episode}… ⇒ Opening the next episode: S{season}E{episode}… ⇒ Abriendo el siguiente episodio: T{season}E{episode}… ⇒ Ouverture de l'épisode suivant : S{season}E{episode}… ⇒ Nächste Folge wird geöffnet: S{season}E{episode}… ⇒ Apertura del prossimo episodio: S{season}E{episode}…
+Abrir Biblioteca ⇒ Open Library ⇒ Abrir Biblioteca ⇒ Ouvrir la bibliothèque ⇒ Bibliothek öffnen ⇒ Apri Libreria
+Abrir magnet link ⇒ Open magnet link ⇒ Abrir enlace magnet ⇒ Ouvrir un lien magnet ⇒ Magnet-Link öffnen ⇒ Apri link magnet
+Abrir trakt.tv/activate ⇒ Open trakt.tv/activate ⇒ Abrir trakt.tv/activate ⇒ Ouvrir trakt.tv/activate ⇒ trakt.tv/activate öffnen ⇒ Apri trakt.tv/activate
+Abrir vídeo ou arquivo compactado ⇒ Open video or archive ⇒ Abrir vídeo o archivo comprimido ⇒ Ouvrir une vidéo ou une archive ⇒ Video oder Archiv öffnen ⇒ Apri video o archivio compresso
+Abrir vídeo ou arquivo compactado do computador (ou arraste para a janela) ⇒ Open a video or archive from your computer (or drag it onto the window) ⇒ Abrir un vídeo o archivo comprimido del ordenador (o arrástralo a la ventana) ⇒ Ouvrir une vidéo ou une archive de l'ordinateur (ou la glisser dans la fenêtre) ⇒ Video oder Archiv vom Computer öffnen (oder ins Fenster ziehen) ⇒ Apri un video o un archivio dal computer (o trascinalo nella finestra)
+Addon instalado: {name} ⇒ Addon installed: {name} ⇒ Addon instalado: {name} ⇒ Addon installé : {name} ⇒ Addon installiert: {name} ⇒ Addon installato: {name}
+Addons ⇒ Addons ⇒ Addons ⇒ Addons ⇒ Addons ⇒ Addon
+Adicionados recentemente ⇒ Recently added ⇒ Añadidos recientemente ⇒ Ajoutés récemment ⇒ Zuletzt hinzugefügt ⇒ Aggiunti di recente
+Adicionar à biblioteca ⇒ Add to library ⇒ Añadir a la biblioteca ⇒ Ajouter à la bibliothèque ⇒ Zur Bibliothek hinzufügen ⇒ Aggiungi alla libreria
+Adicione séries à biblioteca para acompanhar aqui as datas dos próximos episódios. ⇒ Add series to your library to track the dates of upcoming episodes here. ⇒ Añade series a la biblioteca para seguir aquí las fechas de los próximos episodios. ⇒ Ajoutez des séries à la bibliothèque pour suivre ici les dates des prochains épisodes. ⇒ Füge Serien zur Bibliothek hinzu, um hier die Termine der nächsten Folgen zu verfolgen. ⇒ Aggiungi serie alla libreria per seguire qui le date dei prossimi episodi.
+Aguardando você autorizar… ⇒ Waiting for you to authorize… ⇒ Esperando a que autorices… ⇒ En attente de votre autorisation… ⇒ Warte auf deine Autorisierung… ⇒ In attesa della tua autorizzazione…
+Ainda não sincronizou. ⇒ Not synced yet. ⇒ Aún no se ha sincronizado. ⇒ Pas encore synchronisé. ⇒ Noch nicht synchronisiert. ⇒ Non ancora sincronizzato.
+Amanhã ⇒ Tomorrow ⇒ Mañana ⇒ Demain ⇒ Morgen ⇒ Domani
+Animação ⇒ Animation ⇒ Animación ⇒ Animation ⇒ Animation ⇒ Animazione
+Anime ⇒ Anime ⇒ Anime ⇒ Anime ⇒ Anime ⇒ Anime
+Apagar arquivos após assistir ⇒ Delete files after watching ⇒ Borrar archivos tras verlo ⇒ Supprimer les fichiers après visionnage ⇒ Dateien nach dem Ansehen löschen ⇒ Elimina i file dopo la visione
+Argumentos extras do mpv ⇒ Extra mpv arguments ⇒ Argumentos adicionales de mpv ⇒ Arguments supplémentaires de mpv ⇒ Zusätzliche mpv-Argumente ⇒ Argomenti extra di mpv
+Arquivo inválido: {e} ⇒ Invalid file: {e} ⇒ Archivo no válido: {e} ⇒ Fichier invalide : {e} ⇒ Ungültige Datei: {e} ⇒ File non valido: {e}
+Assistidos recentemente ⇒ Recently watched ⇒ Vistos recientemente ⇒ Regardés récemment ⇒ Zuletzt angesehen ⇒ Guardati di recente
+Assistir ⇒ Watch ⇒ Ver ⇒ Regarder ⇒ Ansehen ⇒ Guarda
+Atraso ⇒ Delay ⇒ Retraso ⇒ Décalage ⇒ Verzögerung ⇒ Ritardo
+Atraso da legenda +0,1s ⇒ Subtitle delay +0.1s ⇒ Retraso del subtítulo +0,1 s ⇒ Décalage des sous-titres +0,1 s ⇒ Untertitelverzögerung +0,1 s ⇒ Ritardo sottotitoli +0,1 s
+Atraso da legenda −0,1s ⇒ Subtitle delay −0.1s ⇒ Retraso del subtítulo −0,1 s ⇒ Décalage des sous-titres −0,1 s ⇒ Untertitelverzögerung −0,1 s ⇒ Ritardo sottotitoli −0,1 s
+Atualizar lista ⇒ Refresh list ⇒ Actualizar lista ⇒ Actualiser la liste ⇒ Liste aktualisieren ⇒ Aggiorna elenco
+Automática ⇒ Automatic ⇒ Automática ⇒ Automatique ⇒ Automatisch ⇒ Automatica
+Automática (segura) ⇒ Automatic (safe) ⇒ Automática (segura) ⇒ Automatique (sûr) ⇒ Automatisch (sicher) ⇒ Automatica (sicura)
+Automático (idioma do sistema) ⇒ Automatic (system language) ⇒ Automático (idioma del sistema) ⇒ Automatique (langue du système) ⇒ Automatisch (Systemsprache) ⇒ Automatico (lingua di sistema)
+Aventura ⇒ Adventure ⇒ Aventura ⇒ Aventure ⇒ Abenteuer ⇒ Avventura
+Avisar de episódios novos ⇒ Notify about new episodes ⇒ Avisar de episodios nuevos ⇒ Prévenir des nouveaux épisodes ⇒ Über neue Folgen benachrichtigen ⇒ Avvisa dei nuovi episodi
+Avisar o próximo episódio ⇒ Announce the next episode ⇒ Avisar del siguiente episodio ⇒ Annoncer l'épisode suivant ⇒ Nächste Folge ankündigen ⇒ Avvisa dell'episodio successivo
+Ação ⇒ Action ⇒ Acción ⇒ Action ⇒ Action ⇒ Azione
+Baixando o início do vídeo… ⇒ Downloading the start of the video… ⇒ Descargando el inicio del vídeo… ⇒ Téléchargement du début de la vidéo… ⇒ Videoanfang wird heruntergeladen… ⇒ Download dell'inizio del video…
+Baixando {model}… ⇒ Downloading {model}… ⇒ Descargando {model}… ⇒ Téléchargement de {model}… ⇒ {model} wird heruntergeladen… ⇒ Download di {model}…
+Baixar ⇒ Download ⇒ Descargar ⇒ Télécharger ⇒ Herunterladen ⇒ Scarica
+Baixar um modelo ⇒ Download a model ⇒ Descargar un modelo ⇒ Télécharger un modèle ⇒ Modell herunterladen ⇒ Scarica un modello
+Baixe um modelo na linha “Baixar um modelo”. ⇒ Download a model on the “Download a model” row. ⇒ Descarga un modelo en la fila “Descargar un modelo”. ⇒ Téléchargez un modèle sur la ligne « Télécharger un modèle ». ⇒ Lade in der Zeile „Modell herunterladen“ ein Modell herunter. ⇒ Scarica un modello nella riga “Scarica un modello”.
+Biblioteca ⇒ Library ⇒ Biblioteca ⇒ Bibliothèque ⇒ Bibliothek ⇒ Libreria
+Biografia ⇒ Biography ⇒ Biografía ⇒ Biographie ⇒ Biografie ⇒ Biografico
+Borra imagens e títulos de episódios que você ainda não viu ⇒ Blurs images and titles of episodes you haven't watched yet ⇒ Difumina imágenes y títulos de episodios que aún no has visto ⇒ Floute les images et les titres des épisodes que vous n'avez pas encore vus ⇒ Verwischt Bilder und Titel von Folgen, die du noch nicht gesehen hast ⇒ Sfoca immagini e titoli degli episodi che non hai ancora visto
+Buscando metadados do torrent… ⇒ Fetching torrent metadata… ⇒ Buscando metadatos del torrent… ⇒ Récupération des métadonnées du torrent… ⇒ Torrent-Metadaten werden abgerufen… ⇒ Recupero dei metadati del torrent…
+Buscando… ⇒ Searching… ⇒ Buscando… ⇒ Recherche… ⇒ Suche läuft… ⇒ Ricerca in corso…
+Buscar filmes, séries… ( / ) ⇒ Search movies, series… ( / ) ⇒ Buscar películas, series… ( / ) ⇒ Rechercher films, séries… ( / ) ⇒ Filme, Serien suchen… ( / ) ⇒ Cerca film, serie… ( / )
+Cache de downloads ⇒ Download cache ⇒ Caché de descargas ⇒ Cache des téléchargements ⇒ Download-Cache ⇒ Cache dei download
+Cada provedor tem a sua própria chave ⇒ Each provider has its own key ⇒ Cada proveedor tiene su propia clave ⇒ Chaque fournisseur a sa propre clé ⇒ Jeder Anbieter hat seinen eigenen Schlüssel ⇒ Ogni provider ha la sua chiave
+Calendário ⇒ Calendar ⇒ Calendario ⇒ Calendrier ⇒ Kalender ⇒ Calendario
+Canais ⇒ Channels ⇒ Canales ⇒ Chaînes ⇒ Kanäle ⇒ Canali
+Cancelado. ⇒ Cancelled. ⇒ Cancelado. ⇒ Annulé. ⇒ Abgebrochen. ⇒ Annullato.
+Cancelando a tradução… ⇒ Cancelling the translation… ⇒ Cancelando la traducción… ⇒ Annulation de la traduction… ⇒ Übersetzung wird abgebrochen… ⇒ Annullamento della traduzione…
+Cancelar ⇒ Cancel ⇒ Cancelar ⇒ Annuler ⇒ Abbrechen ⇒ Annulla
+Cancelar (Esc) ⇒ Cancel (Esc) ⇒ Cancelar (Esc) ⇒ Annuler (Échap) ⇒ Abbrechen (Esc) ⇒ Annulla (Esc)
+Carregando… ⇒ Loading… ⇒ Cargando… ⇒ Chargement… ⇒ Wird geladen… ⇒ Caricamento…
+Carregar mais ⇒ Load more ⇒ Cargar más ⇒ Charger plus ⇒ Mehr laden ⇒ Carica altro
+Cast: {e} ⇒ Cast: {e} ⇒ Cast: {e} ⇒ Cast : {e} ⇒ Cast: {e} ⇒ Cast: {e}
+Catálogo ⇒ Catalog ⇒ Catálogo ⇒ Catalogue ⇒ Katalog ⇒ Catalogo
+Catálogo de addons ⇒ Addon catalog ⇒ Catálogo de addons ⇒ Catalogue d'addons ⇒ Addon-Katalog ⇒ Catalogo di addon
+Chave do DeepL ⇒ DeepL key ⇒ Clave de DeepL ⇒ Clé DeepL ⇒ DeepL-Schlüssel ⇒ Chiave DeepL
+Claude (Anthropic) ⇒ Claude (Anthropic) ⇒ Claude (Anthropic) ⇒ Claude (Anthropic) ⇒ Claude (Anthropic) ⇒ Claude (Anthropic)
+Client Secret (opcional) ⇒ Client Secret (optional) ⇒ Client Secret (opcional) ⇒ Client Secret (facultatif) ⇒ Client Secret (optional) ⇒ Client Secret (facoltativo)
+Cole o endereço do <code>manifest.json</code> ou um link <code>stremio://</code> ⇒ Paste the address of the <code>manifest.json</code> or a <code>stremio://</code> link ⇒ Pega la dirección del <code>manifest.json</code> o un enlace <code>stremio://</code> ⇒ Collez l'adresse du <code>manifest.json</code> ou un lien <code>stremio://</code> ⇒ Füge die Adresse der <code>manifest.json</code> oder einen <code>stremio://</code>-Link ein ⇒ Incolla l'indirizzo del <code>manifest.json</code> o un link <code>stremio://</code>
+Comédia ⇒ Comedy ⇒ Comedia ⇒ Comédie ⇒ Komödie ⇒ Commedia
+Conectando aos peers… ⇒ Connecting to peers… ⇒ Conectando con los peers… ⇒ Connexion aux pairs… ⇒ Verbindung zu Peers wird hergestellt… ⇒ Connessione ai peer…
+Conectar ⇒ Connect ⇒ Conectar ⇒ Connecter ⇒ Verbinden ⇒ Connetti
+Conectar ao Trakt ⇒ Connect to Trakt ⇒ Conectar con Trakt ⇒ Se connecter à Trakt ⇒ Mit Trakt verbinden ⇒ Connetti a Trakt
+Configurações ⇒ Settings ⇒ Ajustes ⇒ Paramètres ⇒ Einstellungen ⇒ Impostazioni
+Conta ⇒ Account ⇒ Cuenta ⇒ Compte ⇒ Konto ⇒ Account
+Continuar assistindo ⇒ Continue watching ⇒ Seguir viendo ⇒ Reprendre la lecture ⇒ Weiterschauen ⇒ Continua a guardare
+Copiado ✓ ⇒ Copied ✓ ⇒ Copiado ✓ ⇒ Copié ✓ ⇒ Kopiert ✓ ⇒ Copiato ✓
+Copiar ⇒ Copy ⇒ Copiar ⇒ Copier ⇒ Kopieren ⇒ Copia
+Cor da legenda ⇒ Subtitle color ⇒ Color del subtítulo ⇒ Couleur des sous-titres ⇒ Untertitelfarbe ⇒ Colore dei sottotitoli
+Criar app no Trakt ↗ ⇒ Create app on Trakt ↗ ⇒ Crear app en Trakt ↗ ⇒ Créer une app sur Trakt ↗ ⇒ App bei Trakt erstellen ↗ ⇒ Crea app su Trakt ↗
+Crie um app gratuito no Trakt e cole o <b>Client ID</b> abaixo. O <b>Client Secret</b> é opcional: apps novos não recebem um (a página mostra “Not issued”) e o login usa PKCE. Se o seu app tiver um segredo, pode colocar. Tudo fica só neste computador. ⇒ Create a free app on Trakt and paste the <b>Client ID</b> below. The <b>Client Secret</b> is optional: new apps don't get one (the page shows “Not issued”) and sign-in uses PKCE. If your app has a secret, you can enter it. Everything stays on this computer only. ⇒ Crea una app gratuita en Trakt y pega abajo el <b>Client ID</b>. El <b>Client Secret</b> es opcional: las apps nuevas no reciben uno (la página muestra “Not issued”) y el inicio de sesión usa PKCE. Si tu app tiene un secreto, puedes ponerlo. Todo se queda solo en este ordenador. ⇒ Créez une app gratuite sur Trakt et collez le <b>Client ID</b> ci-dessous. Le <b>Client Secret</b> est facultatif : les nouvelles apps n'en reçoivent pas (la page affiche « Not issued ») et la connexion utilise PKCE. Si votre app a un secret, vous pouvez le saisir. Tout reste uniquement sur cet ordinateur. ⇒ Erstelle bei Trakt eine kostenlose App und füge unten die <b>Client ID</b> ein. Das <b>Client Secret</b> ist optional: Neue Apps erhalten keines (die Seite zeigt „Not issued“) und die Anmeldung nutzt PKCE. Wenn deine App ein Secret hat, kannst du es eintragen. Alles bleibt nur auf diesem Computer. ⇒ Crea un'app gratuita su Trakt e incolla qui sotto il <b>Client ID</b>. Il <b>Client Secret</b> è facoltativo: le nuove app non ne ricevono uno (la pagina mostra “Not issued”) e l'accesso usa PKCE. Se la tua app ha un segreto, puoi inserirlo. Tutto resta solo su questo computer.
+Crime ⇒ Crime ⇒ Crimen ⇒ Policier ⇒ Krimi ⇒ Poliziesco
+DLNA / UPnP ⇒ DLNA / UPnP ⇒ DLNA / UPnP ⇒ DLNA / UPnP ⇒ DLNA / UPnP ⇒ DLNA / UPnP
+Dados ⇒ Data ⇒ Datos ⇒ Données ⇒ Daten ⇒ Dati
+Das séries da sua biblioteca ⇒ From the series in your library ⇒ De las series de tu biblioteca ⇒ Des séries de votre bibliothèque ⇒ Aus den Serien deiner Bibliothek ⇒ Dalle serie della tua libreria
+Decodificação por hardware ⇒ Hardware decoding ⇒ Decodificación por hardware ⇒ Décodage matériel ⇒ Hardware-Dekodierung ⇒ Decodifica hardware
+DeepL (chave gratuita ou paga) ⇒ DeepL (free or paid key) ⇒ DeepL (clave gratuita o de pago) ⇒ DeepL (clé gratuite ou payante) ⇒ DeepL (kostenloser oder bezahlter Schlüssel) ⇒ DeepL (chiave gratuita o a pagamento)
+Desativada ⇒ Off ⇒ Desactivada ⇒ Désactivé ⇒ Aus ⇒ Disattivata
+Desativada. ⇒ Off. ⇒ Desactivada. ⇒ Désactivé. ⇒ Aus. ⇒ Disattivata.
+Desativadas ⇒ Off ⇒ Desactivados ⇒ Désactivés ⇒ Aus ⇒ Disattivati
+Desativar ⇒ Turn off ⇒ Desactivar ⇒ Désactiver ⇒ Ausschalten ⇒ Disattiva
+Descobrir ⇒ Discover ⇒ Descubrir ⇒ Découvrir ⇒ Entdecken ⇒ Scopri
+Desconectar ⇒ Disconnect ⇒ Desconectar ⇒ Déconnecter ⇒ Trennen ⇒ Disconnetti
+Desconhecido ⇒ Unknown ⇒ Desconocido ⇒ Inconnu ⇒ Unbekannt ⇒ Sconosciuto
+Desligado ⇒ Off ⇒ Apagado ⇒ Désactivé ⇒ Aus ⇒ Spento
+Destaque {v} ⇒ Featured {v} ⇒ Destacado {v} ⇒ À l'affiche {v} ⇒ Empfohlen {v} ⇒ In evidenza {v}
+Detectando sua placa de vídeo… ⇒ Detecting your graphics card… ⇒ Detectando tu tarjeta gráfica… ⇒ Détection de votre carte graphique… ⇒ Grafikkarte wird erkannt… ⇒ Rilevamento della scheda video…
+Direção: {v} ⇒ Director: {v} ⇒ Dirección: {v} ⇒ Réalisation : {v} ⇒ Regie: {v} ⇒ Regia: {v}
+Documentário ⇒ Documentary ⇒ Documental ⇒ Documentaire ⇒ Dokumentarfilm ⇒ Documentario
+Drama ⇒ Drama ⇒ Drama ⇒ Drame ⇒ Drama ⇒ Drammatico
+Elenco: {v} ⇒ Cast: {v} ⇒ Reparto: {v} ⇒ Distribution : {v} ⇒ Besetzung: {v} ⇒ Cast: {v}
+Em alta ⇒ Trending ⇒ En tendencia ⇒ Tendances ⇒ Im Trend ⇒ Di tendenza
+Em destaque ⇒ Featured ⇒ Destacados ⇒ À l'affiche ⇒ Empfohlen ⇒ In evidenza
+Em porcentagem do tamanho padrão ⇒ As a percentage of the default size ⇒ En porcentaje del tamaño predeterminado ⇒ En pourcentage de la taille par défaut ⇒ In Prozent der Standardgröße ⇒ In percentuale della dimensione predefinita
+Em uso ⇒ In use ⇒ En uso ⇒ Utilisé ⇒ Belegt ⇒ In uso
+Embutido no app ⇒ Built into the app ⇒ Integrado en la app ⇒ Intégré à l'app ⇒ In die App eingebettet ⇒ Integrato nell'app
+Endereço do Ollama ⇒ Ollama address ⇒ Dirección de Ollama ⇒ Adresse d'Ollama ⇒ Ollama-Adresse ⇒ Indirizzo di Ollama
+Enviado: {filmes} filme(s) e {series} série(s) com histórico. ⇒ Sent: {filmes} movie(s) and {series} series with history. ⇒ Enviado: {filmes} película(s) y {series} serie(s) con historial. ⇒ Envoyé : {filmes} film(s) et {series} série(s) avec historique. ⇒ Gesendet: {filmes} Film(e) und {series} Serie(n) mit Verlauf. ⇒ Inviato: {filmes} film e {series} serie con cronologia.
+Enviando ao Trakt… ⇒ Sending to Trakt… ⇒ Enviando a Trakt… ⇒ Envoi vers Trakt… ⇒ Wird an Trakt gesendet… ⇒ Invio a Trakt…
+Enviar o que assisto (scrobble) ⇒ Send what I watch (scrobble) ⇒ Enviar lo que veo (scrobble) ⇒ Envoyer ce que je regarde (scrobble) ⇒ Gesehenes senden (Scrobble) ⇒ Invia ciò che guardo (scrobble)
+Episódio anterior (p) ⇒ Previous episode (p) ⇒ Episodio anterior (p) ⇒ Épisode précédent (p) ⇒ Vorherige Folge (p) ⇒ Episodio precedente (p)
+Episódio {n} ⇒ Episode {n} ⇒ Episodio {n} ⇒ Épisode {n} ⇒ Folge {n} ⇒ Episodio {n}
+Episódios ⇒ Episodes ⇒ Episodios ⇒ Épisodes ⇒ Folgen ⇒ Episodi
+Erro ⇒ Error ⇒ Error ⇒ Erreur ⇒ Fehler ⇒ Errore
+Erro no Trakt: {e} ⇒ Trakt error: {e} ⇒ Error de Trakt: {e} ⇒ Erreur Trakt : {e} ⇒ Trakt-Fehler: {e} ⇒ Errore di Trakt: {e}
+Erro no player: {e} ⇒ Player error: {e} ⇒ Error del reproductor: {e} ⇒ Erreur du lecteur : {e} ⇒ Player-Fehler: {e} ⇒ Errore del player: {e}
+Erro: {e} ⇒ Error: {e} ⇒ Error: {e} ⇒ Erreur : {e} ⇒ Fehler: {e} ⇒ Errore: {e}
+Escolha um modelo da lista. ⇒ Pick a model from the list. ⇒ Elige un modelo de la lista. ⇒ Choisissez un modèle dans la liste. ⇒ Wähle ein Modell aus der Liste. ⇒ Scegli un modello dall'elenco.
+Escolha uma pasta que já é sincronizada por Syncthing, Nextcloud, Dropbox etc. O app grava lá <code>fluxdeck-sync.json</code> com biblioteca, progresso e addons, e junta os dados dos dois lados. Chaves do Trakt e configurações <b>não</b> vão para a pasta. ⇒ Pick a folder that is already synced by Syncthing, Nextcloud, Dropbox, etc. The app writes <code>fluxdeck-sync.json</code> there with your library, progress and addons, and merges the data from both sides. Trakt keys and settings <b>do not</b> go into the folder. ⇒ Elige una carpeta que ya sincronice Syncthing, Nextcloud, Dropbox, etc. La app guarda allí <code>fluxdeck-sync.json</code> con biblioteca, progreso y addons, y fusiona los datos de ambos lados. Las claves de Trakt y los ajustes <b>no</b> van a la carpeta. ⇒ Choisissez un dossier déjà synchronisé par Syncthing, Nextcloud, Dropbox, etc. L'app y écrit <code>fluxdeck-sync.json</code> avec la bibliothèque, la progression et les addons, et fusionne les données des deux côtés. Les clés Trakt et les paramètres ne vont <b>pas</b> dans le dossier. ⇒ Wähle einen Ordner, der bereits von Syncthing, Nextcloud, Dropbox usw. synchronisiert wird. Die App legt dort <code>fluxdeck-sync.json</code> mit Bibliothek, Fortschritt und Addons ab und führt die Daten beider Seiten zusammen. Trakt-Schlüssel und Einstellungen gelangen <b>nicht</b> in den Ordner. ⇒ Scegli una cartella già sincronizzata da Syncthing, Nextcloud, Dropbox ecc. L'app vi scrive <code>fluxdeck-sync.json</code> con libreria, progressi e addon, e unisce i dati dei due lati. Le chiavi di Trakt e le impostazioni <b>non</b> finiscono nella cartella.
+Escolher cor ⇒ Choose color ⇒ Elegir color ⇒ Choisir la couleur ⇒ Farbe wählen ⇒ Scegli colore
+Escolher onde reproduzir ⇒ Choose where to play ⇒ Elegir dónde reproducir ⇒ Choisir où lire ⇒ Wiedergabegerät wählen ⇒ Scegli dove riprodurre
+Escolher… ⇒ Choose… ⇒ Elegir… ⇒ Choisir… ⇒ Auswählen… ⇒ Scegli…
+Esconder spoilers ⇒ Hide spoilers ⇒ Ocultar spoilers ⇒ Masquer les spoilers ⇒ Spoiler ausblenden ⇒ Nascondi spoiler
+Especiais ⇒ Specials ⇒ Especiales ⇒ Spéciaux ⇒ Specials ⇒ Speciali
+Esporte ⇒ Sport ⇒ Deporte ⇒ Sport ⇒ Sport ⇒ Sport
+Esta semana ⇒ This week ⇒ Esta semana ⇒ Cette semaine ⇒ Diese Woche ⇒ Questa settimana
+Estado ⇒ Status ⇒ Estado ⇒ État ⇒ Status ⇒ Stato
+Este computador ⇒ This computer ⇒ Este ordenador ⇒ Cet ordinateur ⇒ Dieser Computer ⇒ Questo computer
+Exemplo de legenda — A rápida raposa marrom ⇒ Subtitle example — The quick brown fox ⇒ Ejemplo de subtítulo — El rápido zorro marrón ⇒ Exemple de sous-titre — Le vif renard brun ⇒ Untertitel-Beispiel — Der schnelle braune Fuchs ⇒ Esempio di sottotitolo — La rapida volpe marrone
+Exportar biblioteca + addons ⇒ Export library + addons ⇒ Exportar biblioteca + addons ⇒ Exporter la bibliothèque + les addons ⇒ Bibliothek + Addons exportieren ⇒ Esporta libreria + addon
+Faixa escolhida ao abrir o vídeo ⇒ Track chosen when the video opens ⇒ Pista elegida al abrir el vídeo ⇒ Piste choisie à l'ouverture de la vidéo ⇒ Beim Öffnen des Videos gewählte Spur ⇒ Traccia scelta all'apertura del video
+Família ⇒ Family ⇒ Familia ⇒ Famille ⇒ Familie ⇒ Famiglia
+Fantasia ⇒ Fantasy ⇒ Fantasía ⇒ Fantastique ⇒ Fantasy ⇒ Fantasy
+Faroeste ⇒ Western ⇒ Western ⇒ Western ⇒ Western ⇒ Western
+Fechar ⇒ Close ⇒ Cerrar ⇒ Fermer ⇒ Schließen ⇒ Chiudi
+Fica só neste computador ⇒ Stays on this computer only ⇒ Se queda solo en este ordenador ⇒ Reste uniquement sur cet ordinateur ⇒ Bleibt nur auf diesem Computer ⇒ Resta solo su questo computer
+Ficção científica ⇒ Science fiction ⇒ Ciencia ficción ⇒ Science-fiction ⇒ Science-Fiction ⇒ Fantascienza
+Filmes ⇒ Movies ⇒ Películas ⇒ Films ⇒ Filme ⇒ Film
+Formato não suportado. Use vídeo, .zip, .7z ou .rar. ⇒ Unsupported format. Use video, .zip, .7z or .rar. ⇒ Formato no compatible. Usa vídeo, .zip, .7z o .rar. ⇒ Format non pris en charge. Utilisez une vidéo, .zip, .7z ou .rar. ⇒ Nicht unterstütztes Format. Verwende Video, .zip, .7z oder .rar. ⇒ Formato non supportato. Usa un video, .zip, .7z o .rar.
+GPT (OpenAI) ⇒ GPT (OpenAI) ⇒ GPT (OpenAI) ⇒ GPT (OpenAI) ⇒ GPT (OpenAI) ⇒ GPT (OpenAI)
+Game show ⇒ Game show ⇒ Concurso ⇒ Jeu télévisé ⇒ Spielshow ⇒ Quiz show
+Gemini (Google) ⇒ Gemini (Google) ⇒ Gemini (Google) ⇒ Gemini (Google) ⇒ Gemini (Google) ⇒ Gemini (Google)
+Google Tradutor (sem chave) ⇒ Google Translate (no key) ⇒ Google Traductor (sin clave) ⇒ Google Traduction (sans clé) ⇒ Google Übersetzer (ohne Schlüssel) ⇒ Google Traduttore (senza chiave)
+Guerra ⇒ War ⇒ Bélico ⇒ Guerre ⇒ Krieg ⇒ Guerra
+Gênero ⇒ Genre ⇒ Género ⇒ Genre ⇒ Genre ⇒ Genere
+História ⇒ History ⇒ Historia ⇒ Histoire ⇒ Geschichte ⇒ Storico
+Histórico limpo. ⇒ History cleared. ⇒ Historial borrado. ⇒ Historique effacé. ⇒ Verlauf gelöscht. ⇒ Cronologia cancellata.
+Hoje ⇒ Today ⇒ Hoy ⇒ Aujourd'hui ⇒ Heute ⇒ Oggi
+Idioma ⇒ Language ⇒ Idioma ⇒ Langue ⇒ Sprache ⇒ Lingua
+Idioma das legendas ⇒ Subtitle language ⇒ Idioma de los subtítulos ⇒ Langue des sous-titres ⇒ Untertitelsprache ⇒ Lingua dei sottotitoli
+Idioma do aplicativo ⇒ App language ⇒ Idioma de la aplicación ⇒ Langue de l'application ⇒ App-Sprache ⇒ Lingua dell'app
+Idioma do áudio ⇒ Audio language ⇒ Idioma del audio ⇒ Langue de l'audio ⇒ Audiosprache ⇒ Lingua dell'audio
+Importado. ⇒ Imported. ⇒ Importado. ⇒ Importé. ⇒ Importiert. ⇒ Importato.
+Importado: {novos} título(s) novos, {vistos} item(ns) marcados como vistos. ⇒ Imported: {novos} new title(s), {vistos} item(s) marked as watched. ⇒ Importado: {novos} título(s) nuevo(s), {vistos} elemento(s) marcado(s) como visto(s). ⇒ Importé : {novos} nouveau(x) titre(s), {vistos} élément(s) marqué(s) comme vu(s). ⇒ Importiert: {novos} neue(r) Titel, {vistos} Element(e) als gesehen markiert. ⇒ Importato: {novos} nuovo/i titolo/i, {vistos} elemento/i segnato/i come visto/i.
+Importando addons… ⇒ Importing addons… ⇒ Importando addons… ⇒ Importation des addons… ⇒ Addons werden importiert… ⇒ Importazione degli addon…
+Importando do Trakt… ⇒ Importing from Trakt… ⇒ Importando desde Trakt… ⇒ Importation depuis Trakt… ⇒ Import von Trakt läuft… ⇒ Importazione da Trakt…
+Importar ⇒ Import ⇒ Importar ⇒ Importer ⇒ Importieren ⇒ Importa
+Importar ao abrir o app ⇒ Import when the app opens ⇒ Importar al abrir la app ⇒ Importer à l'ouverture de l'app ⇒ Beim Öffnen der App importieren ⇒ Importa all'apertura dell'app
+Iniciar em tela cheia ⇒ Start in full screen ⇒ Iniciar en pantalla completa ⇒ Démarrer en plein écran ⇒ Im Vollbild starten ⇒ Avvia a schermo intero
+Instalado: {name} ⇒ Installed: {name} ⇒ Instalado: {name} ⇒ Installé : {name} ⇒ Installiert: {name} ⇒ Installato: {name}
+Instalando… ⇒ Installing… ⇒ Instalando… ⇒ Installation… ⇒ Wird installiert… ⇒ Installazione…
+Instalar ⇒ Install ⇒ Instalar ⇒ Installer ⇒ Installieren ⇒ Installa
+Instalar addon? ⇒ Install addon? ⇒ ¿Instalar addon? ⇒ Installer l'addon ? ⇒ Addon installieren? ⇒ Installare l'addon?
+Instalar um addon ⇒ Install an addon ⇒ Instalar un addon ⇒ Installer un addon ⇒ Addon installieren ⇒ Installa un addon
+Integração com o sistema ⇒ System integration ⇒ Integración con el sistema ⇒ Intégration au système ⇒ Systemintegration ⇒ Integrazione col sistema
+Interface ⇒ Interface ⇒ Interfaz ⇒ Interface ⇒ Oberfläche ⇒ Interfaccia
+Início ⇒ Home ⇒ Inicio ⇒ Accueil ⇒ Start ⇒ Home
+Ir para Descobrir ⇒ Go to Discover ⇒ Ir a Descubrir ⇒ Aller à Découvrir ⇒ Zu Entdecken ⇒ Vai a Scopri
+Isto define o FluxDeck como aplicativo padrão para links magnet: e stremio://. Continuar? ⇒ This sets FluxDeck as the default app for magnet: and stremio:// links. Continue? ⇒ Esto establece FluxDeck como aplicación predeterminada para enlaces magnet: y stremio://. ¿Continuar? ⇒ Cela définit FluxDeck comme application par défaut pour les liens magnet: et stremio://. Continuer ? ⇒ Dadurch wird FluxDeck zur Standard-App für magnet:- und stremio://-Links. Fortfahren? ⇒ Questo imposta FluxDeck come app predefinita per i link magnet: e stremio://. Continuare?
+Já existe uma reprodução em andamento. ⇒ A playback is already in progress. ⇒ Ya hay una reproducción en curso. ⇒ Une lecture est déjà en cours. ⇒ Es läuft bereits eine Wiedergabe. ⇒ È già in corso una riproduzione.

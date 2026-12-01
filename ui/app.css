@@ -421,3 +421,18 @@ input[type=color] { flex: none; width: 40px; height: 40px; padding: 3px; border-
 /* menus ancorados na barra flutuante */
 #vp-bottom #vp-menu { position: absolute; right: 8px; bottom: calc(100% + 12px); width: 330px; max-height: 56vh; }
 #vp #vp-next { right: 28px; bottom: 164px; }
+
+/* tradução de legendas */
+.panel button.mini { height: 34px; padding: 0 12px; font-size: 13px; white-space: nowrap; flex: none; }
+.sctl > .mut.small { flex: 1; text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.provrow[hidden], #trDeepl[hidden], #trAi[hidden] { display: none !important; }
+
+/* Ollama */
+.ollbox { margin: 8px 0 4px; padding: 14px 16px; border-radius: 12px; font-size: 14px; line-height: 1.55; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+.ollbox.ok { border-color: rgba(45,212,191,.35); background: rgba(45,212,191,.07); } .ollbox.ok b:first-child { color: #6ee7b7; }
+.ollbox.off { border-color: rgba(251,191,36,.3); background: rgba(251,191,36,.06); } .ollbox.off > b { color: #fcd34d; }
+.ollbox .steps { margin-top: 8px; color: #c5cbd9; } .ollbox ol { margin: 8px 0 10px 20px; padding: 0; } .ollbox li { margin: 6px 0; }
+.ollbox code { background: rgba(0,0,0,.35); padding: 2px 7px; border-radius: 6px; font-size: 12.5px; user-select: all; }
+.pullrow { display: flex; align-items: center; gap: 12px; margin: 6px 0 4px; } .pullrow .pullbar { flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; }
+.pullbar i { display: block; height: 100%; width: 0; background: var(--grad); transition: width .3s; } .pullrow .mut { min-width: 220px; }
+#ollSuggest { max-width: 360px; }

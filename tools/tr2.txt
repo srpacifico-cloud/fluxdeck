@@ -1,0 +1,243 @@
+Lançados recentemente ⇒ Recently released ⇒ Estrenos recientes ⇒ Sorties récentes ⇒ Kürzlich erschienen ⇒ Usciti di recente
+Legenda adicionada ⇒ Subtitle added ⇒ Subtítulo añadido ⇒ Sous-titre ajouté ⇒ Untertitel hinzugefügt ⇒ Sottotitolo aggiunto
+Legenda carregada ⇒ Subtitle loaded ⇒ Subtítulo cargado ⇒ Sous-titre chargé ⇒ Untertitel geladen ⇒ Sottotitolo caricato
+Legenda em negrito ⇒ Bold subtitles ⇒ Subtítulos en negrita ⇒ Sous-titres en gras ⇒ Fette Untertitel ⇒ Sottotitoli in grassetto
+Legenda traduzida carregada (já estava pronta) ⇒ Translated subtitle loaded (it was already done) ⇒ Subtítulo traducido cargado (ya estaba listo) ⇒ Sous-titre traduit chargé (déjà prêt) ⇒ Übersetzte Untertitel geladen (waren schon fertig) ⇒ Sottotitolo tradotto caricato (era già pronto)
+Legenda traduzida para {name} pronta ⇒ Subtitle translated to {name} is ready ⇒ Subtítulo traducido a {name} listo ⇒ Sous-titre traduit en {name} prêt ⇒ Untertitel auf {name} übersetzt ⇒ Sottotitolo tradotto in {name} pronto
+Legendas ⇒ Subtitles ⇒ Subtítulos ⇒ Sous-titres ⇒ Untertitel ⇒ Sottotitoli
+Legendas (c) ⇒ Subtitles (c) ⇒ Subtítulos (c) ⇒ Sous-titres (c) ⇒ Untertitel (c) ⇒ Sottotitoli (c)
+Legendas online ⇒ Online subtitles ⇒ Subtítulos en línea ⇒ Sous-titres en ligne ⇒ Online-Untertitel ⇒ Sottotitoli online
+Libera espaço quando o vídeo termina ⇒ Frees up space when the video ends ⇒ Libera espacio cuando termina el vídeo ⇒ Libère de l'espace à la fin de la vidéo ⇒ Gibt Speicherplatz frei, wenn das Video endet ⇒ Libera spazio al termine del video
+Limpar ⇒ Clear ⇒ Limpiar ⇒ Effacer ⇒ Leeren ⇒ Svuota
+Limpar cache ⇒ Clear cache ⇒ Limpiar caché ⇒ Vider le cache ⇒ Cache leeren ⇒ Svuota cache
+Limpar histórico de busca ⇒ Clear search history ⇒ Borrar historial de búsqueda ⇒ Effacer l'historique de recherche ⇒ Suchverlauf löschen ⇒ Cancella cronologia di ricerca
+Mais bem avaliados ⇒ Top rated ⇒ Mejor valoradas ⇒ Les mieux notés ⇒ Am besten bewertet ⇒ Più votati
+Mais informações ⇒ More info ⇒ Más información ⇒ Plus d'informations ⇒ Mehr Infos ⇒ Altre informazioni
+Maratona e avançado ⇒ Binge-watching and advanced ⇒ Maratón y avanzado ⇒ Marathon et avancé ⇒ Serienmarathon und Erweitert ⇒ Maratona e avanzate
+Maratonar ⇒ Binge-watch ⇒ Maratón ⇒ Marathon ⇒ Serienmarathon ⇒ Maratona
+Marcar como não visto ⇒ Mark as unwatched ⇒ Marcar como no visto ⇒ Marquer comme non vu ⇒ Als ungesehen markieren ⇒ Segna come non visto
+Marcar como visto ⇒ Mark as watched ⇒ Marcar como visto ⇒ Marquer comme vu ⇒ Als gesehen markieren ⇒ Segna come visto
+Marcar todas como lidas ⇒ Mark all as read ⇒ Marcar todas como leídas ⇒ Tout marquer comme lu ⇒ Alle als gelesen markieren ⇒ Segna tutte come lette
+Marcar visto/não visto ⇒ Toggle watched/unwatched ⇒ Marcar visto/no visto ⇒ Marquer vu/non vu ⇒ Gesehen/ungesehen umschalten ⇒ Segna visto/non visto
+Melhor avaliados ⇒ Best rated ⇒ Mejor valorados ⇒ Mieux notés ⇒ Am besten bewertet ⇒ Più votati
+Metadados ⇒ Metadata ⇒ Metadatos ⇒ Métadonnées ⇒ Metadaten ⇒ Metadati
+Mistério ⇒ Mystery ⇒ Misterio ⇒ Mystère ⇒ Mystery ⇒ Mistero
+Modelo ⇒ Model ⇒ Modelo ⇒ Modèle ⇒ Modell ⇒ Modello
+Modelo {model} instalado. ⇒ Model {model} installed. ⇒ Modelo {model} instalado. ⇒ Modèle {model} installé. ⇒ Modell {model} installiert. ⇒ Modello {model} installato.
+Motor de tradução ⇒ Translation engine ⇒ Motor de traducción ⇒ Moteur de traduction ⇒ Übersetzungsdienst ⇒ Motore di traduzione
+Muda os textos do FluxDeck na hora ⇒ Changes FluxDeck's text right away ⇒ Cambia los textos de FluxDeck al instante ⇒ Change les textes de FluxDeck immédiatement ⇒ Ändert die Texte von FluxDeck sofort ⇒ Cambia subito i testi di FluxDeck
+Mudo ⇒ Muted ⇒ Silenciado ⇒ Muet ⇒ Stumm ⇒ Muto
+Mudo (m) ⇒ Mute (m) ⇒ Silenciar (m) ⇒ Muet (m) ⇒ Stumm (m) ⇒ Muto (m)
+Musical ⇒ Musical ⇒ Musical ⇒ Comédie musicale ⇒ Musical ⇒ Musicale
+Máximo de peers ⇒ Maximum peers ⇒ Máximo de peers ⇒ Nombre maximal de pairs ⇒ Maximale Peers ⇒ Massimo di peer
+Música ⇒ Music ⇒ Música ⇒ Musique ⇒ Musik ⇒ Musica
+Nada encontrado com esses filtros. ⇒ Nothing found with these filters. ⇒ No se encontró nada con estos filtros. ⇒ Aucun résultat avec ces filtres. ⇒ Mit diesen Filtern nichts gefunden. ⇒ Nessun risultato con questi filtri.
+Nada encontrado. ⇒ Nothing found. ⇒ No se encontró nada. ⇒ Aucun résultat. ⇒ Nichts gefunden. ⇒ Nessun risultato.
+Nada neste filtro. ⇒ Nothing in this filter. ⇒ Nada en este filtro. ⇒ Rien dans ce filtre. ⇒ Nichts in diesem Filter. ⇒ Niente in questo filtro.
+Nenhum addon de stream instalado. ⇒ No stream addon installed. ⇒ Ningún addon de streams instalado. ⇒ Aucun addon de streams installé. ⇒ Kein Stream-Addon installiert. ⇒ Nessun addon di stream installato.
+Nenhum addon instalado. ⇒ No addons installed. ⇒ Ningún addon instalado. ⇒ Aucun addon installé. ⇒ Keine Addons installiert. ⇒ Nessun addon installato.
+Nenhum aparelho encontrado. Confira se estão na mesma rede e se o firewall libera as portas 3031 (TCP) e 5353/1900 (UDP). ⇒ No devices found. Check that they are on the same network and that the firewall allows ports 3031 (TCP) and 5353/1900 (UDP). ⇒ No se encontró ningún dispositivo. Comprueba que estén en la misma red y que el cortafuegos permita los puertos 3031 (TCP) y 5353/1900 (UDP). ⇒ Aucun appareil trouvé. Vérifiez qu'ils sont sur le même réseau et que le pare-feu autorise les ports 3031 (TCP) et 5353/1900 (UDP). ⇒ Keine Geräte gefunden. Prüfe, ob sie im selben Netzwerk sind und die Firewall die Ports 3031 (TCP) und 5353/1900 (UDP) freigibt. ⇒ Nessun dispositivo trovato. Verifica che siano sulla stessa rete e che il firewall consenta le porte 3031 (TCP) e 5353/1900 (UDP).
+Nenhum catálogo disponível. ⇒ No catalog available. ⇒ Ningún catálogo disponible. ⇒ Aucun catalogue disponible. ⇒ Kein Katalog verfügbar. ⇒ Nessun catalogo disponibile.
+Nenhum catálogo. Instale addons na aba Addons. ⇒ No catalogs. Install addons in the Addons tab. ⇒ Ningún catálogo. Instala addons en la pestaña Addons. ⇒ Aucun catalogue. Installez des addons dans l'onglet Addons. ⇒ Keine Kataloge. Installiere Addons im Reiter Addons. ⇒ Nessun catalogo. Installa gli addon nella scheda Addon.
+Nenhum lançamento nos próximos 60 dias ⇒ No releases in the next 60 days ⇒ Ningún estreno en los próximos 60 días ⇒ Aucune sortie dans les 60 prochains jours ⇒ Keine Veröffentlichungen in den nächsten 60 Tagen ⇒ Nessuna uscita nei prossimi 60 giorni
+Nenhum stream disponível. ⇒ No streams available. ⇒ Ningún stream disponible. ⇒ Aucun stream disponible. ⇒ Keine Streams verfügbar. ⇒ Nessuno stream disponibile.
+Nenhum stream encontrado para este episódio. ⇒ No streams found for this episode. ⇒ No se encontró ningún stream para este episodio. ⇒ Aucun stream trouvé pour cet épisode. ⇒ Keine Streams für diese Folge gefunden. ⇒ Nessuno stream trovato per questo episodio.
+Nenhum stream encontrado para o próximo episódio. ⇒ No streams found for the next episode. ⇒ No se encontró ningún stream para el siguiente episodio. ⇒ Aucun stream trouvé pour l'épisode suivant. ⇒ Keine Streams für die nächste Folge gefunden. ⇒ Nessuno stream trovato per l'episodio successivo.
+Nenhum stream encontrado. ⇒ No streams found. ⇒ No se encontró ningún stream. ⇒ Aucun stream trouvé. ⇒ Keine Streams gefunden. ⇒ Nessuno stream trovato.
+Nenhuma faixa de áudio. ⇒ No audio tracks. ⇒ Ninguna pista de audio. ⇒ Aucune piste audio. ⇒ Keine Audiospuren. ⇒ Nessuna traccia audio.
+Nenhuma legenda online encontrada. ⇒ No online subtitles found. ⇒ No se encontraron subtítulos en línea. ⇒ Aucun sous-titre en ligne trouvé. ⇒ Keine Online-Untertitel gefunden. ⇒ Nessun sottotitolo online trovato.
+Nenhuma notificação. Você é avisado quando sai episódio novo de uma série da sua biblioteca. ⇒ No notifications. You'll be told when a new episode of a series in your library comes out. ⇒ Sin notificaciones. Te avisaremos cuando salga un episodio nuevo de una serie de tu biblioteca. ⇒ Aucune notification. Vous serez prévenu quand un nouvel épisode d'une série de votre bibliothèque sort. ⇒ Keine Benachrichtigungen. Du wirst informiert, wenn eine neue Folge einer Serie in deiner Bibliothek erscheint. ⇒ Nessuna notifica. Verrai avvisato quando esce un nuovo episodio di una serie della tua libreria.
+Nome (A–Z) ⇒ Name (A–Z) ⇒ Nombre (A–Z) ⇒ Nom (A–Z) ⇒ Name (A–Z) ⇒ Nome (A–Z)
+Normalmente não precisa mudar ⇒ Usually no need to change it ⇒ Normalmente no hace falta cambiarlo ⇒ Normalement inutile de le modifier ⇒ Muss normalerweise nicht geändert werden ⇒ Di solito non serve cambiarlo
+Notificações ⇒ Notifications ⇒ Notificaciones ⇒ Notifications ⇒ Benachrichtigungen ⇒ Notifiche
+Notícias ⇒ News ⇒ Noticias ⇒ Actualités ⇒ Nachrichten ⇒ Notizie
+Novidades ⇒ What's new ⇒ Novedades ⇒ Nouveautés ⇒ Neuheiten ⇒ Novità
+Não conectado ⇒ Not connected ⇒ No conectado ⇒ Non connecté ⇒ Nicht verbunden ⇒ Non connesso
+Não consegui abrir o seletor: {e} ⇒ Couldn't open the picker: {e} ⇒ No pude abrir el selector: {e} ⇒ Impossible d'ouvrir le sélecteur : {e} ⇒ Auswahl konnte nicht geöffnet werden: {e} ⇒ Impossibile aprire il selettore: {e}
+Não consegui instalar: {e} ⇒ Couldn't install: {e} ⇒ No pude instalar: {e} ⇒ Impossible d'installer : {e} ⇒ Installation fehlgeschlagen: {e} ⇒ Impossibile installare: {e}
+Não consegui listar os modelos: {e} ⇒ Couldn't list the models: {e} ⇒ No pude listar los modelos: {e} ⇒ Impossible de lister les modèles : {e} ⇒ Modelle konnten nicht aufgelistet werden: {e} ⇒ Impossibile elencare i modelli: {e}
+Não há legenda online para usar como origem ⇒ There is no online subtitle to use as the source ⇒ No hay subtítulo en línea para usar como origen ⇒ Aucun sous-titre en ligne à utiliser comme source ⇒ Es gibt keine Online-Untertitel als Quelle ⇒ Non c'è nessun sottotitolo online da usare come origine
+Não registrado. ⇒ Not registered. ⇒ No registrado. ⇒ Non enregistré. ⇒ Nicht registriert. ⇒ Non registrato.
+O Ollama não está rodando. Siga os passos acima e clique em Verificar. ⇒ Ollama isn't running. Follow the steps above and click Check. ⇒ Ollama no está en ejecución. Sigue los pasos de arriba y pulsa Comprobar. ⇒ Ollama n'est pas en cours d'exécution. Suivez les étapes ci-dessus et cliquez sur Vérifier. ⇒ Ollama läuft nicht. Folge den Schritten oben und klicke auf Prüfen. ⇒ Ollama non è in esecuzione. Segui i passaggi qui sopra e clicca su Verifica.
+O código expirou. Tente de novo. ⇒ The code expired. Try again. ⇒ El código caducó. Inténtalo de nuevo. ⇒ Le code a expiré. Réessayez. ⇒ Der Code ist abgelaufen. Versuche es erneut. ⇒ Il codice è scaduto. Riprova.
+O texto da legenda é enviado ao serviço escolhido (com o Ollama, nada sai do seu computador). As chaves ficam só em <code>~/.config/fluxdeck</code> (permissão 0600). A legenda traduzida é guardada e não é traduzida de novo. ⇒ The subtitle text is sent to the chosen service (with Ollama, nothing leaves your computer). Keys are stored only in <code>~/.config/fluxdeck</code> (permission 0600). The translated subtitle is saved and not translated again. ⇒ El texto del subtítulo se envía al servicio elegido (con Ollama, nada sale de tu ordenador). Las claves se guardan solo en <code>~/.config/fluxdeck</code> (permiso 0600). El subtítulo traducido se guarda y no se vuelve a traducir. ⇒ Le texte du sous-titre est envoyé au service choisi (avec Ollama, rien ne quitte votre ordinateur). Les clés ne sont stockées que dans <code>~/.config/fluxdeck</code> (permission 0600). Le sous-titre traduit est conservé et n'est pas retraduit. ⇒ Der Untertiteltext wird an den gewählten Dienst gesendet (mit Ollama verlässt nichts deinen Computer). Die Schlüssel liegen nur in <code>~/.config/fluxdeck</code> (Berechtigung 0600). Der übersetzte Untertitel wird gespeichert und nicht erneut übersetzt. ⇒ Il testo del sottotitolo viene inviato al servizio scelto (con Ollama non esce nulla dal tuo computer). Le chiavi restano solo in <code>~/.config/fluxdeck</code> (permesso 0600). Il sottotitolo tradotto viene salvato e non viene tradotto di nuovo.
+O texto vai para {v}. ⇒ The text goes to {v}. ⇒ El texto va a {v}. ⇒ Le texte est envoyé à {v}. ⇒ Der Text geht an {v}. ⇒ Il testo viene inviato a {v}.
+Obter chave ↗ ⇒ Get a key ↗ ⇒ Obtener clave ↗ ⇒ Obtenir une clé ↗ ⇒ Schlüssel holen ↗ ⇒ Ottieni chiave ↗
+Ollama (local) ⇒ Ollama (local) ⇒ Ollama (local) ⇒ Ollama (local) ⇒ Ollama (lokal) ⇒ Ollama (locale)
+Ollama (roda no seu computador, sem chave) ⇒ Ollama (runs on your computer, no key) ⇒ Ollama (se ejecuta en tu ordenador, sin clave) ⇒ Ollama (s'exécute sur votre ordinateur, sans clé) ⇒ Ollama (läuft auf deinem Computer, ohne Schlüssel) ⇒ Ollama (gira sul tuo computer, senza chiave)
+Onde o vídeo é exibido ⇒ Where the video is shown ⇒ Dónde se muestra el vídeo ⇒ Où la vidéo est affichée ⇒ Wo das Video angezeigt wird ⇒ Dove viene mostrato il video
+Ontem ⇒ Yesterday ⇒ Ayer ⇒ Hier ⇒ Gestern ⇒ Ieri
+Opções avançadas, separadas por espaço ⇒ Advanced options, separated by spaces ⇒ Opciones avanzadas, separadas por espacios ⇒ Options avancées, séparées par des espaces ⇒ Erweiterte Optionen, durch Leerzeichen getrennt ⇒ Opzioni avanzate, separate da spazi
+Ordenar: {SORTS} ⇒ Sort: {SORTS} ⇒ Ordenar: {SORTS} ⇒ Trier : {SORTS} ⇒ Sortieren: {SORTS} ⇒ Ordina: {SORTS}
+Origem: ⇒ Source: ⇒ Origen: ⇒ Source : ⇒ Quelle: ⇒ Origine:
+Original (faixa padrão do arquivo) ⇒ Original (the file's default track) ⇒ Original (pista predeterminada del archivo) ⇒ Original (piste par défaut du fichier) ⇒ Original (Standardspur der Datei) ⇒ Originale (traccia predefinita del file)
+Os modelos que você já baixou no Ollama ⇒ The models you've already downloaded in Ollama ⇒ Los modelos que ya descargaste en Ollama ⇒ Les modèles que vous avez déjà téléchargés dans Ollama ⇒ Die Modelle, die du bereits in Ollama heruntergeladen hast ⇒ I modelli che hai già scaricato in Ollama
+Outros ⇒ Other ⇒ Otros ⇒ Autres ⇒ Sonstiges ⇒ Altro
+Padrão ⇒ Default ⇒ Predeterminado ⇒ Par défaut ⇒ Standard ⇒ Predefinito
+Para rodar a tradução no seu computador, sem enviar nada para a internet: ⇒ To run translation on your computer, without sending anything to the internet: ⇒ Para ejecutar la traducción en tu ordenador, sin enviar nada a internet: ⇒ Pour traduire sur votre ordinateur, sans rien envoyer sur internet : ⇒ Um die Übersetzung auf deinem Computer auszuführen, ohne etwas ins Internet zu senden: ⇒ Per tradurre sul tuo computer, senza inviare nulla a internet:
+Pasta de cache dos downloads ⇒ Download cache folder ⇒ Carpeta de caché de descargas ⇒ Dossier de cache des téléchargements ⇒ Ordner für den Download-Cache ⇒ Cartella della cache dei download
+Pasta de sincronização ⇒ Sync folder ⇒ Carpeta de sincronización ⇒ Dossier de synchronisation ⇒ Sync-Ordner ⇒ Cartella di sincronizzazione
+Pasta temporária do sistema ⇒ System temp folder ⇒ Carpeta temporal del sistema ⇒ Dossier temporaire du système ⇒ Temporärer Systemordner ⇒ Cartella temporanea di sistema
+Pausar (espaço) ⇒ Pause (space) ⇒ Pausar (espacio) ⇒ Pause (espace) ⇒ Pause (Leertaste) ⇒ Pausa (spazio)
+Pergunta à API quais modelos ela oferece ⇒ Asks the API which models it offers ⇒ Pregunta a la API qué modelos ofrece ⇒ Demande à l'API quels modèles elle propose ⇒ Fragt die API, welche Modelle sie anbietet ⇒ Chiede all'API quali modelli offre
+Player ⇒ Player ⇒ Reproductor ⇒ Lecteur ⇒ Player ⇒ Player
+Player, streaming, contas e dados do app ⇒ Player, streaming, accounts and app data ⇒ Reproductor, streaming, cuentas y datos de la app ⇒ Lecteur, streaming, comptes et données de l'app ⇒ Player, Streaming, Konten und App-Daten ⇒ Player, streaming, account e dati dell'app
+Podcasts ⇒ Podcasts ⇒ Pódcasts ⇒ Podcasts ⇒ Podcasts ⇒ Podcast
+Populares ⇒ Popular ⇒ Populares ⇒ Populaires ⇒ Beliebt ⇒ Popolari
+Por ano ⇒ By year ⇒ Por año ⇒ Par année ⇒ Nach Jahr ⇒ Per anno
+Posição ⇒ Position ⇒ Posición ⇒ Position ⇒ Position ⇒ Posizione
+Preparando arquivo… ⇒ Preparing file… ⇒ Preparando archivo… ⇒ Préparation du fichier… ⇒ Datei wird vorbereitet… ⇒ Preparazione del file…
+Preparando o vídeo… ⇒ Preparing the video… ⇒ Preparando el vídeo… ⇒ Préparation de la vidéo… ⇒ Video wird vorbereitet… ⇒ Preparazione del video…
+Procurando aparelhos na rede (3s)… ⇒ Looking for devices on the network (3s)… ⇒ Buscando dispositivos en la red (3 s)… ⇒ Recherche d'appareils sur le réseau (3 s)… ⇒ Suche nach Geräten im Netzwerk (3 s)… ⇒ Ricerca di dispositivi in rete (3 s)…
+Procurando peers… ⇒ Looking for peers… ⇒ Buscando peers… ⇒ Recherche de pairs… ⇒ Suche nach Peers… ⇒ Ricerca di peer…
+Procurando streams de T{season}E{episode}… ⇒ Looking for streams for S{season}E{episode}… ⇒ Buscando streams de T{season}E{episode}… ⇒ Recherche de streams pour S{season}E{episode}… ⇒ Suche nach Streams für S{season}E{episode}… ⇒ Ricerca di stream per S{season}E{episode}…
+Procurando streams… ⇒ Looking for streams… ⇒ Buscando streams… ⇒ Recherche de streams… ⇒ Suche nach Streams… ⇒ Ricerca di stream…
+Provedor de IA ⇒ AI provider ⇒ Proveedor de IA ⇒ Fournisseur d'IA ⇒ KI-Anbieter ⇒ Provider di IA
+Próximo episódio (n) ⇒ Next episode (n) ⇒ Siguiente episodio (n) ⇒ Épisode suivant (n) ⇒ Nächste Folge (n) ⇒ Episodio successivo (n)
+Próximo episódio em {left}s ⇒ Next episode in {left}s ⇒ Siguiente episodio en {left} s ⇒ Épisode suivant dans {left} s ⇒ Nächste Folge in {left} s ⇒ Prossimo episodio tra {left} s
+Próximo episódio: T{season}E{episode} ⇒ Next episode: S{season}E{episode} ⇒ Siguiente episodio: T{season}E{episode} ⇒ Épisode suivant : S{season}E{episode} ⇒ Nächste Folge: S{season}E{episode} ⇒ Prossimo episodio: S{season}E{episode}
+Próximo episódio: T{season}E{episode} — em {v}s ⇒ Next episode: S{season}E{episode} — in {v}s ⇒ Siguiente episodio: T{season}E{episode} — en {v} s ⇒ Épisode suivant : S{season}E{episode} — dans {v} s ⇒ Nächste Folge: S{season}E{episode} — in {v} s ⇒ Prossimo episodio: S{season}E{episode} — tra {v} s
+Próximos dias ⇒ Coming days ⇒ Próximos días ⇒ Prochains jours ⇒ Nächste Tage ⇒ Prossimi giorni
+Próximos episódios das séries da sua biblioteca ⇒ Upcoming episodes of the series in your library ⇒ Próximos episodios de las series de tu biblioteca ⇒ Prochains épisodes des séries de votre bibliothèque ⇒ Kommende Folgen der Serien in deiner Bibliothek ⇒ Prossimi episodi delle serie della tua libreria
+Página do Ollama ↗ ⇒ Ollama page ↗ ⇒ Página de Ollama ↗ ⇒ Page d'Ollama ↗ ⇒ Ollama-Seite ↗ ⇒ Pagina di Ollama ↗
+Quando não houver legenda no seu idioma, traduz sozinho ao abrir o vídeo ⇒ When there's no subtitle in your language, it translates automatically when the video opens ⇒ Cuando no haya subtítulo en tu idioma, traduce solo al abrir el vídeo ⇒ Quand il n'y a pas de sous-titre dans votre langue, traduit automatiquement à l'ouverture de la vidéo ⇒ Gibt es keine Untertitel in deiner Sprache, wird beim Öffnen des Videos automatisch übersetzt ⇒ Quando non c'è un sottotitolo nella tua lingua, traduce da solo all'apertura del video
+Quando um filme não tem legenda no seu idioma, o player pode traduzir uma legenda existente (normalmente a em inglês) e carregá-la na hora. ⇒ When a movie has no subtitle in your language, the player can translate an existing one (usually English) and load it on the spot. ⇒ Cuando una película no tiene subtítulo en tu idioma, el reproductor puede traducir uno existente (normalmente el inglés) y cargarlo al momento. ⇒ Quand un film n'a pas de sous-titre dans votre langue, le lecteur peut traduire un sous-titre existant (en général l'anglais) et le charger aussitôt. ⇒ Hat ein Film keine Untertitel in deiner Sprache, kann der Player vorhandene (meist englische) übersetzen und sofort laden. ⇒ Quando un film non ha sottotitoli nella tua lingua, il player può tradurne uno esistente (di solito l'inglese) e caricarlo subito.
+Quando uma série da sua biblioteca tiver episódio novo marcado, ele aparece aqui. ⇒ When a series in your library has a new episode scheduled, it shows up here. ⇒ Cuando una serie de tu biblioteca tenga un episodio nuevo programado, aparecerá aquí. ⇒ Quand une série de votre bibliothèque a un nouvel épisode programmé, il apparaît ici. ⇒ Wenn für eine Serie in deiner Bibliothek eine neue Folge ansteht, erscheint sie hier. ⇒ Quando una serie della tua libreria ha un nuovo episodio in programma, compare qui.
+Quanto da cota já foi gasto ⇒ How much of the quota has been used ⇒ Cuánto de la cuota se ha gastado ⇒ Quelle part du quota a été utilisée ⇒ Wie viel vom Kontingent verbraucht ist ⇒ Quanta parte della quota è già stata usata
+Quem faz a tradução ⇒ Who does the translation ⇒ Quién hace la traducción ⇒ Qui effectue la traduction ⇒ Wer übersetzt ⇒ Chi esegue la traduzione
+Reality ⇒ Reality ⇒ Reality ⇒ Téléréalité ⇒ Reality-TV ⇒ Reality
+Registrado. ⇒ Registered. ⇒ Registrado. ⇒ Enregistré. ⇒ Registriert. ⇒ Registrato.
+Registrar como app padrão ⇒ Register as default app ⇒ Registrar como app predeterminada ⇒ Enregistrer comme app par défaut ⇒ Als Standard-App registrieren ⇒ Registra come app predefinita
+Registrar como app padrão de magnet: e stremio:// ⇒ Register as default app for magnet: and stremio:// ⇒ Registrar como app predeterminada de magnet: y stremio:// ⇒ Enregistrer comme app par défaut pour magnet: et stremio:// ⇒ Als Standard-App für magnet: und stremio:// registrieren ⇒ Registra come app predefinita per magnet: e stremio://
+Registre o app para abrir links <code>magnet:</code> e <code>stremio://</code> (o navegador passa a abrir o FluxDeck). Isso cria <code>~/.local/share/applications/fluxdeck.desktop</code> e muda o aplicativo padrão desses dois tipos de link. Dá para desfazer aqui mesmo. ⇒ Register the app to open <code>magnet:</code> and <code>stremio://</code> links (the browser will open FluxDeck). This creates <code>~/.local/share/applications/fluxdeck.desktop</code> and changes the default app for those two link types. You can undo it right here. ⇒ Registra la app para abrir enlaces <code>magnet:</code> y <code>stremio://</code> (el navegador abrirá FluxDeck). Esto crea <code>~/.local/share/applications/fluxdeck.desktop</code> y cambia la aplicación predeterminada de esos dos tipos de enlace. Puedes deshacerlo aquí mismo. ⇒ Enregistrez l'app pour ouvrir les liens <code>magnet:</code> et <code>stremio://</code> (le navigateur ouvrira FluxDeck). Cela crée <code>~/.local/share/applications/fluxdeck.desktop</code> et change l'application par défaut de ces deux types de liens. Vous pouvez l'annuler ici même. ⇒ Registriere die App, um <code>magnet:</code>- und <code>stremio://</code>-Links zu öffnen (der Browser öffnet dann FluxDeck). Dadurch wird <code>~/.local/share/applications/fluxdeck.desktop</code> angelegt und die Standard-App für diese beiden Linktypen geändert. Du kannst es hier rückgängig machen. ⇒ Registra l'app per aprire i link <code>magnet:</code> e <code>stremio://</code> (il browser aprirà FluxDeck). Questo crea <code>~/.local/share/applications/fluxdeck.desktop</code> e cambia l'app predefinita per questi due tipi di link. Puoi annullare qui stesso.
+Registro removido. ⇒ Registration removed. ⇒ Registro eliminado. ⇒ Enregistrement supprimé. ⇒ Registrierung entfernt. ⇒ Registrazione rimossa.
+Reinicie o app para aplicar ⇒ Restart the app to apply ⇒ Reinicia la app para aplicar ⇒ Redémarrez l'app pour appliquer ⇒ App neu starten, um zu übernehmen ⇒ Riavvia l'app per applicare
+Remover ⇒ Remove ⇒ Quitar ⇒ Supprimer ⇒ Entfernen ⇒ Rimuovi
+Remover addon ⇒ Remove addon ⇒ Quitar addon ⇒ Supprimer l'addon ⇒ Addon entfernen ⇒ Rimuovi addon
+Remover da biblioteca ⇒ Remove from library ⇒ Quitar de la biblioteca ⇒ Retirer de la bibliothèque ⇒ Aus der Bibliothek entfernen ⇒ Rimuovi dalla libreria
+Remover registro ⇒ Remove registration ⇒ Quitar registro ⇒ Supprimer l'enregistrement ⇒ Registrierung entfernen ⇒ Rimuovi registrazione
+Reproduzir ⇒ Play ⇒ Reproducir ⇒ Lire ⇒ Abspielen ⇒ Riproduci
+Reproduzir (espaço) ⇒ Play (space) ⇒ Reproducir (espacio) ⇒ Lire (espace) ⇒ Abspielen (Leertaste) ⇒ Riproduci (spazio)
+Reproduzir agora ⇒ Play now ⇒ Reproducir ahora ⇒ Lire maintenant ⇒ Jetzt abspielen ⇒ Riproduci ora
+Reproduzir em… ⇒ Play on… ⇒ Reproducir en… ⇒ Lire sur… ⇒ Abspielen auf… ⇒ Riproduci su…
+Reprodução ⇒ Playback ⇒ Reproducción ⇒ Lecture ⇒ Wiedergabe ⇒ Riproduzione
+Resultados para “{q}” ⇒ Results for “{q}” ⇒ Resultados para “{q}” ⇒ Résultats pour « {q} » ⇒ Ergebnisse für „{q}“ ⇒ Risultati per “{q}”
+Retomar ⇒ Resume ⇒ Reanudar ⇒ Reprendre ⇒ Fortsetzen ⇒ Riprendi
+Romance ⇒ Romance ⇒ Romance ⇒ Romance ⇒ Liebesfilm ⇒ Sentimentale
+Salvo. ⇒ Saved. ⇒ Guardado. ⇒ Enregistré. ⇒ Gespeichert. ⇒ Salvato.
+Segundos antes do fim do episódio ⇒ Seconds before the episode ends ⇒ Segundos antes del final del episodio ⇒ Secondes avant la fin de l'épisode ⇒ Sekunden vor Ende der Folge ⇒ Secondi prima della fine dell'episodio
+Selecione e copie ⇒ Select and copy ⇒ Selecciona y copia ⇒ Sélectionnez et copiez ⇒ Auswählen und kopieren ⇒ Seleziona e copia
+Sem placa NVIDIA detectada: use modelos pequenos ({rec}); no processador é mais lento. ⇒ No NVIDIA card detected: use small models ({rec}); on the CPU it's slower. ⇒ No se detectó tarjeta NVIDIA: usa modelos pequeños ({rec}); en el procesador es más lento. ⇒ Aucune carte NVIDIA détectée : utilisez de petits modèles ({rec}) ; sur le processeur, c'est plus lent. ⇒ Keine NVIDIA-Karte erkannt: nutze kleine Modelle ({rec}); auf dem Prozessor ist es langsamer. ⇒ Nessuna scheda NVIDIA rilevata: usa modelli piccoli ({rec}); sul processore è più lento.
+Servidor de streaming ⇒ Streaming server ⇒ Servidor de streaming ⇒ Serveur de streaming ⇒ Streaming-Server ⇒ Server di streaming
+Sincronia do áudio ⇒ Audio sync ⇒ Sincronización del audio ⇒ Synchronisation audio ⇒ Audiosynchronisation ⇒ Sincronia dell'audio
+Sincronizado. ⇒ Synced. ⇒ Sincronizado. ⇒ Synchronisé. ⇒ Synchronisiert. ⇒ Sincronizzato.
+Sincronizando… ⇒ Syncing… ⇒ Sincronizando… ⇒ Synchronisation… ⇒ Synchronisiere… ⇒ Sincronizzazione…
+Sincronizar agora ⇒ Sync now ⇒ Sincronizar ahora ⇒ Synchroniser maintenant ⇒ Jetzt synchronisieren ⇒ Sincronizza ora
+Sincronizar entre computadores ⇒ Sync between computers ⇒ Sincronizar entre ordenadores ⇒ Synchroniser entre ordinateurs ⇒ Zwischen Computern synchronisieren ⇒ Sincronizza tra computer
+Sinopse oculta (esconder spoilers). ⇒ Synopsis hidden (spoilers hidden). ⇒ Sinopsis oculta (ocultar spoilers). ⇒ Synopsis masqué (spoilers masqués). ⇒ Handlung ausgeblendet (Spoiler ausblenden). ⇒ Trama nascosta (nascondi spoiler).
+Som ⇒ Sound ⇒ Sonido ⇒ Son ⇒ Ton ⇒ Audio
+Sua biblioteca ainda não tem séries ⇒ Your library doesn't have any series yet ⇒ Tu biblioteca aún no tiene series ⇒ Votre bibliothèque ne contient pas encore de séries ⇒ Deine Bibliothek enthält noch keine Serien ⇒ La tua libreria non ha ancora serie
+Sua biblioteca está vazia. Use o <b>+</b> nos cartões do Descobrir ou “Adicionar à biblioteca” na página do título. ⇒ Your library is empty. Use the <b>+</b> on cards in Discover or “Add to library” on a title's page. ⇒ Tu biblioteca está vacía. Usa el <b>+</b> de las tarjetas de Descubrir o “Añadir a la biblioteca” en la página del título. ⇒ Votre bibliothèque est vide. Utilisez le <b>+</b> sur les cartes de Découvrir ou « Ajouter à la bibliothèque » sur la page du titre. ⇒ Deine Bibliothek ist leer. Nutze das <b>+</b> auf den Karten unter Entdecken oder „Zur Bibliothek hinzufügen“ auf der Titelseite. ⇒ La tua libreria è vuota. Usa il <b>+</b> sulle schede di Scopri o “Aggiungi alla libreria” nella pagina del titolo.
+Sua placa: {gpu} ({vram} GB). Recomendado: {rec}. ⇒ Your card: {gpu} ({vram} GB). Recommended: {rec}. ⇒ Tu tarjeta: {gpu} ({vram} GB). Recomendado: {rec}. ⇒ Votre carte : {gpu} ({vram} Go). Recommandé : {rec}. ⇒ Deine Karte: {gpu} ({vram} GB). Empfohlen: {rec}. ⇒ La tua scheda: {gpu} ({vram} GB). Consigliato: {rec}.
+Suspense ⇒ Thriller ⇒ Suspense ⇒ Suspense ⇒ Thriller ⇒ Thriller
+Séries ⇒ Series ⇒ Series ⇒ Séries ⇒ Serien ⇒ Serie
+Talk show ⇒ Talk show ⇒ Programa de entrevistas ⇒ Talk-show ⇒ Talkshow ⇒ Talk show
+Tamanho ⇒ Size ⇒ Tamaño ⇒ Taille ⇒ Größe ⇒ Dimensione
+Tamanho da legenda ⇒ Subtitle size ⇒ Tamaño del subtítulo ⇒ Taille des sous-titres ⇒ Untertitelgröße ⇒ Dimensione dei sottotitoli
+Tela cheia (f) ⇒ Full screen (f) ⇒ Pantalla completa (f) ⇒ Plein écran (f) ⇒ Vollbild (f) ⇒ Schermo intero (f)
+Tela cheia: {e} ⇒ Full screen: {e} ⇒ Pantalla completa: {e} ⇒ Plein écran : {e} ⇒ Vollbild: {e} ⇒ Schermo intero: {e}
+Temporada {s} ⇒ Season {s} ⇒ Temporada {s} ⇒ Saison {s} ⇒ Staffel {s} ⇒ Stagione {s}
+Terror ⇒ Horror ⇒ Terror ⇒ Horreur ⇒ Horror ⇒ Horror
+Testar ⇒ Test ⇒ Probar ⇒ Tester ⇒ Testen ⇒ Prova
+Todos ⇒ All ⇒ Todos ⇒ Tous ⇒ Alle ⇒ Tutti
+Todos os gêneros ⇒ All genres ⇒ Todos los géneros ⇒ Tous les genres ⇒ Alle Genres ⇒ Tutti i generi
+Top ⇒ Top ⇒ Top ⇒ Top ⇒ Top ⇒ Top
+Torrents ativos ⇒ Active torrents ⇒ Torrents activos ⇒ Torrents actifs ⇒ Aktive Torrents ⇒ Torrent attivi
+Traduz uma frase de exemplo com o motor escolhido ⇒ Translates a sample sentence with the chosen engine ⇒ Traduce una frase de ejemplo con el motor elegido ⇒ Traduit une phrase d'exemple avec le moteur choisi ⇒ Übersetzt einen Beispielsatz mit dem gewählten Dienst ⇒ Traduce una frase di esempio con il motore scelto
+Traduzindo a legenda para {name}… ⇒ Translating the subtitle to {name}… ⇒ Traduciendo el subtítulo a {name}… ⇒ Traduction du sous-titre en {name}… ⇒ Untertitel werden auf {name} übersetzt… ⇒ Traduzione del sottotitolo in {name}…
+Traduzindo a legenda… {trPct}% ⇒ Translating the subtitle… {trPct}% ⇒ Traduciendo el subtítulo… {trPct}% ⇒ Traduction du sous-titre… {trPct} % ⇒ Untertitel werden übersetzt… {trPct} % ⇒ Traduzione del sottotitolo… {trPct}%
+Traduzindo… ⇒ Translating… ⇒ Traduciendo… ⇒ Traduction… ⇒ Übersetze… ⇒ Traduzione…
+Traduzindo… {trPct}% (clique para cancelar) ⇒ Translating… {trPct}% (click to cancel) ⇒ Traduciendo… {trPct}% (clic para cancelar) ⇒ Traduction… {trPct} % (cliquez pour annuler) ⇒ Übersetze… {trPct} % (zum Abbrechen klicken) ⇒ Traduzione… {trPct}% (clicca per annullare)
+Traduzir automaticamente ⇒ Translate automatically ⇒ Traducir automáticamente ⇒ Traduire automatiquement ⇒ Automatisch übersetzen ⇒ Traduci automaticamente
+Traduzir para {v} ⇒ Translate to {v} ⇒ Traducir a {v} ⇒ Traduire en {v} ⇒ Ins {v} übersetzen ⇒ Traduci in {v}
+Tradução automática ⇒ Automatic translation ⇒ Traducción automática ⇒ Traduction automatique ⇒ Automatische Übersetzung ⇒ Traduzione automatica
+Tradução de legendas ⇒ Subtitle translation ⇒ Traducción de subtítulos ⇒ Traduction des sous-titres ⇒ Untertitel-Übersetzung ⇒ Traduzione dei sottotitoli
+Tradução falhou: {e} ⇒ Translation failed: {e} ⇒ La traducción falló: {e} ⇒ Échec de la traduction : {e} ⇒ Übersetzung fehlgeschlagen: {e} ⇒ Traduzione non riuscita: {e}
+Trakt conectado. ⇒ Trakt connected. ⇒ Trakt conectado. ⇒ Trakt connecté. ⇒ Trakt verbunden. ⇒ Trakt connesso.
+Transmissão só funciona com torrents; abrindo neste computador. ⇒ Casting only works with torrents; opening on this computer. ⇒ La transmisión solo funciona con torrents; abriendo en este ordenador. ⇒ La diffusion ne fonctionne qu'avec les torrents ; ouverture sur cet ordinateur. ⇒ Das Streamen funktioniert nur mit Torrents; Wiedergabe auf diesem Computer. ⇒ La trasmissione funziona solo con i torrent; apertura su questo computer.
+Transmitindo para {name}… ⇒ Casting to {name}… ⇒ Transmitiendo a {name}… ⇒ Diffusion vers {name}… ⇒ Streame auf {name}… ⇒ Trasmissione a {name}…
+Usa a placa de vídeo para decodificar ⇒ Uses the graphics card to decode ⇒ Usa la tarjeta gráfica para decodificar ⇒ Utilise la carte graphique pour décoder ⇒ Nutzt die Grafikkarte zum Dekodieren ⇒ Usa la scheda video per decodificare
+Uso do mês ⇒ This month's usage ⇒ Uso del mes ⇒ Utilisation du mois ⇒ Nutzung im Monat ⇒ Utilizzo del mese
+Velocidade ( [ ] ) ⇒ Speed ( [ ] ) ⇒ Velocidad ( [ ] ) ⇒ Vitesse ( [ ] ) ⇒ Geschwindigkeit ( [ ] ) ⇒ Velocità ( [ ] )
+Velocidade {s}× ⇒ Speed {s}× ⇒ Velocidad {s}× ⇒ Vitesse {s}× ⇒ Geschwindigkeit {s}× ⇒ Velocità {s}×
+Ver mais ⇒ Show more ⇒ Ver más ⇒ Voir plus ⇒ Mehr anzeigen ⇒ Mostra altro
+Ver menos ⇒ Show less ⇒ Ver menos ⇒ Voir moins ⇒ Weniger anzeigen ⇒ Mostra meno
+Verificando o Ollama… ⇒ Checking Ollama… ⇒ Comprobando Ollama… ⇒ Vérification d'Ollama… ⇒ Ollama wird geprüft… ⇒ Verifica di Ollama…
+Verificar ⇒ Check ⇒ Comprobar ⇒ Vérifier ⇒ Prüfen ⇒ Verifica
+Visto ⇒ Watched ⇒ Visto ⇒ Vu ⇒ Gesehen ⇒ Visto
+Você negou o acesso. ⇒ You denied access. ⇒ Denegaste el acceso. ⇒ Vous avez refusé l'accès. ⇒ Du hast den Zugriff verweigert. ⇒ Hai negato l'accesso.
+Voltar (Esc) ⇒ Back (Esc) ⇒ Volver (Esc) ⇒ Retour (Échap) ⇒ Zurück (Esc) ⇒ Indietro (Esc)
+Volte aqui e clique em <b>Verificar</b>. Se ele estiver instalado mas fechado, rode <code>ollama serve</code>. ⇒ Come back here and click <b>Check</b>. If it's installed but not running, run <code>ollama serve</code>. ⇒ Vuelve aquí y pulsa <b>Comprobar</b>. Si está instalado pero cerrado, ejecuta <code>ollama serve</code>. ⇒ Revenez ici et cliquez sur <b>Vérifier</b>. S'il est installé mais fermé, lancez <code>ollama serve</code>. ⇒ Komm hierher zurück und klicke auf <b>Prüfen</b>. Ist es installiert, aber nicht gestartet, führe <code>ollama serve</code> aus. ⇒ Torna qui e clicca su <b>Verifica</b>. Se è installato ma chiuso, esegui <code>ollama serve</code>.
+Volume {v}% ⇒ Volume {v}% ⇒ Volumen {v} % ⇒ Volume {v} % ⇒ Lautstärke {v} % ⇒ Volume {v}%
+Vídeo e compactados ⇒ Video and archives ⇒ Vídeo y comprimidos ⇒ Vidéo et archives ⇒ Video und Archive ⇒ Video e archivi
+a API não devolveu modelos ⇒ the API returned no models ⇒ la API no devolvió modelos ⇒ l'API n'a renvoyé aucun modèle ⇒ die API hat keine Modelle geliefert ⇒ l'API non ha restituito modelli
+cole a chave aqui ⇒ paste the key here ⇒ pega la clave aquí ⇒ collez la clé ici ⇒ Schlüssel hier einfügen ⇒ incolla qui la chiave
+consultando… ⇒ checking… ⇒ consultando… ⇒ consultation… ⇒ wird abgefragt… ⇒ consultazione…
+ex.: --deband=yes ⇒ e.g. --deband=yes ⇒ p. ej.: --deband=yes ⇒ ex. : --deband=yes ⇒ z. B.: --deband=yes ⇒ es.: --deband=yes
+gemma3:12b — 8,2 GB · recomendado para placas de 10 GB ou mais ⇒ gemma3:12b — 8.2 GB · recommended for cards with 10 GB or more ⇒ gemma3:12b — 8,2 GB · recomendado para tarjetas de 10 GB o más ⇒ gemma3:12b — 8,2 Go · recommandé pour les cartes de 10 Go ou plus ⇒ gemma3:12b — 8,2 GB · empfohlen für Karten mit 10 GB oder mehr ⇒ gemma3:12b — 8,2 GB · consigliato per schede da 10 GB o più
+gemma3:4b — 3,4 GB · rápido, para PCs modestos ⇒ gemma3:4b — 3.4 GB · fast, for modest PCs ⇒ gemma3:4b — 3,4 GB · rápido, para PC modestos ⇒ gemma3:4b — 3,4 Go · rapide, pour PC modestes ⇒ gemma3:4b — 3,4 GB · schnell, für schwächere PCs ⇒ gemma3:4b — 3,4 GB · veloce, per PC modesti
+incluir minha biblioteca na lista “quero assistir” ⇒ include my library in the “want to watch” list ⇒ incluir mi biblioteca en la lista “quiero ver” ⇒ inclure ma bibliothèque dans la liste « à voir » ⇒ meine Bibliothek in die Merkliste aufnehmen ⇒ includi la mia libreria nella lista “da guardare”
+llama3.1:8b — 4,9 GB · bom equilíbrio ⇒ llama3.1:8b — 4.9 GB · good balance ⇒ llama3.1:8b — 4,9 GB · buen equilibrio ⇒ llama3.1:8b — 4,9 Go · bon équilibre ⇒ llama3.1:8b — 4,9 GB · gute Balance ⇒ llama3.1:8b — 4,9 GB · buon equilibrio
+mpv externo (janela separada) ⇒ external mpv (separate window) ⇒ mpv externo (ventana aparte) ⇒ mpv externe (fenêtre séparée) ⇒ Externer mpv (eigenes Fenster) ⇒ mpv esterno (finestra separata)
+peers conectados ⇒ connected peers ⇒ peers conectados ⇒ pairs connectés ⇒ verbundene Peers ⇒ peer connessi
+peers · {pct}% de {v} MiB ⇒ peers · {pct}% of {v} MiB ⇒ peers · {pct} % de {v} MiB ⇒ pairs · {pct} % sur {v} Mio ⇒ Peers · {pct} % von {v} MiB ⇒ peer · {pct}% di {v} MiB
+próximo: T{season}E{episode} ⇒ next: S{season}E{episode} ⇒ siguiente: T{season}E{episode} ⇒ suivant : S{season}E{episode} ⇒ nächste: S{season}E{episode} ⇒ prossimo: S{season}E{episode}
+qwen3:8b — 5,2 GB · multilíngue ⇒ qwen3:8b — 5.2 GB · multilingual ⇒ qwen3:8b — 5,2 GB · multilingüe ⇒ qwen3:8b — 5,2 Go · multilingue ⇒ qwen3:8b — 5,2 GB · mehrsprachig ⇒ qwen3:8b — 5,2 GB · multilingue
+restam {left} min ⇒ {left} min left ⇒ quedan {left} min ⇒ {left} min restantes ⇒ noch {left} Min. ⇒ restano {left} min
+traduzindo… ⇒ translating… ⇒ traduciendo… ⇒ traduction… ⇒ übersetze… ⇒ traduzione…
+{name} — novo episódio ⇒ {name} — new episode ⇒ {name} — nuevo episodio ⇒ {name} — nouvel épisode ⇒ {name} — neue Folge ⇒ {name} — nuovo episodio
+{name} — trailer ⇒ {name} — trailer ⇒ {name} — tráiler ⇒ {name} — bande-annonce ⇒ {name} — Trailer ⇒ {name} — trailer
+{n} episódio visto ⇒ {n} episode watched ⇒ {n} episodio visto ⇒ {n} épisode vu ⇒ {n} Folge gesehen ⇒ {n} episodio visto
+{n} episódios vistos ⇒ {n} episodes watched ⇒ {n} episodios vistos ⇒ {n} épisodes vus ⇒ {n} Folgen gesehen ⇒ {n} episodi visti
+{n} modelo instalado ⇒ {n} model installed ⇒ {n} modelo instalado ⇒ {n} modèle installé ⇒ {n} Modell installiert ⇒ {n} modello installato
+{n} modelos instalados ⇒ {n} models installed ⇒ {n} modelos instalados ⇒ {n} modèles installés ⇒ {n} Modelle installiert ⇒ {n} modelli installati
+{v} de {v2} caracteres ({v3}%) ⇒ {v} of {v2} characters ({v3}%) ⇒ {v} de {v2} caracteres ({v3} %) ⇒ {v} sur {v2} caractères ({v3} %) ⇒ {v} von {v2} Zeichen ({v3} %) ⇒ {v} di {v2} caratteri ({v3}%)
+Áudio (a) ⇒ Audio (a) ⇒ Audio (a) ⇒ Audio (a) ⇒ Audio (a) ⇒ Audio (a)
+Última sincronização: {when} ⇒ Last sync: {when} ⇒ Última sincronización: {when} ⇒ Dernière synchronisation : {when} ⇒ Letzte Synchronisierung: {when} ⇒ Ultima sincronizzazione: {when}
+Ελληνικά (Grego) ⇒ Ελληνικά (Greek) ⇒ Ελληνικά (Griego) ⇒ Ελληνικά (Grec) ⇒ Ελληνικά (Griechisch) ⇒ Ελληνικά (Greco)
+Русский (Russo) ⇒ Русский (Russian) ⇒ Русский (Ruso) ⇒ Русский (Russe) ⇒ Русский (Russisch) ⇒ Русский (Russo)
+עברית (Hebraico) ⇒ עברית (Hebrew) ⇒ עברית (Hebreo) ⇒ עברית (Hébreu) ⇒ עברית (Hebräisch) ⇒ עברית (Ebraico)
+العربية (Árabe) ⇒ العربية (Arabic) ⇒ العربية (Árabe) ⇒ العربية (Arabe) ⇒ العربية (Arabisch) ⇒ العربية (Arabo)
+हिन्दी (Hindi) ⇒ हिन्दी (Hindi) ⇒ हिन्दी (Hindi) ⇒ हिन्दी (Hindi) ⇒ हिन्दी (Hindi) ⇒ हिन्दी (Hindi)
+ไทย (Tailandês) ⇒ ไทย (Thai) ⇒ ไทย (Tailandés) ⇒ ไทย (Thaï) ⇒ ไทย (Thailändisch) ⇒ ไทย (Thailandese)
+— clique em “Atualizar lista” — ⇒ — click “Refresh list” — ⇒ — pulsa “Actualizar lista” — ⇒ — cliquez sur « Actualiser la liste » — ⇒ — klicke auf „Liste aktualisieren“ — ⇒ — clicca “Aggiorna elenco” —
+−10s (←) ⇒ −10s (←) ⇒ −10s (←) ⇒ −10s (←) ⇒ −10s (←) ⇒ −10s (←)
+⏹ Parar ⇒ ⏹ Stop ⇒ ⏹ Detener ⇒ ⏹ Arrêter ⇒ ⏹ Stopp ⇒ ⏹ Ferma
+▶ Reproduzir ⇒ ▶ Play ⇒ ▶ Reproducir ⇒ ▶ Lire ⇒ ▶ Abspielen ⇒ ▶ Riproduci
+▶ Reproduzir automaticamente ⇒ ▶ Play automatically ⇒ ▶ Reproducir automáticamente ⇒ ▶ Lire automatiquement ⇒ ▶ Automatisch abspielen ⇒ ▶ Riproduci automaticamente
+○ Não encontrei o Ollama em ⇒ ○ Couldn't find Ollama at ⇒ ○ No encontré Ollama en ⇒ ○ Ollama introuvable à l'adresse ⇒ ○ Ollama nicht gefunden unter ⇒ ○ Non ho trovato Ollama su
+● Ollama rodando ⇒ ● Ollama running ⇒ ● Ollama en ejecución ⇒ ● Ollama en cours d'exécution ⇒ ● Ollama läuft ⇒ ● Ollama in esecuzione
+✓ Conectado ⇒ ✓ Connected ⇒ ✓ Conectado ⇒ ✓ Connecté ⇒ ✓ Verbunden ⇒ ✓ Connesso
+✓ Marcar temporada como vista ⇒ ✓ Mark season as watched ⇒ ✓ Marcar temporada como vista ⇒ ✓ Marquer la saison comme vue ⇒ ✓ Staffel als gesehen markieren ⇒ ✓ Segna la stagione come vista
+✓ Na biblioteca ⇒ ✓ In library ⇒ ✓ En la biblioteca ⇒ ✓ Dans la bibliothèque ⇒ ✓ In der Bibliothek ⇒ ✓ In libreria
+✓ Registrado como app padrão. ⇒ ✓ Registered as default app. ⇒ ✓ Registrado como app predeterminada. ⇒ ✓ Enregistré comme app par défaut. ⇒ ✓ Als Standard-App registriert. ⇒ ✓ Registrata come app predefinita.
+✕ Cancelar ⇒ ✕ Cancel ⇒ ✕ Cancelar ⇒ ✕ Annuler ⇒ ✕ Abbrechen ⇒ ✕ Annulla
+⬆ Enviar histórico ao Trakt ⇒ ⬆ Send history to Trakt ⇒ ⬆ Enviar historial a Trakt ⇒ ⬆ Envoyer l'historique à Trakt ⇒ ⬆ Verlauf an Trakt senden ⇒ ⬆ Invia cronologia a Trakt
+⬇ Importar do Trakt ⇒ ⬇ Import from Trakt ⇒ ⬇ Importar desde Trakt ⇒ ⬇ Importer depuis Trakt ⇒ ⬇ Von Trakt importieren ⇒ ⬇ Importa da Trakt
+⬇ {v} MiB/s · ⬆ {v2} MiB/s · ⇒ ⬇ {v} MiB/s · ⬆ {v2} MiB/s · ⇒ ⬇ {v} MiB/s · ⬆ {v2} MiB/s · ⇒ ⬇ {v} Mio/s · ⬆ {v2} Mio/s · ⇒ ⬇ {v} MiB/s · ⬆ {v2} MiB/s · ⇒ ⬇ {v} MiB/s · ⬆ {v2} MiB/s ·
+中文 (Chinês) ⇒ 中文 (Chinese) ⇒ 中文 (Chino) ⇒ 中文 (Chinois) ⇒ 中文 (Chinesisch) ⇒ 中文 (Cinese)
+日本語 (Japonês) ⇒ 日本語 (Japanese) ⇒ 日本語 (Japonés) ⇒ 日本語 (Japonais) ⇒ 日本語 (Japanisch) ⇒ 日本語 (Giapponese)
+한국어 (Coreano) ⇒ 한국어 (Korean) ⇒ 한국어 (Coreano) ⇒ 한국어 (Coréen) ⇒ 한국어 (Koreanisch) ⇒ 한국어 (Coreano)
+＋ Adicionar à biblioteca ⇒ ＋ Add to library ⇒ ＋ Añadir a la biblioteca ⇒ ＋ Ajouter à la bibliothèque ⇒ ＋ Zur Bibliothek hinzufügen ⇒ ＋ Aggiungi alla libreria
+🎬 Trailer ⇒ 🎬 Trailer ⇒ 🎬 Tráiler ⇒ 🎬 Bande-annonce ⇒ 🎬 Trailer ⇒ 🎬 Trailer
+📁 Escolher… ⇒ 📁 Choose… ⇒ 📁 Elegir… ⇒ 📁 Choisir… ⇒ 📁 Auswählen… ⇒ 📁 Scegli…
+Lista ⇒ List ⇒ Lista ⇒ Liste ⇒ Liste ⇒ Elenco
+Grade ⇒ Grid ⇒ Cuadrícula ⇒ Grille ⇒ Raster ⇒ Griglia
+Arquivo ⇒ File ⇒ Archivo ⇒ Fichier ⇒ Datei ⇒ File
+Pasta de cache ⇒ Cache folder ⇒ Carpeta de caché ⇒ Dossier de cache ⇒ Cache-Ordner ⇒ Cartella cache
+{n} instalado ⇒ {n} installed ⇒ {n} instalado ⇒ {n} installé ⇒ {n} installiert ⇒ {n} installato
+{n} instalados ⇒ {n} installed ⇒ {n} instalados ⇒ {n} installés ⇒ {n} installiert ⇒ {n} installati
+{n} item ⇒ {n} item ⇒ {n} elemento ⇒ {n} élément ⇒ {n} Element ⇒ {n} elemento
+{n} itens ⇒ {n} items ⇒ {n} elementos ⇒ {n} éléments ⇒ {n} Elemente ⇒ {n} elementi
+https://…/manifest.json  ou  stremio://… ⇒ https://…/manifest.json  or  stremio://… ⇒ https://…/manifest.json  o  stremio://… ⇒ https://…/manifest.json  ou  stremio://… ⇒ https://…/manifest.json  oder  stremio://… ⇒ https://…/manifest.json  o  stremio://…
+(desativado) ⇒ (off) ⇒ (desactivado) ⇒ (désactivé) ⇒ (aus) ⇒ (disattivato)

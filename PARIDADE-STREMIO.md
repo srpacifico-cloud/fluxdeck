@@ -55,6 +55,7 @@ A análise do shell com o Ghidra estourou o tempo limite duas vezes, então o sh
 | DLNA / UPnP (`/dlna`) | ⚠️ implementado (SSDP + AVTransport), **sem aparelho para testar** |
 | Transcodificação para cast (`/hlsv2`) | ✅ ffmpeg gera MP4 fragmentado (h264+aac), sem pular no meio |
 | Dropdown de idiomas de áudio e legenda | ✅ 28 idiomas |
+| Tradução automática de legendas (Google, DeepL, Claude, Gemini, GPT, DeepSeek e Ollama local) | ✅ vai além do Stremio; testada com servidor simulado de cada API e ao vivo com o Google |
 | Pasta de cache escolhível | ✅ vale no próximo vídeo |
 | NZB / FTP | ❌ |
 | Discord Rich Presence | ➖ fora do escopo (decisão do usuário) |

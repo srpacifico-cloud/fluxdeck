@@ -11,8 +11,8 @@ const setHTML = (el, html) => { if (el._h !== html) { el.innerHTML = html; el._h
 const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, sec = s % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(sec).padStart(2, "0"); };
 let embeddedOk = null;
 const embeddedReady = async () => { if (embeddedOk) return true; embeddedOk = await invoke("player_ready").catch(() => false); return embeddedOk; };
-const pset = (name, value) => invoke("player_set", { name, value }).catch(e => toast("Erro: " + e));
-const pcmd = (...args) => invoke("player_cmd", { args: args.map(String) }).catch(e => toast("Erro: " + e));
+const pset = (name, value) => invoke("player_set", { name, value }).catch(e => toast(_t("Erro: {e}", { e: tm(e) })));
+const pcmd = (...args) => invoke("player_cmd", { args: args.map(String) }).catch(e => toast(_t("Erro: {e}", { e: tm(e) })));
 
 function toast(t, ms = 1400) {
   const el = $("#vp-toast"); el.textContent = t; el.classList.add("on");
@@ -68,7 +68,7 @@ listen("mpv-prop", ({ payload: { name, value } }) => {
   }
   drawControls();
 });
-listen("mpv-loaded", async () => { if (P.open) { P.buffering = false; await loadTracks(); pickPreferredTracks(); drawControls(); subPosNow = null; applySubPos(true); } });
+listen("mpv-loaded", async () => { if (P.open) { P.buffering = false; await loadTracks(); pickPreferredTracks(); drawControls(); subPosNow = null; applySubPos(true); autoSubs(); } });
 listen("player-closed", () => { if (P.open) closeEmbeddedUI(); });   // fim do arquivo (o app.js cuida do resto)
 
 async function loadTracks() { try { P.tracks = await invoke("player_tracks"); } catch { P.tracks = []; } if (!$("#vp-menu").hidden) drawMenu(P.menu); }
@@ -92,13 +92,63 @@ function pickPreferredTracks() {
   if (t && !t.selected) pset("sid", t.id);
 }
 
+
+/* ---------- tradução automática de legendas ---------- */
+const tgtCode = () => (settings.subtitleLang && settings.subtitleLang !== "off" ? settings.subtitleLang : "por");
+const tgtName = () => (LANGS.find(l => l[0] === tgtCode()) || [0, tgtCode()])[1];
+const engineName = () => settings.translateEngine === "deepl" ? "DeepL" : settings.translateEngine === "ai" ? ({ claude: "Claude", gemini: "Gemini", gpt: "GPT", deepseek: "DeepSeek", ollama: _t("Ollama (local)") }[settings.aiProvider] || "IA") : "Google";
+
+// qual legenda online serve de origem: a em inglês; senão a primeira que não seja do idioma de destino
+function pickTranslateSource() {
+  const want = langAliases(tgtCode()), list = (P.onlineSubs || []).filter(s => !want.includes((s.lang || "").toLowerCase()));
+  const en = langAliases("eng");
+  return list.find(s => en.includes((s.lang || "").toLowerCase())) || list[0] || null;
+}
+async function translateSub(src, quiet = false) {
+  if (P.translating || !src) return;
+  P.translating = true; P.trPct = 0; P.trKey = String(Date.now());
+  const code = tgtCode(), name = tgtName();
+  if (!quiet) toast(`${_t("Traduzindo a legenda para {name}…", { name })}`, 2200);
+  try {
+    const r = await invoke("translate_subtitle", { url: src.url, target: code, title: P.ctx?.meta?.name || "", key: P.trKey, force: false });
+    if (!P.open) return;
+    await pcmd("sub-add", r.path, "select", `${name} (traduzida)`, code);
+    toast(r.cached ? _t("Legenda traduzida carregada (já estava pronta)") : `${_t("Legenda traduzida para {name} pronta", { name })}`, 2800);
+    setTimeout(loadTracks, 500);
+  } catch (e) { if (P.open) toast(_t("Tradução falhou: {e}", { e: tm(e) }), 6000); }
+  finally { P.translating = false; if (P.open && !$("#vp-menu").hidden && P.menu === "subs") drawMenu("subs"); }
+}
+const cancelTranslate = () => { invoke("translate_cancel").catch(() => {}); toast(_t("Cancelando a tradução…"), 1500); };
+listen("translate-progress", ({ payload }) => {
+  if (!P.open || payload.key !== P.trKey) return;
+  P.trPct = Math.round(payload.done / Math.max(1, payload.total) * 100);
+  toast(`${_t("Traduzindo a legenda… {trPct}%", { trPct: P.trPct })}`, 1600);
+  const b = document.querySelector("#vp-menu .trbtn span"); if (b) b.textContent = `${_t("Traduzindo… {trPct}% (clique para cancelar)", { trPct: P.trPct })}`;
+});
+
+// ao abrir o vídeo: usa a legenda online no seu idioma, ou (se ligado) traduz sozinho
+async function autoSubs() {
+  if (!P.ctx || settings.subtitleLang === "off") return;
+  const want = langAliases(tgtCode()), keyAtStart = P.ctx.videoId;
+  await new Promise(r => setTimeout(r, 1500));
+  await loadTracks();
+  if (!P.open || P.ctx?.videoId !== keyAtStart) return;
+  if (P.tracks.some(t => t.type === "sub" && want.includes((t.lang || "").toLowerCase()))) return;       // o arquivo já tem
+  const online = await fetchAllSubs().catch(() => []);
+  if (!P.open || P.ctx?.videoId !== keyAtStart) return;
+  P.onlineSubs = online;
+  const mine = online.find(s => want.includes((s.lang || "").toLowerCase()));
+  if (mine) { await pcmd("sub-add", mine.url, "select", tgtName(), mine.lang); setTimeout(loadTracks, 500); return; }
+  if (settings.translateAuto && settings.translateEngine && settings.translateEngine !== "off") translateSub(pickTranslateSource(), true);
+}
+
 /* ---------- desenho dos controles ---------- */
 function drawControls() {
   if (!P.open) return;
   $("#vp-cur").textContent = fmt(P.time); $("#vp-dur").textContent = fmt(P.dur);
   const pct = P.dur ? Math.min(100, P.time / P.dur * 100) : 0;
   $("#vp-prog").style.width = pct + "%"; $("#vp-buf").style.width = (P.dur ? Math.min(100, Math.max(P.cache, P.time) / P.dur * 100) : 0) + "%";
-  setHTML($("#vp-pp"), P.pause ? VI_LG.play : VI_LG.pause); $("#vp-pp").title = P.pause ? "Reproduzir (espaço)" : "Pausar (espaço)";
+  setHTML($("#vp-pp"), P.pause ? VI_LG.play : VI_LG.pause); $("#vp-pp").title = P.pause ? _t("Reproduzir (espaço)") : _t("Pausar (espaço)");
   vp.classList.toggle("paused", P.pause && !P.buffering);
   setHTML($("#vp-mute"), P.mute || P.vol === 0 ? VI.volx : P.vol < 50 ? VI.vol1 : VI.vol2);
   if (document.activeElement !== $("#vp-vol")) $("#vp-vol").value = P.mute ? 0 : P.vol;
@@ -108,7 +158,7 @@ function drawControls() {
   // aviso do próximo episódio
   const left = P.dur - P.time, c = P.ctx;
   if (c?.nextVideo && settings.bingeWatching && P.dur > 60 && left < (settings.nextEpisodeSecs || 35) && !P.nextDismissed) {
-    $("#vp-next").hidden = false; $("#vp-next-t").textContent = `Próximo episódio: T${c.nextVideo.season}E${c.nextVideo.episode} — em ${Math.max(0, Math.round(left))}s`;
+    $("#vp-next").hidden = false; $("#vp-next-t").textContent = `${_t("Próximo episódio: T{season}E{episode} — em {v}s", { season: c.nextVideo.season, episode: c.nextVideo.episode, v: Math.max(0, Math.round(left)) })}`;
   } else $("#vp-next").hidden = true;
 }
 $("#vp-vol").oninput = e => { const v = +e.target.value; P.vol = v; localStorage.vol = v; pset("volume", v); if (P.mute) { P.mute = false; pset("mute", false); } drawControls(); };
@@ -117,12 +167,12 @@ $("#vp-vol").oninput = e => { const v = +e.target.value; P.vol = v; localStorage
 const togglePause = () => { P.pause = !P.pause; pset("pause", P.pause); drawControls(); };
 const seekBy = s => { pcmd("seek", s, "relative"); toast((s > 0 ? "+" : "") + s + "s"); };
 const seekTo = t => { P.time = t; pcmd("seek", t, "absolute"); drawControls(); };
-const setVol = v => { v = Math.max(0, Math.min(130, v)); P.vol = v; localStorage.vol = v; pset("volume", v); toast("Volume " + Math.round(v) + "%"); drawControls(); };
+const setVol = v => { v = Math.max(0, Math.min(130, v)); P.vol = v; localStorage.vol = v; pset("volume", v); toast(_t("Volume {v}%", { v: Math.round(v) })); drawControls(); };
 const toggleMute = () => { P.mute = !P.mute; pset("mute", P.mute); drawControls(); };
 let fs = false;
-const toggleFs = async () => { try { fs = await invoke("toggle_fullscreen"); } catch (e) { toast("Tela cheia: " + e); } drawControls(); applySubPos(); };
+const toggleFs = async () => { try { fs = await invoke("toggle_fullscreen"); } catch (e) { toast(_t("Tela cheia: {e}", { e: tm(e) })); } drawControls(); applySubPos(); };
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
-const setSpeed = s => { P.speed = s; pset("speed", s); toast("Velocidade " + s + "×"); drawControls(); };
+const setSpeed = s => { P.speed = s; pset("speed", s); toast(_t("Velocidade {s}×", { s })); drawControls(); };
 
 function playOther(v) {
   if (!v || !P.ctx) return;
@@ -155,42 +205,52 @@ vp.addEventListener("click", e => {
 /* ---------- menus: legendas, áudio, velocidade ---------- */
 const trackLabel = t => {
   const l = LANGS.find(x => langAliases(x[0]).includes((t.lang || "").toLowerCase()));
-  return `${l ? l[1] : t.lang || "Desconhecido"}${t.title ? " — " + t.title : ""}${t.forced ? " (forçada)" : ""}${t.external ? " ↗" : ""}`;
+  return `${l ? l[1] : t.lang || _t("Desconhecido")}${t.title ? " — " + t.title : ""}${t.forced ? _t(" (forçada)") : ""}${t.external ? " ↗" : ""}`;
 };
 function menuBtn(label, sel, fn, extra = "") { const b = document.createElement("button"); b.className = sel ? "sel" : ""; b.innerHTML = `<span>${esc(label)}</span><span>${sel ? "✓" : esc(extra)}</span>`; b.onclick = fn; return b; }
 
 async function drawMenu(kind) {
   P.menu = kind; const m = $("#vp-menu"); m.hidden = false; m.innerHTML = "";
   if (kind === "audio") {
-    m.insertAdjacentHTML("beforeend", "<h4>Áudio</h4>");
+    m.insertAdjacentHTML("beforeend", _t("<h4>Áudio</h4>"));
     const list = P.tracks.filter(t => t.type === "audio");
-    if (!list.length) m.insertAdjacentHTML("beforeend", `<div class="mut small" style="padding:8px 10px">Nenhuma faixa de áudio.</div>`);
+    if (!list.length) m.insertAdjacentHTML("beforeend", `<div class="mut small" style="padding:8px 10px">${_t("Nenhuma faixa de áudio.")}</div>`);
     list.forEach(t => m.append(menuBtn(trackLabel(t), t.selected, async () => { await pset("aid", t.id); setTimeout(loadTracks, 200); }, `${(t.codec || "").toUpperCase()}${t.channels ? " " + t.channels + "ch" : ""}`)));
-    m.insertAdjacentHTML("beforeend", `<h4>Sincronia do áudio</h4>`);
-    adjRow(m, "Atraso", () => (P.audioDelay || 0), d => { P.audioDelay = Math.round(((P.audioDelay || 0) + d) * 10) / 10; pset("audio-delay", P.audioDelay); drawMenu("audio"); }, 0.1, "s");
+    m.insertAdjacentHTML("beforeend", `<h4>${_t("Sincronia do áudio")}</h4>`);
+    adjRow(m, _t("Atraso"), () => (P.audioDelay || 0), d => { P.audioDelay = Math.round(((P.audioDelay || 0) + d) * 10) / 10; pset("audio-delay", P.audioDelay); drawMenu("audio"); }, 0.1, "s");
   } else if (kind === "subs") {
-    m.insertAdjacentHTML("beforeend", "<h4>Legendas</h4>");
+    m.insertAdjacentHTML("beforeend", _t("<h4>Legendas</h4>"));
     const list = P.tracks.filter(t => t.type === "sub");
-    m.append(menuBtn("Desativadas", !list.some(t => t.selected), async () => { await pset("sid", "no"); setTimeout(loadTracks, 200); }));
+    m.append(menuBtn(_t("Desativadas"), !list.some(t => t.selected), async () => { await pset("sid", "no"); setTimeout(loadTracks, 200); }));
     list.forEach(t => m.append(menuBtn(trackLabel(t), t.selected, async () => { await pset("sid", t.id); setTimeout(loadTracks, 200); }, (t.codec || "").toUpperCase())));
-    m.insertAdjacentHTML("beforeend", "<h4>Ajustes</h4>");
-    adjRow(m, "Atraso", () => P.subDelay || 0, d => { const v = Math.round(((P.subDelay || 0) + d) * 10) / 10; pset("sub-delay", v); P.subDelay = v; drawMenu("subs"); }, 0.1, "s");
-    adjRow(m, "Tamanho", () => P.subScale ?? (settings.subtitleSize || 100) / 100, d => { P.subScale = Math.max(0.3, Math.round(((P.subScale ?? (settings.subtitleSize || 100) / 100) + d) * 100) / 100); pset("sub-scale", P.subScale); drawMenu("subs"); }, 0.1, "×");
-    adjRow(m, "Posição", () => P.subPos ?? 100, d => { P.subPos = Math.max(40, Math.min(100, (P.subPos ?? 100) + d)); subPosNow = null; applySubPos(true); drawMenu("subs"); }, 5, "%");
+    m.insertAdjacentHTML("beforeend", _t("<h4>Ajustes</h4>"));
+    adjRow(m, _t("Atraso"), () => P.subDelay || 0, d => { const v = Math.round(((P.subDelay || 0) + d) * 10) / 10; pset("sub-delay", v); P.subDelay = v; drawMenu("subs"); }, 0.1, "s");
+    adjRow(m, _t("Tamanho"), () => P.subScale ?? (settings.subtitleSize || 100) / 100, d => { P.subScale = Math.max(0.3, Math.round(((P.subScale ?? (settings.subtitleSize || 100) / 100) + d) * 100) / 100); pset("sub-scale", P.subScale); drawMenu("subs"); }, 0.1, "×");
+    adjRow(m, _t("Posição"), () => P.subPos ?? 100, d => { P.subPos = Math.max(40, Math.min(100, (P.subPos ?? 100) + d)); subPosNow = null; applySubPos(true); drawMenu("subs"); }, 5, "%");
     // legendas online (addons de legendas, p.ex. OpenSubtitles)
-    m.insertAdjacentHTML("beforeend", `<h4>Legendas online</h4><div class="mut small" id="osLoad" style="padding:4px 10px">Buscando…</div>`);
+    m.insertAdjacentHTML("beforeend", `<h4>${_t("Legendas online")}</h4><div class="mut small" id="osLoad" style="padding:4px 10px">${_t("Buscando…")}</div>`);
     if (!P.onlineSubs) P.onlineSubs = await fetchAllSubs().catch(() => []);
     const box = $("#osLoad"); if (!box) return;
     box.remove();
-    if (!P.onlineSubs.length) m.insertAdjacentHTML("beforeend", `<div class="mut small" style="padding:4px 10px">Nenhuma legenda online encontrada.</div>`);
+    if (!P.onlineSubs.length) m.insertAdjacentHTML("beforeend", `<div class="mut small" style="padding:4px 10px">${_t("Nenhuma legenda online encontrada.")}</div>`);
     const byLang = {}; P.onlineSubs.forEach(s => (byLang[s.lang] ||= []).push(s));
     const prefer = langAliases(settings.subtitleLang || "por");
     Object.entries(byLang).sort(([a], [b]) => (prefer.includes(b.toLowerCase()) ? 1 : 0) - (prefer.includes(a.toLowerCase()) ? 1 : 0)).forEach(([lg, arr]) => {
       const l = LANGS.find(x => langAliases(x[0]).includes(lg.toLowerCase()));
-      m.append(menuBtn(`${l ? l[1] : lg} (${arr.length})`, false, async () => { await pcmd("sub-add", arr[0].url, "select", arr[0].id || "online", lg); toast("Legenda carregada"); setTimeout(loadTracks, 400); }, "＋"));
+      m.append(menuBtn(`${l ? l[1] : lg} (${arr.length})`, false, async () => { await pcmd("sub-add", arr[0].url, "select", arr[0].id || "online", lg); toast(_t("Legenda carregada")); setTimeout(loadTracks, 400); }, "＋"));
     });
+    // tradução automática
+    if (settings.translateEngine && settings.translateEngine !== "off") {
+      m.insertAdjacentHTML("beforeend", `<h4>${_t("Tradução automática")}</h4>`);
+      const src = pickTranslateSource();
+      const b = menuBtn(P.translating ? `${_t("Traduzindo…")} ${P.trPct || 0}${_t("% (clique para cancelar)")}` : `${_t("Traduzir para {v}", { v: tgtName() })}`, false, () => (P.translating ? cancelTranslate() : translateSub(src)), engineName());
+      b.classList.add("trbtn");
+      if (!src && !P.translating) { b.disabled = true; b.style.opacity = ".5"; b.title = _t("Não há legenda online para usar como origem"); }
+      m.append(b);
+      m.insertAdjacentHTML("beforeend", `<div class="mut small" style="padding:2px 10px 6px">${src ? `${_t("Origem:")} ${esc((LANGS.find(l => langAliases(l[0]).includes((src.lang || "").toLowerCase())) || [0, src.lang])[1])}. ` : ""}${settings.translateEngine === "ai" && settings.aiProvider === "ollama" ? _t("A tradução roda no seu computador.") : `${_t("O texto vai para {v}.", { v: esc(engineName()) })}`}</div>`);
+    }
   } else if (kind === "speed") {
-    m.insertAdjacentHTML("beforeend", "<h4>Velocidade</h4>");
+    m.insertAdjacentHTML("beforeend", _t("<h4>Velocidade</h4>"));
     SPEEDS.forEach(s => m.append(menuBtn(s + "×", Math.abs(P.speed - s) < 0.01, () => { setSpeed(s); $("#vp-menu").hidden = true; })));
   }
 }
@@ -246,7 +306,7 @@ document.addEventListener("keydown", e => {
   else if (k === "ArrowRight") seekBy(e.shiftKey ? 60 : 10);
   else if (k === "ArrowUp") setVol(P.vol + 5);
   else if (k === "ArrowDown") setVol(P.vol - 5);
-  else if (k === "m") { toggleMute(); toast(P.mute ? "Mudo" : "Som"); }
+  else if (k === "m") { toggleMute(); toast(P.mute ? _t("Mudo") : _t("Som")); }
   else if (k === "f") toggleFs();
   else if (k === "c") toggleMenu("subs");
   else if (k === "a") toggleMenu("audio");
@@ -254,8 +314,8 @@ document.addEventListener("keydown", e => {
   else if (k === "[") setSpeed(Math.max(0.25, Math.round((P.speed - 0.25) * 100) / 100));
   else if (k === "n" && P.ctx?.nextVideo) playOther(P.ctx.nextVideo);
   else if (k === "p" && P.ctx?.prevVideo) playOther(P.ctx.prevVideo);
-  else if (k === "z") pset("sub-delay", Math.round((P.subDelay - 0.1) * 10) / 10), toast("Atraso da legenda −0,1s");
-  else if (k === "x") pset("sub-delay", Math.round((P.subDelay + 0.1) * 10) / 10), toast("Atraso da legenda +0,1s");
+  else if (k === "z") pset("sub-delay", Math.round((P.subDelay - 0.1) * 10) / 10), toast(_t("Atraso da legenda −0,1s"));
+  else if (k === "x") pset("sub-delay", Math.round((P.subDelay + 0.1) * 10) / 10), toast(_t("Atraso da legenda +0,1s"));
   else if (k === "Escape") { if (!$("#vp-menu").hidden) $("#vp-menu").hidden = true; else if (fs) toggleFs(); else exitPlayer(); }
   else used = false;
   if (used) { e.preventDefault(); e.stopImmediatePropagation(); bumpIdle(); }

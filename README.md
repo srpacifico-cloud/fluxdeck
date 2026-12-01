@@ -8,6 +8,7 @@ Interface em português, inspirada no Stremio, escrita em **Rust + Tauri 2** com
 - **Download rápido**: sem teto artificial de velocidade (o Stremio limita em ~2,5 MB/s), DHT, uTP e até 500 peers.
 - **Player embutido** (libmpv por baixo da interface): barra de controle flutuante, legendas (faixas do arquivo + OpenSubtitles),
   troca de áudio, velocidade, tela cheia, retomar de onde parou e próximo episódio automático.
+- **Tradução de legendas** quando não há no seu idioma: Google (sem chave), DeepL, uma API de IA (Claude, Gemini, GPT, DeepSeek) ou o **Ollama** rodando no seu computador, sem enviar nada para a internet. Com cache.
 - **Addons no protocolo Stremio**: catálogos, metadados, streams e legendas. Instale por URL (`manifest.json` ou `stremio://`).
 - **Telas**: Início (banner em destaque e "Continuar assistindo"), Descobrir, Biblioteca, Calendário, Addons e Configurações.
 - **Integrações**: Trakt (login por código/PKCE, scrobble e importação), sincronização por pasta (Syncthing/Nextcloud/Dropbox),
@@ -49,3 +50,7 @@ webview. As chaves do Trakt nunca vão para a pasta de sincronização.
   você tem direito de acessar.
 - Ainda sem licença definida.
 Projeto pessoal em desenvolvimento.
+
+## Idiomas da interface
+
+Português (Brasil), English, Español, Français, Deutsch e Italiano. Em Configurações → Idioma há o seletor (ou "Automático", que segue o sistema). Para acrescentar um idioma: edite `tools/tr*.txt` (uma coluna a mais), ajuste `CODES` em `tools/build_i18n.py` e `LANG_LIST` em `ui/i18n.js`, e rode `python3 tools/build_i18n.py`, que gera `ui/i18n/<código>.js` e confere placeholders e tags.

@@ -4,6 +4,7 @@ mod local;
 mod mpris;
 mod player;
 mod settings;
+mod translate;
 mod trakt;
 
 use std::sync::{Arc, Mutex};
@@ -291,6 +292,93 @@ fn sync_write(content: String, state: State<'_, AppState>) -> Result<u64, String
     Ok(mtime_ms(&p))
 }
 
+/* ---- tradução de legendas ---- */
+#[tauri::command]
+async fn translate_subtitle(app: AppHandle, url: String, target: String, title: String, key: String, force: Option<bool>, state: State<'_, AppState>) -> Result<Value, String> {
+    let cfg = state.settings.lock().unwrap().clone();
+    let k = key.clone();
+    let r = translate::translate_url(&cfg, &translate::Endpoints::from_settings(&cfg), &url, &target, &title, force.unwrap_or(false), move |done, total| {
+        use tauri::Emitter;
+        let _ = app.emit("translate-progress", json!({ "key": k, "done": done, "total": total }));
+    })
+    .await?;
+    Ok(json!({ "path": r.path, "cached": r.cached, "lines": r.lines, "engine": cfg.translate_engine }))
+}
+
+#[tauri::command]
+async fn ollama_status(state: State<'_, AppState>) -> Result<Value, String> {
+    let ep = translate::Endpoints::from_settings(&state.settings.lock().unwrap());
+    Ok(translate::ollama_status(&ep).await)
+}
+
+/// Baixa um modelo pelo Ollama, emitindo `ollama-pull` com o progresso.
+#[tauri::command]
+async fn ollama_pull(app: AppHandle, model: String, state: State<'_, AppState>) -> Result<(), String> {
+    let ep = translate::Endpoints::from_settings(&state.settings.lock().unwrap());
+    let m = model.clone();
+    translate::ollama_pull(&ep, &model, move |v| {
+        use tauri::Emitter;
+        let _ = app.emit("ollama-pull", json!({ "model": m, "status": v["status"], "completed": v["completed"], "total": v["total"] }));
+    })
+    .await
+}
+
+#[tauri::command]
+fn ollama_pull_cancel() {
+    translate::PULL_CANCEL.store(true, std::sync::atomic::Ordering::SeqCst);
+}
+
+#[tauri::command]
+fn hw_info() -> Value {
+    translate::hw_info()
+}
+
+#[tauri::command]
+fn translate_cancel() {
+    translate::CANCEL.store(true, std::sync::atomic::Ordering::SeqCst);
+}
+
+/// Traduz duas frases de exemplo com o motor e a chave atuais (botão "Testar" das Configurações).
+#[tauri::command]
+async fn translate_test(target: String, state: State<'_, AppState>) -> Result<Vec<String>, String> {
+    let cfg = state.settings.lock().unwrap().clone();
+    translate::test(&cfg, &translate::Endpoints::from_settings(&cfg), &target).await
+}
+
+#[tauri::command]
+async fn deepl_usage(state: State<'_, AppState>) -> Result<Value, String> {
+    let key = state.settings.lock().unwrap().deepl_key.clone();
+    translate::deepl_usage(&translate::Endpoints::default(), &key).await
+}
+
+#[tauri::command]
+async fn ai_list_models(provider: String, state: State<'_, AppState>) -> Result<Vec<String>, String> {
+    let (key, ep) = {
+        let s = state.settings.lock().unwrap();
+        let ep = translate::Endpoints::from_settings(&s);
+        let key = match provider.as_str() {
+            "claude" => s.ai_key_claude.clone(),
+            "gemini" => s.ai_key_gemini.clone(),
+            "gpt" => s.ai_key_gpt.clone(),
+            "ollama" => String::new(),
+            _ => s.ai_key_deepseek.clone(),
+        };
+        (key, ep)
+    };
+    translate::list_models(&ep, &provider, &key).await
+}
+
+/// Abre no navegador só endereços https de sites conhecidos (páginas para criar chaves de API, Trakt).
+#[tauri::command]
+fn open_external(url: String) -> Result<(), String> {
+    const OK: &[&str] = &["trakt.tv", "console.anthropic.com", "aistudio.google.com", "platform.openai.com", "platform.deepseek.com", "www.deepl.com", "ollama.com"];
+    let host = url.strip_prefix("https://").and_then(|r| r.split('/').next()).unwrap_or("");
+    if !OK.contains(&host) {
+        return Err("endereço não permitido".into());
+    }
+    std::process::Command::new("xdg-open").arg(&url).spawn().map(|_| ()).map_err(|e| e.to_string())
+}
+
 #[tauri::command]
 fn trakt_status() -> bool {
     trakt::connected()
@@ -328,6 +416,20 @@ fn open_trakt_url(url: String) -> Result<(), String> {
 }
 
 /* ---- player embutido (libmpv dentro da janela) ---- */
+/// Textos da bandeja no idioma escolhido ("auto" segue o idioma do sistema).
+fn tray_labels(pref: &str) -> (&'static str, &'static str) {
+    let sys = std::env::var("LC_ALL").or_else(|_| std::env::var("LC_MESSAGES")).or_else(|_| std::env::var("LANG")).unwrap_or_default();
+    let code = if pref.is_empty() || pref == "auto" { sys.chars().take(2).collect::<String>().to_lowercase() } else { pref.to_string() };
+    match code.as_str() {
+        "pt" => ("Mostrar", "Sair"),
+        "es" => ("Mostrar", "Salir"),
+        "fr" => ("Afficher", "Quitter"),
+        "de" => ("Anzeigen", "Beenden"),
+        "it" => ("Mostra", "Esci"),
+        _ => ("Show", "Quit"),
+    }
+}
+
 /// Notificação do sistema (libnotify). Os textos vão como argumentos separados, nunca por shell.
 #[tauri::command]
 fn notify(title: String, body: String) {
@@ -556,8 +658,10 @@ fn main() {
                 eprintln!("[player] embutido indisponível: {e}");
             }
             // bandeja do sistema (como o shell do Stremio)
-            let show = MenuItem::with_id(app, "show", "Mostrar", true, None::<&str>)?;
-            let quit = MenuItem::with_id(app, "quit", "Sair", true, None::<&str>)?;
+            let ui_lang = app.state::<AppState>().settings.lock().unwrap().ui_lang.clone();
+            let (l_show, l_quit) = tray_labels(&ui_lang);
+            let show = MenuItem::with_id(app, "show", l_show, true, None::<&str>)?;
+            let quit = MenuItem::with_id(app, "quit", l_quit, true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&show, &quit])?;
             let mut tray = TrayIconBuilder::new().tooltip("FluxDeck").menu(&menu).on_menu_event(|app, ev| match ev.id.as_ref() {
                 "show" => {
@@ -580,7 +684,7 @@ fn main() {
             get_settings, set_settings, cache_size, clear_cache, take_launch_magnet,
             cast_discover, cast_start, cast_control, cast_stop,
             notify, media_meta, open_local, path_kind, handlers_registered, register_handlers, unregister_handlers, player_ready, player_load, player_stop, player_cmd, player_set, player_tracks, set_fullscreen, toggle_fullscreen,
-            sync_read, sync_write, trakt_status, trakt_device_start, trakt_device_poll, trakt_logout, trakt_request, open_trakt_url
+            sync_read, sync_write, translate_subtitle, translate_cancel, ollama_status, ollama_pull, ollama_pull_cancel, hw_info, translate_test, deepl_usage, ai_list_models, open_external, trakt_status, trakt_device_start, trakt_device_poll, trakt_logout, trakt_request, open_trakt_url
         ])
         .run(tauri::generate_context!())
         .expect("erro ao rodar o app");

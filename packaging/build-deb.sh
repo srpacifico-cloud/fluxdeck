@@ -37,7 +37,17 @@ cat > "$STAGE/usr/share/applications/$NAME.desktop" <<EOF
 Type=Application
 Name=FluxDeck
 GenericName=Player de torrents
+GenericName[en]=Torrent player
+GenericName[es]=Reproductor de torrents
+GenericName[fr]=Lecteur de torrents
+GenericName[de]=Torrent-Player
+GenericName[it]=Player di torrent
 Comment=Assista filmes e séries por torrent sem esperar o download
+Comment[en]=Watch movies and series by torrent without waiting for the download
+Comment[es]=Mira películas y series por torrent sin esperar la descarga
+Comment[fr]=Regardez films et séries par torrent sans attendre le téléchargement
+Comment[de]=Filme und Serien per Torrent ansehen, ohne auf den Download zu warten
+Comment[it]=Guarda film e serie via torrent senza aspettare il download
 Exec=$NAME %U
 Icon=$NAME
 Terminal=false
