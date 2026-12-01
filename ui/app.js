@@ -4,7 +4,13 @@ const { listen } = window.__TAURI__.event;
 const $ = (s, r = document) => r.querySelector(s);
 const view = $("#view");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const setStatus = t => $("#status").textContent = t || "";
+// imagem que não carrega: some (o logo de addon é removido). Fica aqui, e não em onerror="…", porque a CSP não aceita script inline.
+document.addEventListener("error", e => {
+  const t = e.target;
+  if (!t || t.tagName !== "IMG") return;
+  if (t.closest(".aicon")) t.remove(); else t.style.visibility = "hidden";
+}, true);
+const setStatus = t =>$("#status").textContent = t || "";
 const CINEMETA = "https://v3-cinemeta.strem.io";
 
 /* ---------- armazenamento local (equivale ao localStorage do Stremio) ---------- */
@@ -90,7 +96,7 @@ function card(m, opts = {}) {
     const sub = [year, rate].filter(Boolean).join(" · ");
     const pct = Math.max(0, Math.min(100, Math.round((opts.progress || 0) * 100)));
     el.className = "card rich lib";
-    el.innerHTML = `<div class="pw"><img class="poster" loading="lazy" src="${esc(m.poster || "")}" alt="" onerror="this.style.visibility='hidden'">
+    el.innerHTML = `<div class="pw"><img class="poster" loading="lazy" src="${esc(m.poster || "")}" alt="">
         ${opts.seen ? `<span class="seen" title="${esc(opts.seenTitle || _t("Visto"))}">${ICO.eye}${opts.seenCount ? `<b>${opts.seenCount}</b>` : ""}</span>` : ""}
         <button class="qrm" title="${_t("Remover da biblioteca")}">${ICO.x}</button>
         <button class="qplay" title="${_t("Assistir")}">${ICO.play}</button>
@@ -105,7 +111,7 @@ function card(m, opts = {}) {
     const year = String(m.releaseInfo || m.year || "").split("–")[0].trim(), rate = m.imdbRating ? `★ ${m.imdbRating}` : "";
     const sub = [year, rate].filter(Boolean).join(" · ");
     const inLib = !!library[m.id];
-    el.innerHTML = `<div class="pw"><img class="poster" loading="lazy" src="${esc(m.poster || "")}" alt="" onerror="this.style.visibility='hidden'">
+    el.innerHTML = `<div class="pw"><img class="poster" loading="lazy" src="${esc(m.poster || "")}" alt="">
         <button class="qadd ${inLib ? "in" : ""}" title="${inLib ? _t("Remover da biblioteca") : _t("Adicionar à biblioteca")}">${inLib ? ICO.check : ICO.plus}</button>
         <button class="qplay" title="${_t("Assistir")}">${ICO.play}</button></div>
       <div class="t" title="${esc(m.name)}">${esc(m.name)}</div><div class="s">${esc(sub) || "&nbsp;"}</div>`;
@@ -119,7 +125,7 @@ function card(m, opts = {}) {
     return el;
   }
   const prog = opts.progress ? `<div class="bar"><i style="width:${Math.min(100, opts.progress * 100)}%"></i></div>` : "";
-  el.innerHTML = `<img class="poster" loading="lazy" src="${esc(m.poster || "")}" alt="" onerror="this.style.visibility='hidden'">${prog}
+  el.innerHTML = `<img class="poster" loading="lazy" src="${esc(m.poster || "")}" alt="">${prog}
     ${opts.badge ? `<span class="badge">${esc(opts.badge)}</span>` : ""}
     ${opts.onRemove ? `<button class="x" title="${_t("Remover")}">✕</button>` : ""}
     <div class="t" title="${esc(m.name)}">${esc(m.name)}</div>`;
@@ -217,7 +223,7 @@ function cwCard(i) {
   const pct = Math.max(0, Math.min(100, Math.round((i._pct || 0) * 100)));
   const left = i.progress?.duration ? Math.max(1, Math.round((i.progress.duration - i.progress.time) / 60)) : 0;
   const sub = [i._badge, left ? `${_t("restam {left} min", { left })}` : (i.nextVideo ? `${_t("próximo: T{season}E{episode}", { season: i.nextVideo.season, episode: i.nextVideo.episode })}` : "")].filter(Boolean).join(" · ");
-  el.innerHTML = `<div class="cw-thumb"><img loading="lazy" src="${esc(i.poster || "")}" alt="" onerror="this.style.visibility='hidden'"><button class="cw-play" title="${_t("Retomar")}">${ICO.play}</button></div>
+  el.innerHTML = `<div class="cw-thumb"><img loading="lazy" src="${esc(i.poster || "")}" alt=""><button class="cw-play" title="${_t("Retomar")}">${ICO.play}</button></div>
     <div class="cw-body"><b title="${esc(i.name)}">${esc(i.name)}</b><span class="mut small">${esc(sub)}</span><div class="cw-bar"><i style="width:${pct}%"></i></div>${pct ? `<span class="cw-pct">${pct}%</span>` : ""}</div>`;
   const url = `#/detail/${i.type}/${encodeURIComponent(i.id)}`;
   el.onclick = () => (location.hash = url);
@@ -450,7 +456,7 @@ async function renderCalendar() {
     list.forEach(e => {
       const n = e.v.episode ?? e.v.number, el = document.createElement("div"); el.className = "ev";
       const img = e.v.thumbnail || e.s.poster || "";
-      el.innerHTML = `<div class="ev-img"><img loading="lazy" src="${esc(img)}" alt="" onerror="this.style.visibility='hidden'"><span class="ev-when${diff(e) === 0 ? " today" : ""}">${esc(when(e))}</span></div>
+      el.innerHTML = `<div class="ev-img"><img loading="lazy" src="${esc(img)}" alt=""><span class="ev-when${diff(e) === 0 ? " today" : ""}">${esc(when(e))}</span></div>
         <div class="ev-body"><div class="ev-series">${esc(e.s.name)}</div><div class="ev-sub"><span class="ep-badge">S${e.v.season}E${n}</span><span class="ev-title">${esc(e.v.title || e.v.name || "")}</span></div>
         <div class="ev-date">${esc(e.date.toLocaleDateString(locale(), { day: "numeric", month: "long", year: "numeric" }))}</div></div>`;
       el.onclick = () => (location.hash = `#/detail/series/${encodeURIComponent(e.s.id)}`);
@@ -512,7 +518,7 @@ async function renderDetail([type, id, flag], token) {
         const el = document.createElement("div");
         el.className = "ep" + (done ? " done" : "") + (v.id === videoId ? " sel" : "");
         const spoil = settings.hideSpoilers && !done;
-        el.innerHTML = `<span class="n">${n}</span><img class="${spoil ? "blur" : ""}" loading="lazy" src="${esc(v.thumbnail || "")}" alt="" onerror="this.style.visibility='hidden'"><div class="tt"><b>${esc(spoil ? _t("Episódio {n}", { n }) : (v.title || v.name || _t("Episódio {n}", { n: n })))}</b><span class="mut small">${v.released ? new Date(v.released).toLocaleDateString(locale()) : ""}</span></div><button class="ghost" title="${_t("Marcar visto/não visto")}">${done ? "✓" : "○"}</button>`;
+        el.innerHTML = `<span class="n">${n}</span><img class="${spoil ? "blur" : ""}" loading="lazy" src="${esc(v.thumbnail || "")}" alt=""><div class="tt"><b>${esc(spoil ? _t("Episódio {n}", { n }) : (v.title || v.name || _t("Episódio {n}", { n: n })))}</b><span class="mut small">${v.released ? new Date(v.released).toLocaleDateString(locale()) : ""}</span></div><button class="ghost" title="${_t("Marcar visto/não visto")}">${done ? "✓" : "○"}</button>`;
         $("button", el).onclick = e => { e.stopPropagation(); const it = touchLib(meta); it.watched[v.id] = !it.watched[v.id]; saveLib(); drawEps(); };
         el.onclick = () => { videoId = v.id; season = v.season; episode = n; title = `${meta.name} T${v.season}E${n}`; drawEps(); openStreamsDialog(meta, { id: v.id, season: v.season, episode: n, title: v.title || v.name || "" }); };
         $(".eps", sec).append(el);
@@ -833,7 +839,7 @@ function renderAddons() {
       const m = a.manifest, res = [...new Set((m.resources || []).map(resName))], types = [...new Set(m.types || [])];
       const el = document.createElement("div"); el.className = "addon";
       const desc = String(m.description || "").trim(), long = desc.length > 150;
-      el.innerHTML = `<div class="aicon">${m.logo ? `<img src="${esc(m.logo)}" alt="" onerror="this.remove()">` : ""}<span>${esc((m.name || "?").trim().charAt(0).toUpperCase())}</span></div>
+      el.innerHTML = `<div class="aicon">${m.logo ? `<img src="${esc(m.logo)}" alt="">` : ""}<span>${esc((m.name || "?").trim().charAt(0).toUpperCase())}</span></div>
         <div class="abody">
           <div class="atop"><b>${esc(m.name)}</b>${m.version ? `<span class="ver">v${esc(m.version)}</span>` : ""}</div>
           ${desc ? `<p class="adesc">${esc(desc)}</p>${long ? `<button class="more ghost">${_t("Ver mais")}</button>` : ""}` : ""}
@@ -1365,7 +1371,7 @@ $("#bell").onclick = () => {
   if (!notifs.length) list.innerHTML = `<div class="empty" style="padding:24px 0">${_t("Nenhuma notificação. Você é avisado quando sai episódio novo de uma série da sua biblioteca.")}</div>`;
   notifs.forEach(n => {
     const el = document.createElement("div"); el.className = "notif" + (n.read ? "" : " unread");
-    el.innerHTML = `<img src="${esc(n.poster || "")}" alt="" onerror="this.style.visibility='hidden'"><div><b>${esc(n.name)}</b><div class="mut small">T${n.season}E${n.episode}${n.title ? " — " + esc(n.title) : ""}</div><div class="mut small">${new Date(n.released).toLocaleDateString(locale())}</div></div>`;
+    el.innerHTML = `<img src="${esc(n.poster || "")}" alt=""><div><b>${esc(n.name)}</b><div class="mut small">T${n.season}E${n.episode}${n.title ? " — " + esc(n.title) : ""}</div><div class="mut small">${new Date(n.released).toLocaleDateString(locale())}</div></div>`;
     el.onclick = () => { n.read = true; saveNotifs(); $("#dlg").close(); location.hash = `#/detail/series/${encodeURIComponent(n.seriesId)}`; };
     list.append(el);
   });

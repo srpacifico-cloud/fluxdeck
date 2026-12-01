@@ -40,12 +40,20 @@ fn largest_video(dir: &Path) -> Option<PathBuf> {
     best.map(|b| b.1)
 }
 
+/// Teto do que sai de um arquivo compactado (protege o disco de "zip bomb"): 60 GiB.
+const MAX_EXTRACT_BYTES: u64 = 60 * 1024 * 1024 * 1024;
+
 fn extract_zip(src: &Path, dest: &Path) -> Result<(), String> {
+    let mut total: u64 = 0;
     let f = std::fs::File::open(src).map_err(|e| e.to_string())?;
     let mut z = zip::ZipArchive::new(f).map_err(|e| e.to_string())?;
     for i in 0..z.len() {
         let mut entry = z.by_index(i).map_err(|e| e.to_string())?;
         let Some(rel) = entry.enclosed_name() else { continue }; // bloqueia caminhos com ".."
+        total = total.saturating_add(entry.size());
+        if total > MAX_EXTRACT_BYTES {
+            return Err("arquivo compactado grande demais".into());
+        }
         let out = dest.join(rel);
         if entry.is_dir() {
             std::fs::create_dir_all(&out).map_err(|e| e.to_string())?;
@@ -54,7 +62,12 @@ fn extract_zip(src: &Path, dest: &Path) -> Result<(), String> {
                 std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
             }
             let mut w = std::fs::File::create(&out).map_err(|e| e.to_string())?;
-            std::io::copy(&mut entry, &mut w).map_err(|e| e.to_string())?;
+            // o tamanho declarado pode mentir: corta a cópia no que ainda cabe no teto
+            let left = MAX_EXTRACT_BYTES.saturating_sub(total.saturating_sub(entry.size()));
+            std::io::copy(&mut std::io::Read::take(&mut entry, left + 1), &mut w).map_err(|e| e.to_string())?;
+            if w.metadata().map(|m| m.len()).unwrap_or(0) > left {
+                return Err("arquivo compactado grande demais".into());
+            }
         }
     }
     Ok(())

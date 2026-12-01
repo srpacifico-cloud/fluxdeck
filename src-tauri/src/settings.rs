@@ -97,6 +97,24 @@ impl Default for Settings {
     }
 }
 
+/// Grava um arquivo com segredos já com permissão 0600 (arquivo temporário + rename: nunca existe com permissão aberta).
+pub fn write_private(path: &std::path::Path, content: &[u8]) -> std::io::Result<()> {
+    use std::io::Write;
+    let tmp = path.with_extension("tmp");
+    let mut opts = std::fs::OpenOptions::new();
+    opts.write(true).create(true).truncate(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        opts.mode(0o600);
+    }
+    let mut f = opts.open(&tmp)?;
+    f.write_all(content)?;
+    f.sync_all()?;
+    drop(f);
+    std::fs::rename(&tmp, path)
+}
+
 impl Settings {
     pub fn path() -> PathBuf {
         let base = std::env::var_os("XDG_CONFIG_HOME")
@@ -128,12 +146,7 @@ impl Settings {
         if let Some(dir) = p.parent() {
             std::fs::create_dir_all(dir)?;
         }
-        std::fs::write(&p, serde_json::to_string_pretty(self)?)?;
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            let _ = std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o600));
-        }
+        write_private(&p, serde_json::to_string_pretty(self)?.as_bytes())?;
         Ok(())
     }
 

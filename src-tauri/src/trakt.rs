@@ -58,13 +58,8 @@ fn save(t: &Tokens) -> Result<(), String> {
     if let Some(d) = p.parent() {
         std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
     }
-    std::fs::write(&p, serde_json::to_string(t).unwrap()).map_err(|e| e.to_string())?;
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        let _ = std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o600));
-    }
-    Ok(())
+    let json = serde_json::to_string(t).map_err(|e| e.to_string())?;
+    crate::settings::write_private(&p, json.as_bytes()).map_err(|e| e.to_string())
 }
 
 pub fn logout() {

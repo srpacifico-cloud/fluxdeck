@@ -4,15 +4,16 @@
 //! (`0.0.0.0:3031`, ligado só no primeiro uso) repassa o stream com suporte a Range. Para arquivos que
 //! os aparelhos não tocam (mkv, hevc…) há `/castx/` que remuxa/transcodifica com ffmpeg para MP4 fragmentado.
 use std::{
+    collections::HashMap,
     net::{IpAddr, Ipv4Addr, SocketAddr, UdpSocket},
     process::Stdio,
-    sync::{mpsc, Mutex, OnceLock},
+    sync::{mpsc, Arc, Mutex, OnceLock},
     time::{Duration, Instant},
 };
 
 use axum::{
     body::{Body, Bytes},
-    extract::Path,
+    extract::{Path, Query, State},
     http::{header, HeaderMap, HeaderName, HeaderValue, StatusCode},
     response::Response,
     routing::get,
@@ -46,30 +47,57 @@ pub struct Device {
 
 /* ------------------------------ proxy da LAN ------------------------------ */
 
-static PROXY: OnceLock<()> = OnceLock::new();
+/// Estado do proxy: senha do librqbit (loopback), token que a TV precisa apresentar e limite de transcodificações.
+#[derive(Clone)]
+struct ProxyState {
+    upstream_token: Arc<String>,
+    token: Arc<String>,
+    transcodes: Arc<tokio::sync::Semaphore>,
+}
 
-pub async fn ensure_proxy() -> anyhow::Result<()> {
-    if PROXY.get().is_some() {
-        return Ok(());
+static PROXY: OnceLock<String> = OnceLock::new();
+const MAX_TRANSCODES: usize = 3;
+
+/// Liga o proxy da LAN (uma vez) e devolve o token que vai na URL entregue ao aparelho (`?t=…`).
+pub async fn ensure_proxy(upstream_token: &str) -> anyhow::Result<String> {
+    if let Some(t) = PROXY.get() {
+        return Ok(t.clone());
     }
-    let app = Router::new()
-        .route("/cast/{id}/{idx}", get(direct))
-        .route("/castx/{id}/{idx}", get(transcoded));
+    let token = torrent_core::random_token()?;
+    let st = ProxyState {
+        upstream_token: Arc::new(upstream_token.to_string()),
+        token: Arc::new(token.clone()),
+        transcodes: Arc::new(tokio::sync::Semaphore::new(MAX_TRANSCODES)),
+    };
+    let app = Router::new().route("/cast/{id}/{idx}", get(direct)).route("/castx/{id}/{idx}", get(transcoded)).with_state(st);
     let listener = tokio::net::TcpListener::bind(SocketAddr::from((Ipv4Addr::UNSPECIFIED, PROXY_PORT))).await?;
     tokio::spawn(async move {
         let _ = axum::serve(listener, app).await;
     });
-    let _ = PROXY.set(());
-    Ok(())
+    let _ = PROXY.set(token.clone());
+    Ok(token)
 }
 
-fn upstream(id: usize, idx: usize) -> String {
-    format!("http://127.0.0.1:{STREAM_PORT}/torrents/{id}/stream/{idx}")
+fn authorized(st: &ProxyState, q: &HashMap<String, String>) -> bool {
+    // comparação em tempo constante: o token é curto e fica exposto à rede local
+    q.get("t").map(|t| t.len() == st.token.len() && t.bytes().zip(st.token.bytes()).fold(0u8, |a, (x, y)| a | (x ^ y)) == 0).unwrap_or(false)
 }
 
-async fn direct(Path((id, idx)): Path<(usize, usize)>, headers: HeaderMap) -> Result<Response, StatusCode> {
+fn upstream(st: &ProxyState, id: usize, idx: usize) -> String {
+    format!("http://fluxdeck:{}@127.0.0.1:{STREAM_PORT}/torrents/{id}/stream/{idx}", st.upstream_token)
+}
+
+async fn direct(
+    State(st): State<ProxyState>,
+    Path((id, idx)): Path<(usize, usize)>,
+    Query(q): Query<HashMap<String, String>>,
+    headers: HeaderMap,
+) -> Result<Response, StatusCode> {
+    if !authorized(&st, &q) {
+        return Err(StatusCode::FORBIDDEN);
+    }
     let client = reqwest::Client::new();
-    let mut req = client.get(upstream(id, idx));
+    let mut req = client.get(upstream(&st, id, idx));
     if let Some(r) = headers.get(header::RANGE) {
         req = req.header(header::RANGE, r.clone());
     }
@@ -99,8 +127,13 @@ async fn can_copy_video(url: &str) -> bool {
     }
 }
 
-async fn transcoded(Path((id, idx)): Path<(usize, usize)>) -> Result<Response, StatusCode> {
-    let url = upstream(id, idx);
+async fn transcoded(State(st): State<ProxyState>, Path((id, idx)): Path<(usize, usize)>, Query(q): Query<HashMap<String, String>>) -> Result<Response, StatusCode> {
+    if !authorized(&st, &q) {
+        return Err(StatusCode::FORBIDDEN);
+    }
+    // no máximo MAX_TRANSCODES ffmpeg ao mesmo tempo; a vaga só volta quando o aparelho desconecta
+    let permit = st.transcodes.clone().try_acquire_owned().map_err(|_| StatusCode::TOO_MANY_REQUESTS)?;
+    let url = upstream(&st, id, idx);
     let copy = can_copy_video(&url).await;
     let mut cmd = Command::new("ffmpeg");
     cmd.args(["-loglevel", "error", "-i", &url, "-map", "0:v:0", "-map", "0:a:0?"]);
@@ -118,6 +151,7 @@ async fn transcoded(Path((id, idx)): Path<(usize, usize)>) -> Result<Response, S
     let (tx, rx) = tokio::sync::mpsc::channel::<Bytes>(8);
     tokio::spawn(async move {
         let _child = child; // vive enquanto o cliente estiver conectado
+        let _permit = permit;
         let mut buf = vec![0u8; 64 * 1024];
         while let Ok(n) = out.read(&mut buf).await {
             if n == 0 || tx.send(Bytes::copy_from_slice(&buf[..n])).await.is_err() {

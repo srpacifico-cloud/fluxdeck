@@ -44,19 +44,49 @@ fn is_video(name: &str) -> bool {
     name.rsplit('.').next().map(|e| VIDEO_EXT.contains(&e.to_lowercase().as_str())).unwrap_or(false)
 }
 
-/// GET que ignora CORS (usado para falar com os addons).
+/// Máximo que `fetch_text` aceita de uma resposta (manifests e catálogos de addons são pequenos).
+const FETCH_MAX_BYTES: usize = 20 * 1024 * 1024;
+
+/// GET que ignora CORS (usado para falar com os addons). Só http/https, sem a API interna do próprio app.
 #[tauri::command]
-async fn fetch_text(url: String) -> Result<String, String> {
+async fn fetch_text(url: String, state: State<'_, AppState>) -> Result<String, String> {
+    let parsed = reqwest::Url::parse(&url).map_err(|_| "endereço inválido".to_string())?;
+    if !matches!(parsed.scheme(), "http" | "https") {
+        return Err("endereço não permitido".into());
+    }
+    // a API do librqbit (loopback) e o proxy de cast são internos; um addon malicioso não deve conseguir apontar para eles
+    let internal = [state.engine.http_addr.port(), cast::PROXY_PORT];
+    if matches!(parsed.host_str(), Some("localhost" | "127.0.0.1" | "[::1]" | "::1")) && parsed.port_or_known_default().map(|p| internal.contains(&p)).unwrap_or(false) {
+        return Err("endereço não permitido".into());
+    }
+    let blocked = internal;
+    let no_internal_redirect = reqwest::redirect::Policy::custom(move |a| {
+        let u = a.url();
+        let loopback = matches!(u.host_str(), Some("localhost" | "127.0.0.1" | "[::1]" | "::1"));
+        if a.previous().len() >= 5 || !matches!(u.scheme(), "http" | "https") || (loopback && u.port_or_known_default().map(|p| blocked.contains(&p)).unwrap_or(false)) {
+            a.stop()
+        } else {
+            a.follow()
+        }
+    });
     let client = reqwest::Client::builder()
-        .user_agent("FluxDeck/0.1")
+        .user_agent(concat!("FluxDeck/", env!("CARGO_PKG_VERSION")))
         .timeout(std::time::Duration::from_secs(15))
+        .redirect(no_internal_redirect)
         .build()
         .map_err(|e| e.to_string())?;
-    let r = client.get(&url).send().await.map_err(|e| e.to_string())?;
+    let r = client.get(parsed).send().await.map_err(|e| e.to_string())?;
     if !r.status().is_success() {
         return Err(format!("HTTP {}", r.status()));
     }
-    r.text().await.map_err(|e| e.to_string())
+    if r.content_length().map(|n| n as usize > FETCH_MAX_BYTES).unwrap_or(false) {
+        return Err("resposta grande demais".into());
+    }
+    let bytes = r.bytes().await.map_err(|e| e.to_string())?;
+    if bytes.len() > FETCH_MAX_BYTES {
+        return Err("resposta grande demais".into());
+    }
+    Ok(String::from_utf8_lossy(&bytes).into_owned())
 }
 
 /// Adiciona o magnet, espera metadados e escolhe o arquivo (índice do addon, episódio ou maior vídeo).
@@ -531,13 +561,14 @@ async fn cast_start(
     name: String,
     title: String,
     transcode: Option<bool>,
+    state: State<'_, AppState>,
 ) -> Result<(), String> {
-    cast::ensure_proxy().await.map_err(|e| format!("proxy da rede local: {e}"))?;
+    let token = cast::ensure_proxy(&state.engine.token).await.map_err(|e| format!("proxy da rede local: {e}"))?;
     let ip = cast::local_ip_for(&device.host, device.port).ok_or("não consegui descobrir o IP local")?;
     let lower = name.to_lowercase();
     let is_mp4 = lower.ends_with(".mp4") || lower.ends_with(".m4v");
     let tr = transcode.unwrap_or(!is_mp4);
-    let url = format!("http://{ip}:{}/{}/{torrent_id}/{file_idx}", cast::PROXY_PORT, if tr { "castx" } else { "cast" });
+    let url = format!("http://{ip}:{}/{}/{torrent_id}/{file_idx}?t={token}", cast::PROXY_PORT, if tr { "castx" } else { "cast" });
     let mime = if tr || is_mp4 { "video/mp4" } else if lower.ends_with(".webm") { "video/webm" } else { "video/x-matroska" };
     cast::start(device, url, title, mime.into()).await.map_err(|e| format!("{e:#}"))
 }
@@ -565,7 +596,7 @@ fn main() {
     tauri::async_runtime::set(rt.handle().clone());
     if std::env::var_os("TP_CAST_DEBUG").is_some() {
         // modo de depuração: sobe o proxy da LAN e lista os aparelhos encontrados
-        rt.block_on(cast::ensure_proxy()).expect("proxy");
+        let proxy_token = rt.block_on(cast::ensure_proxy(&engine_arc.token)).expect("proxy");
         rt.spawn(async {
             let devs = cast::discover(std::time::Duration::from_secs(4)).await;
             eprintln!("[cast-debug] {} aparelho(s): {:?}", devs.len(), devs.iter().map(|d| (&d.name, &d.kind, &d.host)).collect::<Vec<_>>());
@@ -573,6 +604,7 @@ fn main() {
         // teste de ponta a ponta num aparelho escolhido: TP_CAST_TEST="Sala de estar"
         if let Ok(target) = std::env::var("TP_CAST_TEST") {
             let eng = engine_arc.clone();
+            let proxy_token = proxy_token.clone();
             rt.spawn(async move {
                 use std::time::Duration;
                 let log = |m: &str| eprintln!("[cast-test] {m}");
@@ -585,7 +617,7 @@ fn main() {
                 let h = match r { Ok(AddTorrentResponse::Added(_, h)) | Ok(AddTorrentResponse::AlreadyManaged(_, h)) => h, _ => return log("falha ao adicionar torrent") };
                 if h.wait_until_initialized().await.is_err() { return log("torrent não inicializou") }
                 let ip = cast::local_ip_for(&dev.host, dev.port).unwrap();
-                let url = format!("http://{ip}:{}/cast/{}/1", cast::PROXY_PORT, h.id());
+                let url = format!("http://{ip}:{}/cast/{}/1?t={proxy_token}", cast::PROXY_PORT, h.id());
                 log(&format!("transmitindo {url} para {} ({})", dev.name, dev.host));
                 match cast::start(dev, url, "Big Buck Bunny (teste)".into(), "video/mp4".into()).await {
                     Ok(()) => log("cast_start OK"),
