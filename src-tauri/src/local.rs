@@ -96,11 +96,18 @@ fn extract_external(src: &Path, dest: &Path) -> Result<(), String> {
         ("bsdtar", vec!["-xf".into(), src.display().to_string(), "-C".into(), dest.display().to_string()]),
     ];
     for (bin, args) in tools {
-        if let Ok(st) = Command::new(bin).args(&args).output() {
+        let mut cmd = Command::new(bin);
+        cmd.args(&args);
+        #[cfg(windows)]
+        std::os::windows::process::CommandExt::creation_flags(&mut cmd, 0x0800_0000);
+        if let Ok(st) = cmd.output() {
             if st.status.success() {
                 return Ok(());
             }
         }
+    }
+    if cfg!(windows) {
+        return Err("Para abrir arquivos .rar instale o 7-Zip (e coloque o 7z.exe no PATH) ou o UnRAR".into());
     }
     Err("Para abrir arquivos .rar instale uma ferramenta: sudo apt install unrar  (ou p7zip-full / libarchive-tools)".into())
 }
@@ -138,47 +145,113 @@ pub fn resolve(path: &Path, work: &Path) -> Result<Resolved, String> {
 }
 
 /* ---- registrar como app padrão para magnet: e stremio:// (só quando o usuário pede) ---- */
-fn desktop_path() -> Option<PathBuf> {
-    let base = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local/share")))?;
-    Some(base.join("applications").join("fluxdeck.desktop"))
+#[cfg(windows)]
+mod handlers {
+    use std::process::Command;
+
+    const SCHEMES: [(&str, &str); 2] = [("magnet", "URL:Magnet Link"), ("stremio", "URL:Stremio Protocol")];
+
+    fn reg(args: &[&str]) -> Result<std::process::Output, String> {
+        use std::os::windows::process::CommandExt;
+        Command::new("reg").args(args).creation_flags(0x0800_0000).output().map_err(|e| e.to_string())
+    }
+
+    pub fn registered() -> bool {
+        let exe = std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_default();
+        SCHEMES.iter().all(|(s, _)| {
+            reg(&["query", &format!(r"HKCU\Software\Classes\{s}\shell\open\command"), "/ve"])
+                .map(|o| o.status.success() && String::from_utf8_lossy(&o.stdout).contains(&exe))
+                .unwrap_or(false)
+        })
+    }
+
+    pub fn register() -> Result<(), String> {
+        let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+        let cmd = format!("\"{}\" \"%1\"", exe.display());
+        for (s, desc) in SCHEMES {
+            let base = format!(r"HKCU\Software\Classes\{s}");
+            let steps: [Vec<String>; 3] = [
+                vec!["add".into(), base.clone(), "/ve".into(), "/d".into(), desc.into(), "/f".into()],
+                vec!["add".into(), base.clone(), "/v".into(), "URL Protocol".into(), "/d".into(), "".into(), "/f".into()],
+                vec!["add".into(), format!(r"{base}\shell\open\command"), "/ve".into(), "/d".into(), cmd.clone(), "/f".into()],
+            ];
+            for a in steps {
+                let refs: Vec<&str> = a.iter().map(|x| x.as_str()).collect();
+                let r = reg(&refs)?;
+                if !r.status.success() {
+                    return Err(format!("reg falhou: {}", String::from_utf8_lossy(&r.stderr)));
+                }
+            }
+        }
+        Ok(())
+    }
+
+    pub fn unregister() -> Result<(), String> {
+        for (s, _) in SCHEMES {
+            let _ = reg(&["delete", &format!(r"HKCU\Software\Classes\{s}"), "/f"]);
+        }
+        Ok(())
+    }
+}
+
+#[cfg(not(windows))]
+mod handlers {
+    use std::{path::PathBuf, process::Command};
+
+    fn desktop_path() -> Option<PathBuf> {
+        let base = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local/share")))?;
+        Some(base.join("applications").join("fluxdeck.desktop"))
+    }
+
+    pub fn registered() -> bool {
+        desktop_path().map(|p| p.exists()).unwrap_or(false)
+    }
+
+    fn legacy_desktop_path() -> Option<PathBuf> {
+        desktop_path().map(|p| p.with_file_name("torrent-player.desktop"))
+    }
+
+    pub fn register() -> Result<(), String> {
+        let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+        let p = desktop_path().ok_or("não achei a pasta de aplicativos do usuário")?;
+        std::fs::create_dir_all(p.parent().unwrap()).map_err(|e| e.to_string())?;
+        let entry = format!(
+            "[Desktop Entry]\nType=Application\nName=FluxDeck\nComment=Assista torrents sem esperar o download\nExec=\"{}\" %u\nTerminal=false\nCategories=AudioVideo;Video;Player;\nMimeType=x-scheme-handler/magnet;x-scheme-handler/stremio;\n",
+            exe.display()
+        );
+        std::fs::write(&p, entry).map_err(|e| e.to_string())?;
+        let _ = Command::new("update-desktop-database").arg(p.parent().unwrap()).output();
+        let r = Command::new("xdg-mime").args(["default", "fluxdeck.desktop", "x-scheme-handler/magnet", "x-scheme-handler/stremio"]).output().map_err(|e| e.to_string())?;
+        if !r.status.success() {
+            return Err(format!("xdg-mime falhou: {}", String::from_utf8_lossy(&r.stderr)));
+        }
+        Ok(())
+    }
+
+    pub fn unregister() -> Result<(), String> {
+        if let Some(old) = legacy_desktop_path() {
+            let _ = std::fs::remove_file(old); // registro da versão com o nome antigo, se existir
+        }
+        if let Some(p) = desktop_path() {
+            if p.exists() {
+                std::fs::remove_file(&p).map_err(|e| e.to_string())?;
+                let _ = Command::new("update-desktop-database").arg(p.parent().unwrap()).output();
+            }
+        }
+        Ok(())
+    }
 }
 
 pub fn handlers_registered() -> bool {
-    desktop_path().map(|p| p.exists()).unwrap_or(false)
-}
-
-fn legacy_desktop_path() -> Option<PathBuf> {
-    desktop_path().map(|p| p.with_file_name("torrent-player.desktop"))
+    handlers::registered()
 }
 
 pub fn register_handlers() -> Result<(), String> {
-    let exe = std::env::current_exe().map_err(|e| e.to_string())?;
-    let p = desktop_path().ok_or("não achei a pasta de aplicativos do usuário")?;
-    std::fs::create_dir_all(p.parent().unwrap()).map_err(|e| e.to_string())?;
-    let entry = format!(
-        "[Desktop Entry]\nType=Application\nName=FluxDeck\nComment=Assista torrents sem esperar o download\nExec=\"{}\" %u\nTerminal=false\nCategories=AudioVideo;Video;Player;\nMimeType=x-scheme-handler/magnet;x-scheme-handler/stremio;\n",
-        exe.display()
-    );
-    std::fs::write(&p, entry).map_err(|e| e.to_string())?;
-    let _ = Command::new("update-desktop-database").arg(p.parent().unwrap()).output();
-    let r = Command::new("xdg-mime").args(["default", "fluxdeck.desktop", "x-scheme-handler/magnet", "x-scheme-handler/stremio"]).output().map_err(|e| e.to_string())?;
-    if !r.status.success() {
-        return Err(format!("xdg-mime falhou: {}", String::from_utf8_lossy(&r.stderr)));
-    }
-    Ok(())
+    handlers::register()
 }
 
 pub fn unregister_handlers() -> Result<(), String> {
-    if let Some(old) = legacy_desktop_path() {
-        let _ = std::fs::remove_file(old); // registro da versão com o nome antigo, se existir
-    }
-    if let Some(p) = desktop_path() {
-        if p.exists() {
-            std::fs::remove_file(&p).map_err(|e| e.to_string())?;
-            let _ = Command::new("update-desktop-database").arg(p.parent().unwrap()).output();
-        }
-    }
-    Ok(())
+    handlers::unregister()
 }
 
 #[cfg(test)]

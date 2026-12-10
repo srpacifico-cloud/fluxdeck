@@ -5,7 +5,6 @@ use serde_json::{json, Value};
 use tauri::{AppHandle, Emitter};
 use tokio::{
     io::{AsyncBufReadExt, AsyncWriteExt, BufReader},
-    net::UnixStream,
     process::Command,
 };
 
@@ -95,20 +94,59 @@ fn build_args(s: &Settings, r: &PlayRequest, sock: &std::path::Path) -> Vec<Stri
     a
 }
 
+/// Executável do mpv: "mpv" no PATH; no Windows também procura onde o instalador costuma colocá-lo.
+fn mpv_bin() -> std::path::PathBuf {
+    #[cfg(windows)]
+    {
+        let on_path = std::env::var_os("PATH").map(|p| std::env::split_paths(&p).any(|d| d.join("mpv.exe").is_file())).unwrap_or(false);
+        if !on_path {
+            let roots = ["ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"].into_iter().filter_map(std::env::var_os).map(std::path::PathBuf::from);
+            for r in roots {
+                for sub in ["MPV Player", "mpv", "Programs/mpv", "Programs/MPV Player"] {
+                    let c = r.join(sub).join("mpv.exe");
+                    if c.is_file() {
+                        return c;
+                    }
+                }
+            }
+        }
+    }
+    "mpv".into()
+}
+
+/// Endereço do IPC do mpv: socket Unix no Linux, named pipe no Windows.
+fn ipc_path() -> std::path::PathBuf {
+    #[cfg(windows)]
+    return std::path::PathBuf::from(format!(r"\\.\pipe\fluxdeck-mpv-{}", std::process::id()));
+    #[cfg(not(windows))]
+    return std::env::temp_dir().join(format!("tp-mpv-{}.sock", std::process::id()));
+}
+
+#[cfg(unix)]
+async fn ipc_connect(sock: &std::path::Path) -> Option<impl tokio::io::AsyncRead + tokio::io::AsyncWrite + Unpin + Send> {
+    tokio::net::UnixStream::connect(sock).await.ok()
+}
+
+#[cfg(windows)]
+async fn ipc_connect(sock: &std::path::Path) -> Option<impl tokio::io::AsyncRead + tokio::io::AsyncWrite + Unpin + Send> {
+    tokio::net::windows::named_pipe::ClientOptions::new().open(sock).ok()
+}
+
 pub async fn run(app: AppHandle, settings: Settings, req: PlayRequest) -> anyhow::Result<()> {
-    let sock = std::env::temp_dir().join(format!("tp-mpv-{}.sock", std::process::id()));
+    let sock = ipc_path();
     let _ = std::fs::remove_file(&sock);
-    let mut child = Command::new("mpv")
-        .args(build_args(&settings, &req, &sock))
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
+    let mut cmd = Command::new(mpv_bin());
+    cmd.args(build_args(&settings, &req, &sock)).stdout(Stdio::null()).stderr(Stdio::null());
+    #[cfg(windows)]
+    cmd.creation_flags(0x0800_0000); // CREATE_NO_WINDOW: sem janela de console atrás do mpv
+    let mut child = cmd
         .spawn()
-        .map_err(|e| anyhow::anyhow!("não consegui iniciar o mpv (instalado?): {e}"))?;
+        .map_err(|e| anyhow::anyhow!("não consegui iniciar o mpv (instalado e no PATH?): {e}"))?;
 
     // espera o socket do IPC
     let mut stream = None;
     for _ in 0..50 {
-        if let Ok(s) = UnixStream::connect(&sock).await {
+        if let Some(s) = ipc_connect(&sock).await {
             stream = Some(s);
             break;
         }
@@ -117,7 +155,7 @@ pub async fn run(app: AppHandle, settings: Settings, req: PlayRequest) -> anyhow
 
     let (mut time, mut duration, mut eof) = (0.0_f64, 0.0_f64, false);
     if let Some(stream) = stream {
-        let (rd, mut wr) = stream.into_split();
+        let (rd, mut wr) = tokio::io::split(stream);
         for (i, p) in ["time-pos", "duration", "pause"].iter().enumerate() {
             let cmd = json!({"command": ["observe_property", i + 1, p]});
             wr.write_all(format!("{cmd}\n").as_bytes()).await?;

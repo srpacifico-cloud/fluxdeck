@@ -24,7 +24,16 @@ sudo apt install -y build-essential pkg-config libwebkit2gtk-4.1-dev libjavascri
 ```
 Também é preciso o [Rust](https://rustup.rs) estável. Opcionais: `yt-dlp` (trailers), `libnotify-bin` (avisos), `unrar` (arquivos `.rar`).
 
-## Rodar e compilar
+## Requisitos (Windows 10/11)
+- [Rust](https://rustup.rs) estável com as *Build Tools* do Visual Studio (carga "Desenvolvimento para desktop com C++") e o WebView2 (já vem no Windows 11).
+- **[mpv](https://mpv.io)** no `PATH` (`winget install mpv`): no Windows o vídeo abre numa janela do mpv (o player embutido ainda é só do Linux).
+- Opcionais: `ffmpeg`/`ffprobe` (Chromecast com transcodificação), `7z` ou `unrar` (arquivos `.rar`), `yt-dlp` (trailers).
+```powershell
+cargo run --release -p fluxdeck      # abre o app
+```
+Configurações e tokens ficam em `%APPDATA%\fluxdeck`; o cache de legendas em `%LOCALAPPDATA%\fluxdeck`. "Definir como app padrão" registra `magnet:` e `stremio:` no usuário atual (HKCU).
+
+## Rodar e compilar (Linux)
 ```bash
 cargo run --release -p fluxdeck      # abre o app
 packaging/build-deb.sh               # gera dist/fluxdeck_<versão>_amd64.deb (instalador)

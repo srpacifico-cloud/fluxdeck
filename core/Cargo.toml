@@ -9,3 +9,4 @@ tokio = { version = "1", features = ["full"] }
 anyhow = "1"
 base64 = "0.22"
 librqbit-dualstack-sockets = "0.7"
+getrandom = "0.3"

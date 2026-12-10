@@ -14,9 +14,8 @@ const AUTH: &str = "https://auth.trakt.tv";
 fn pkce_pair() -> (String, String) {
     use base64::{engine::general_purpose::URL_SAFE_NO_PAD as B64, Engine};
     use sha2::{Digest, Sha256};
-    use std::io::Read;
     let mut raw = [0u8; 48];
-    let _ = std::fs::File::open("/dev/urandom").and_then(|mut f| f.read_exact(&mut raw));
+    getrandom::fill(&mut raw).expect("sem fonte de aleatoriedade do sistema");
     let verifier = B64.encode(raw); // 64 caracteres
     let challenge = B64.encode(Sha256::digest(verifier.as_bytes()));
     (verifier, challenge)

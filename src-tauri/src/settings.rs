@@ -117,7 +117,10 @@ pub fn write_private(path: &std::path::Path, content: &[u8]) -> std::io::Result<
 
 impl Settings {
     pub fn path() -> PathBuf {
-        let base = std::env::var_os("XDG_CONFIG_HOME")
+        // Windows: %APPDATA%; Linux: $XDG_CONFIG_HOME ou ~/.config
+        let base = std::env::var_os("APPDATA")
+            .filter(|_| cfg!(windows))
+            .or_else(|| std::env::var_os("XDG_CONFIG_HOME"))
             .map(PathBuf::from)
             .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")))
             .unwrap_or_else(std::env::temp_dir);

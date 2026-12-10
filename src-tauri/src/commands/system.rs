@@ -56,14 +56,36 @@ pub fn open_external(url: String) -> Result<(), String> {
     if !OK.contains(&host) {
         return Err("endereço não permitido".into());
     }
-    std::process::Command::new("xdg-open").arg(&url).spawn().map(|_| ()).map_err(|e| e.to_string())
+    open_url(&url)
 }
 
-/// Notificação do sistema (libnotify). Os textos vão como argumentos separados, nunca por shell.
+#[cfg(windows)]
+fn open_url(url: &str) -> Result<(), String> {
+    use std::os::windows::process::CommandExt;
+    // rundll32 abre no navegador padrão sem passar a URL por um shell (cmd/start interpretariam & e %)
+    std::process::Command::new("rundll32").args(["url.dll,FileProtocolHandler", url]).creation_flags(0x0800_0000).spawn().map(|_| ()).map_err(|e| e.to_string())
+}
+
+#[cfg(not(windows))]
+fn open_url(url: &str) -> Result<(), String> {
+    std::process::Command::new("xdg-open").arg(url).spawn().map(|_| ()).map_err(|e| e.to_string())
+}
+
+/// Notificação do sistema (libnotify no Linux, toast no Windows). Os textos nunca passam por shell.
 #[tauri::command]
-pub fn notify(title: String, body: String) {
+pub fn notify(app: tauri::AppHandle, title: String, body: String) {
     let cut = |s: String, n: usize| s.chars().take(n).collect::<String>();
-    let _ = std::process::Command::new("notify-send").args(["-a", "FluxDeck", "-i", "video-x-generic", "--"]).arg(cut(title, 120)).arg(cut(body, 300)).spawn();
+    let (title, body) = (cut(title, 120), cut(body, 300));
+    #[cfg(windows)]
+    {
+        use tauri_plugin_notification::NotificationExt;
+        let _ = app.notification().builder().title(title).body(body).show();
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = app;
+        let _ = std::process::Command::new("notify-send").args(["-a", "FluxDeck", "-i", "video-x-generic", "--"]).arg(title).arg(body).spawn();
+    }
 }
 
 /// Abre um arquivo local (vídeo ou .zip/.7z/.rar) e devolve o caminho do vídeo para tocar.

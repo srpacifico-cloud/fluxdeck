@@ -25,3 +25,15 @@ jobs:
         run: node tools/i18n.test.js
       - name: Os scripts da interface carregam na ordem do index.html
         run: node tools/ui_load.test.js
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Testes Rust
+        run: cargo test --workspace

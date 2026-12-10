@@ -28,9 +28,8 @@ pub fn basic_auth_header(token: &str) -> String {
 
 /// Token aleatório (hex, 192 bits) lido do sistema; falha em vez de cair para algo previsível.
 pub fn random_token() -> Result<String> {
-    use std::io::Read;
     let mut raw = [0u8; 24];
-    std::fs::File::open("/dev/urandom")?.read_exact(&mut raw)?;
+    getrandom::fill(&mut raw).map_err(|e| anyhow::anyhow!("sem fonte de aleatoriedade do sistema: {e}"))?;
     Ok(raw.iter().map(|b| format!("{b:02x}")).collect())
 }
 

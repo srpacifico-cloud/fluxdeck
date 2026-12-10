@@ -1,7 +1,12 @@
+// no Windows o app (release) abre sem janela de console
+#![cfg_attr(all(not(debug_assertions), windows), windows_subsystem = "windows")]
+
 mod cast;
 mod commands;
+#[cfg_attr(not(target_os = "linux"), path = "embed_stub.rs")]
 mod embed;
 mod local;
+#[cfg_attr(not(target_os = "linux"), path = "mpris_stub.rs")]
 mod mpris;
 mod player;
 mod settings;
@@ -22,8 +27,25 @@ use torrent_core::Engine;
 
 /* ---- player embutido (libmpv dentro da janela) ---- */
 /// Textos da bandeja no idioma escolhido ("auto" segue o idioma do sistema).
+/// Idioma do sistema (ex.: "pt_BR", "en-US").
+#[cfg(windows)]
+fn system_locale() -> String {
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn GetUserDefaultLocaleName(buf: *mut u16, len: i32) -> i32;
+    }
+    let mut buf = [0u16; 85];
+    let n = unsafe { GetUserDefaultLocaleName(buf.as_mut_ptr(), buf.len() as i32) };
+    if n > 1 { String::from_utf16_lossy(&buf[..n as usize - 1]) } else { String::new() }
+}
+
+#[cfg(not(windows))]
+fn system_locale() -> String {
+    std::env::var("LC_ALL").or_else(|_| std::env::var("LC_MESSAGES")).or_else(|_| std::env::var("LANG")).unwrap_or_default()
+}
+
 fn tray_labels(pref: &str) -> (&'static str, &'static str) {
-    let sys = std::env::var("LC_ALL").or_else(|_| std::env::var("LC_MESSAGES")).or_else(|_| std::env::var("LANG")).unwrap_or_default();
+    let sys = system_locale();
     let code = if pref.is_empty() || pref == "auto" { sys.chars().take(2).collect::<String>().to_lowercase() } else { pref.to_string() };
     match code.as_str() {
         "pt" => ("Mostrar", "Sair"),
@@ -46,7 +68,10 @@ fn main() {
     let is_open_arg = |a: &String| a.starts_with("magnet:") || a.starts_with("stremio:") || std::path::Path::new(a).is_file();
     let launch_magnet = std::env::args().skip(1).find(is_open_arg);
     tauri::async_runtime::set(rt.handle().clone());
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    #[cfg(windows)]
+    let builder = builder.plugin(tauri_plugin_notification::init());
+    builder
         .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
             // outro lançamento (magnet:, stremio://, arquivo): repassa para esta instância e traz a janela
             use tauri::Emitter;

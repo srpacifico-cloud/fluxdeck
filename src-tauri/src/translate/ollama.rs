@@ -58,16 +58,46 @@ pub async fn ollama_pull(ep: &Endpoints, model: &str, cancel: &AtomicBool, mut p
 
 /// Placa de vídeo e memória, para recomendar o tamanho de modelo.
 pub fn hw_info() -> Value {
-    let gpu = std::process::Command::new("nvidia-smi")
-        .args(["--query-gpu=name,memory.total", "--format=csv,noheader,nounits"])
+    let mut smi = std::process::Command::new("nvidia-smi");
+    smi.args(["--query-gpu=name,memory.total", "--format=csv,noheader,nounits"]);
+    #[cfg(windows)]
+    std::os::windows::process::CommandExt::creation_flags(&mut smi, 0x0800_0000);
+    let gpu = smi
         .output()
         .ok()
         .filter(|o| o.status.success())
         .map(|o| String::from_utf8_lossy(&o.stdout).lines().next().unwrap_or("").to_string())
         .and_then(|l| l.split_once(',').map(|(n, m)| (n.trim().to_string(), m.trim().parse::<u64>().unwrap_or(0))));
-    let ram_kb = std::fs::read_to_string("/proc/meminfo")
+    json!({ "gpu": gpu.as_ref().map(|g| g.0.clone()), "vramMiB": gpu.as_ref().map(|g| g.1), "ramGiB": ram_gib() })
+}
+
+#[cfg(not(windows))]
+fn ram_gib() -> u64 {
+    let kb = std::fs::read_to_string("/proc/meminfo")
         .ok()
         .and_then(|t| t.lines().find(|l| l.starts_with("MemTotal:")).and_then(|l| l.split_whitespace().nth(1)?.parse::<u64>().ok()))
         .unwrap_or(0);
-    json!({ "gpu": gpu.as_ref().map(|g| g.0.clone()), "vramMiB": gpu.as_ref().map(|g| g.1), "ramGiB": ram_kb / 1024 / 1024 })
+    kb / 1024 / 1024
+}
+
+#[cfg(windows)]
+fn ram_gib() -> u64 {
+    #[repr(C)]
+    struct MemoryStatusEx {
+        length: u32,
+        load: u32,
+        total_phys: u64,
+        avail_phys: u64,
+        total_page: u64,
+        avail_page: u64,
+        total_virtual: u64,
+        avail_virtual: u64,
+        avail_ext: u64,
+    }
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn GlobalMemoryStatusEx(buf: *mut MemoryStatusEx) -> i32;
+    }
+    let mut m = MemoryStatusEx { length: std::mem::size_of::<MemoryStatusEx>() as u32, load: 0, total_phys: 0, avail_phys: 0, total_page: 0, avail_page: 0, total_virtual: 0, avail_virtual: 0, avail_ext: 0 };
+    if unsafe { GlobalMemoryStatusEx(&mut m) } != 0 { m.total_phys / 1024 / 1024 / 1024 } else { 0 }
 }
