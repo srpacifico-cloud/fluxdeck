@@ -29,8 +29,9 @@ getrandom = "0.3"
 
 [target.'cfg(windows)'.dependencies]
 tauri-plugin-notification = "2"
+libloading = "0.8"
 
-# player embutido (libmpv + GTK) e MPRIS: só no Linux. No Windows o app usa o mpv externo.
+# player embutido (libmpv + GTK) e MPRIS: só no Linux. No Windows o libmpv-2.dll é carregado em tempo de execução (libloading).
 [target.'cfg(target_os = "linux")'.dependencies]
 libmpv2 = "7"
 gtk = { version = "0.18", features = ["v3_24"] }

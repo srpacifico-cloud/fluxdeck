@@ -1,9 +1,10 @@
 // no Windows o app (release) abre sem janela de console
-#![cfg_attr(all(not(debug_assertions), windows), windows_subsystem = "windows")]
+#![cfg_attr(windows, windows_subsystem = "windows")]
 
 mod cast;
 mod commands;
-#[cfg_attr(not(target_os = "linux"), path = "embed_stub.rs")]
+#[cfg_attr(windows, path = "embed_win.rs")]
+#[cfg_attr(not(any(target_os = "linux", windows)), path = "embed_stub.rs")]
 mod embed;
 mod local;
 #[cfg_attr(not(target_os = "linux"), path = "mpris_stub.rs")]

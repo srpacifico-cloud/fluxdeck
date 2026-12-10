@@ -26,7 +26,7 @@ Também é preciso o [Rust](https://rustup.rs) estável. Opcionais: `yt-dlp` (tr
 
 ## Requisitos (Windows 10/11)
 - [Rust](https://rustup.rs) estável com as *Build Tools* do Visual Studio (carga "Desenvolvimento para desktop com C++") e o WebView2 (já vem no Windows 11).
-- **[mpv](https://mpv.io)** no `PATH` (`winget install mpv`): no Windows o vídeo abre numa janela do mpv (o player embutido ainda é só do Linux).
+- **`libmpv-2.dll`** (player embutido, desenha dentro da janela como no Linux): baixe o `mpv-dev-x86_64-*.7z` de [mpv-winbuild-cmake](https://github.com/shinchiro/mpv-winbuild-cmake/releases) e copie a `libmpv-2.dll` para `src-tauri/resources/` (fora do git, 120 MB). O instalador a leva junto. Sem ela, o app abre o vídeo no **mpv** externo (`winget install shinchiro.mpv`).
 - Opcionais: `ffmpeg`/`ffprobe` (Chromecast com transcodificação), `7z` ou `unrar` (arquivos `.rar`), `yt-dlp` (trailers).
 ```powershell
 cargo run --release -p fluxdeck      # abre o app

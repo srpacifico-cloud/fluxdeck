@@ -9,3 +9,6 @@
 
 # imagens soltas do Gemini na raiz (o logo-fonte está em assets/)
 /Gemini_Generated_Image_*
+
+# libmpv do Windows (123 MB, baixar do mpv-winbuild; veja o README)
+/src-tauri/resources/*.dll

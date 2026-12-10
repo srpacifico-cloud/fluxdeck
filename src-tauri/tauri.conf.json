@@ -5,7 +5,7 @@
   "identifier": "dev.local.torrentplayer",
   "build": { "frontendDist": "../ui" },
   "app": {
-    "windows": [{ "title": "FluxDeck", "width": 1200, "height": 780, "minWidth": 800, "minHeight": 560 }],
+    "windows": [{ "title": "FluxDeck", "width": 1200, "height": 780, "minWidth": 800, "minHeight": 560, "transparent": true }],
     "security": { "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http: https:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'" },
     "withGlobalTauri": true
   },
