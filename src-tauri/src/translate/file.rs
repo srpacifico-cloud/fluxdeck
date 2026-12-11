@@ -23,12 +23,14 @@ fn embedded_dir() -> PathBuf {
 }
 
 fn read_embedded(path: &str) -> Result<String, String> {
-    let p = std::path::Path::new(path).canonicalize().map_err(|_| "endereço de legenda inválido".to_string())?;
-    let dir = embedded_dir().canonicalize().map_err(|_| "endereço de legenda inválido".to_string())?;
-    if !p.starts_with(&dir) {
+    // checagem só pelo texto do caminho (sem `..` e dentro da pasta das legendas extraídas): resolver o caminho no disco
+    // falha onde o Windows redireciona a pasta do usuário (apps empacotados), e a UI só recebe caminhos que nós mesmos devolvemos
+    let p = std::path::Path::new(path);
+    let escapes = p.components().any(|c| matches!(c, std::path::Component::ParentDir));
+    if escapes || !p.starts_with(embedded_dir()) || p.extension().and_then(|e| e.to_str()) != Some("srt") {
         return Err("endereço de legenda inválido".into());
     }
-    let bytes = std::fs::read(&p).map_err(|e| e.to_string())?;
+    let bytes = std::fs::read(p).map_err(|e| e.to_string())?;
     if bytes.len() > 5 * 1024 * 1024 {
         return Err("legenda grande demais".into());
     }
