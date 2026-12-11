@@ -406,5 +406,8 @@ window.I18N.fr = {
 "{n} instalados": "{n} installés",
 "{n} item": "{n} élément",
 "{n} itens": "{n} éléments",
-"(desativado)": "(désactivé)"
+"(desativado)": "(désactivé)",
+"Extraindo a legenda do vídeo…": "Extraction du sous-titre de la vidéo…",
+"Não há legenda online nem de texto no vídeo para usar como origem": "Aucun sous-titre en ligne ni texte dans la vidéo à utiliser comme source",
+"(embutida no vídeo)": "(intégré à la vidéo)"
 };

@@ -345,5 +345,8 @@ window.I18N.es = {
 "{n} item": "{n} elemento",
 "{n} itens": "{n} elementos",
 "https://…/manifest.json  ou  stremio://…": "https://…/manifest.json  o  stremio://…",
-"(desativado)": "(desactivado)"
+"(desativado)": "(desactivado)",
+"Extraindo a legenda do vídeo…": "Extrayendo el subtítulo del vídeo…",
+"Não há legenda online nem de texto no vídeo para usar como origem": "No hay subtítulo en línea ni de texto en el vídeo para usar como origen",
+"(embutida no vídeo)": "(incrustada en el vídeo)"
 };

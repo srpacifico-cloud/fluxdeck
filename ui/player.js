@@ -22,7 +22,7 @@ function toast(t, ms = 1400) {
 /* ---------- abrir / fechar ---------- */
 async function openEmbedded(req) {
   // req: { url, title, start, subs, key, ctx: { meta, videoId, season, episode, prevVideo, nextVideo } }
-  Object.assign(P, { open: true, time: 0, dur: 0, pause: false, buffering: true, aid: "auto", sid: "no", tracks: [], ctx: req.ctx, nextDismissed: false, onlineSubs: null, subDelay: 0, cache: 0, started: false });
+  Object.assign(P, { open: true, time: 0, dur: 0, pause: false, buffering: true, aid: "auto", sid: "no", tracks: [], ctx: req.ctx, nextDismissed: false, onlineSubs: null, subDelay: 0, cache: 0, started: false, url: req.url, headers: req.headers || [] });
   document.body.classList.add("playing"); vp.hidden = false; vp.classList.remove("idle"); subPosNow = null;
   $("#vp-title").textContent = fmtTitle(req.title); $("#vp-next").hidden = true; $("#vp-menu").hidden = true; $("#vp-spin").hidden = false;
   $("#vp-prev").style.display = req.ctx?.prevVideo ? "" : "none"; $("#vp-nextep").style.display = req.ctx?.nextVideo ? "" : "none";
@@ -98,11 +98,22 @@ const tgtCode = () => (settings.subtitleLang && settings.subtitleLang !== "off" 
 const tgtName = () => (LANGS.find(l => l[0] === tgtCode()) || [0, tgtCode()])[1];
 const engineName = () => settings.translateEngine === "deepl" ? "DeepL" : settings.translateEngine === "ai" ? ({ claude: "Claude", gemini: "Gemini", gpt: "GPT", deepseek: "DeepSeek", ollama: _t("Ollama (local)") }[settings.aiProvider] || "IA") : "Google";
 
-// qual legenda online serve de origem: a em inglês; senão a primeira que não seja do idioma de destino
+// legendas de texto embutidas no arquivo (as de imagem, como PGS/DVD, não dá para traduzir); `index` é a ordem entre as legendas do arquivo
+const BITMAP_SUBS = ["hdmv_pgs_subtitle", "pgssub", "dvd_subtitle", "dvdsub", "dvb_subtitle", "dvbsub", "xsub", "vobsub"];
+function embeddedSubs() {
+  return (P.tracks || []).filter(t => t.type === "sub" && !t.external).map((t, index) => ({ ...t, index }))
+    .filter(t => !BITMAP_SUBS.includes((t.codec || "").toLowerCase()));
+}
+// qual legenda serve de origem: a online em inglês; senão a primeira online que não seja do idioma de destino;
+// senão uma legenda de texto embutida no vídeo (inglês de preferência)
 function pickTranslateSource() {
   const want = langAliases(tgtCode()), list = (P.onlineSubs || []).filter(s => !want.includes((s.lang || "").toLowerCase()));
   const en = langAliases("eng");
-  return list.find(s => en.includes((s.lang || "").toLowerCase())) || list[0] || null;
+  const online = list.find(s => en.includes((s.lang || "").toLowerCase())) || list[0];
+  if (online) return online;
+  const emb = embeddedSubs().filter(t => !want.includes((t.lang || "").toLowerCase()));
+  const pick = emb.find(t => en.includes((t.lang || "").toLowerCase()) && !t.forced) || emb.find(t => !t.forced) || emb[0];
+  return pick ? { embedded: true, index: pick.index, lang: pick.lang || "", title: pick.title || "" } : null;
 }
 async function translateSub(src, quiet = false) {
   if (P.translating || !src) return;
@@ -110,7 +121,13 @@ async function translateSub(src, quiet = false) {
   const code = tgtCode(), name = tgtName();
   if (!quiet) toast(`${_t("Traduzindo a legenda para {name}…", { name })}`, 2200);
   try {
-    const r = await invoke("translate_subtitle", { url: src.url, target: code, title: P.ctx?.meta?.name || "", key: P.trKey, force: false });
+    let url = src.url;
+    if (src.embedded) {
+      toast(_t("Extraindo a legenda do vídeo…"), 4000);
+      url = await invoke("extract_embedded_sub", { url: P.url, subIndex: src.index, headers: P.headers || [], key: P.trKey });
+      if (!P.open) return;
+    }
+    const r = await invoke("translate_subtitle", { url, target: code, title: P.ctx?.meta?.name || "", key: P.trKey, force: false });
     if (!P.open) return;
     await pcmd("sub-add", r.path, "select", `${name} (traduzida)`, code);
     toast(r.cached ? _t("Legenda traduzida carregada (já estava pronta)") : `${_t("Legenda traduzida para {name} pronta", { name })}`, 2800);
@@ -245,9 +262,9 @@ async function drawMenu(kind) {
       const src = pickTranslateSource();
       const b = menuBtn(P.translating ? `${_t("Traduzindo…")} ${P.trPct || 0}${_t("% (clique para cancelar)")}` : `${_t("Traduzir para {v}", { v: tgtName() })}`, false, () => (P.translating ? cancelTranslate() : translateSub(src)), engineName());
       b.classList.add("trbtn");
-      if (!src && !P.translating) { b.disabled = true; b.style.opacity = ".5"; b.title = _t("Não há legenda online para usar como origem"); }
+      if (!src && !P.translating) { b.disabled = true; b.style.opacity = ".5"; b.title = _t("Não há legenda online nem de texto no vídeo para usar como origem"); }
       m.append(b);
-      m.insertAdjacentHTML("beforeend", `<div class="mut small" style="padding:2px 10px 6px">${src ? `${_t("Origem:")} ${esc((LANGS.find(l => langAliases(l[0]).includes((src.lang || "").toLowerCase())) || [0, src.lang])[1])}. ` : ""}${settings.translateEngine === "ai" && settings.aiProvider === "ollama" ? _t("A tradução roda no seu computador.") : `${_t("O texto vai para {v}.", { v: esc(engineName()) })}`}</div>`);
+      m.insertAdjacentHTML("beforeend", `<div class="mut small" style="padding:2px 10px 6px">${src ? `${_t("Origem:")} ${esc((LANGS.find(l => langAliases(l[0]).includes((src.lang || "").toLowerCase())) || [0, src.lang || "?"])[1])}${src.embedded ? ` ${_t("(embutida no vídeo)")}` : ""}. ` : ""}${settings.translateEngine === "ai" && settings.aiProvider === "ollama" ? _t("A tradução roda no seu computador.") : `${_t("O texto vai para {v}.", { v: esc(engineName()) })}`}</div>`);
     }
   } else if (kind === "speed") {
     m.insertAdjacentHTML("beforeend", _t("<h4>Velocidade</h4>"));

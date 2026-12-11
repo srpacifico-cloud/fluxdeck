@@ -241,3 +241,6 @@ Pasta de cache ⇒ Cache folder ⇒ Carpeta de caché ⇒ Dossier de cache ⇒ C
 {n} itens ⇒ {n} items ⇒ {n} elementos ⇒ {n} éléments ⇒ {n} Elemente ⇒ {n} elementi
 https://…/manifest.json  ou  stremio://… ⇒ https://…/manifest.json  or  stremio://… ⇒ https://…/manifest.json  o  stremio://… ⇒ https://…/manifest.json  ou  stremio://… ⇒ https://…/manifest.json  oder  stremio://… ⇒ https://…/manifest.json  o  stremio://…
 (desativado) ⇒ (off) ⇒ (desactivado) ⇒ (désactivé) ⇒ (aus) ⇒ (disattivato)
+Extraindo a legenda do vídeo… ⇒ Extracting the subtitle from the video… ⇒ Extrayendo el subtítulo del vídeo… ⇒ Extraction du sous-titre de la vidéo… ⇒ Untertitel wird aus dem Video extrahiert… ⇒ Estrazione del sottotitolo dal video…
+Não há legenda online nem de texto no vídeo para usar como origem ⇒ There is no online or text subtitle in the video to use as the source ⇒ No hay subtítulo en línea ni de texto en el vídeo para usar como origen ⇒ Aucun sous-titre en ligne ni texte dans la vidéo à utiliser comme source ⇒ Weder ein Online-Untertitel noch ein Textuntertitel im Video als Quelle vorhanden ⇒ Nessun sottotitolo online o di testo nel video da usare come origine
+(embutida no vídeo) ⇒ (embedded in the video) ⇒ (incrustada en el vídeo) ⇒ (intégré à la vidéo) ⇒ (im Video eingebettet) ⇒ (incorporata nel video)

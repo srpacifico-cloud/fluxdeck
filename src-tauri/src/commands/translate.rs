@@ -20,6 +20,17 @@ pub async fn translate_subtitle(app: AppHandle, url: String, target: String, tit
     Ok(json!({ "path": r.path, "cached": r.cached, "lines": r.lines, "engine": cfg.translate_engine }))
 }
 
+/// Extrai uma legenda de texto de dentro do vídeo (ffmpeg) e devolve o caminho do .srt, para servir de origem da tradução.
+/// Usa a mesma chave de cancelamento da tradução (`tr:<key>`).
+#[tauri::command]
+pub async fn extract_embedded_sub(url: String, sub_index: u32, headers: Option<Vec<String>>, key: String, state: State<'_, AppState>) -> Result<String, String> {
+    let job = format!("tr:{key}");
+    let cancel = state.jobs.start(&job);
+    let r = translate::extract_embedded(&url, sub_index, &headers.unwrap_or_default(), &cancel).await;
+    state.jobs.finish(&job, &cancel);
+    r
+}
+
 #[tauri::command]
 pub async fn ollama_status(state: State<'_, AppState>) -> Result<Value, String> {
     let ep = translate::Endpoints::from_settings(&state.settings.lock().unwrap());

@@ -375,3 +375,33 @@ async fn live_google_with_real_subtitle() {
     assert_eq!(out.len(), lines.len());
     assert!(out.iter().zip(&lines).filter(|(a, b)| a != b).count() > 40, "a maioria das falas deveria ter mudado");
 }
+
+/// Um .mkv de verdade com legenda embutida: o ffmpeg extrai o .srt e a tradução consegue ler o resultado (sem ffmpeg o teste é pulado).
+#[tokio::test]
+async fn extracts_embedded_subtitle_from_a_real_video() {
+    let dir = std::env::temp_dir().join(format!("fluxdeck-emb-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let (srt, mkv) = (dir.join("in.srt"), dir.join("v.mkv"));
+    std::fs::write(&srt, "1\n00:00:00,000 --> 00:00:01,000\nHello there\n\n2\n00:00:01,000 --> 00:00:02,000\nGeneral Kenobi\n").unwrap();
+    let made = std::process::Command::new("ffmpeg")
+        .args(["-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=64x64:d=2", "-i"])
+        .arg(&srt)
+        .args(["-c:v", "mpeg4", "-c:s", "srt"])
+        .arg(&mkv)
+        .status()
+        .map(|s| s.success())
+        .unwrap_or(false);
+    if !made {
+        eprintln!("ffmpeg indisponível: teste pulado");
+        return;
+    }
+    let cancel = AtomicBool::new(false);
+    let out = extract_embedded(&mkv.display().to_string(), 0, &[], &cancel).await.unwrap();
+    let text = download(&out).await.unwrap(); // lê pela pasta de legendas embutidas
+    assert!(text.contains("Hello there") && text.contains("General Kenobi"), "{text}");
+    // faixa que não existe -> erro; origem inventada -> erro; arquivo fora da pasta de legendas não é lido
+    assert!(extract_embedded(&mkv.display().to_string(), 5, &[], &cancel).await.is_err());
+    assert!(extract_embedded("/nao/existe.mkv", 0, &[], &cancel).await.is_err());
+    assert!(download(&srt.display().to_string()).await.is_err());
+    let _ = std::fs::remove_dir_all(dir);
+}

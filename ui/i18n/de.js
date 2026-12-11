@@ -406,5 +406,8 @@ window.I18N.de = {
 "{n} item": "{n} Element",
 "{n} itens": "{n} Elemente",
 "https://…/manifest.json  ou  stremio://…": "https://…/manifest.json  oder  stremio://…",
-"(desativado)": "(aus)"
+"(desativado)": "(aus)",
+"Extraindo a legenda do vídeo…": "Untertitel wird aus dem Video extrahiert…",
+"Não há legenda online nem de texto no vídeo para usar como origem": "Weder ein Online-Untertitel noch ein Textuntertitel im Video als Quelle vorhanden",
+"(embutida no vídeo)": "(im Video eingebettet)"
 };

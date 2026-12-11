@@ -396,5 +396,8 @@ window.I18N.en = {
 "{n} instalados": "{n} installed",
 "{n} itens": "{n} items",
 "https://…/manifest.json  ou  stremio://…": "https://…/manifest.json  or  stremio://…",
-"(desativado)": "(off)"
+"(desativado)": "(off)",
+"Extraindo a legenda do vídeo…": "Extracting the subtitle from the video…",
+"Não há legenda online nem de texto no vídeo para usar como origem": "There is no online or text subtitle in the video to use as the source",
+"(embutida no vídeo)": "(embedded in the video)"
 };
