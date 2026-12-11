@@ -12,3 +12,19 @@
 
 # libmpv do Windows (123 MB, baixar do mpv-winbuild; veja o README)
 /src-tauri/resources/*.dll
+
+# --- segredos (adicionado na revisão pré-GitHub) ---
+.env
+.env.*
+!.env.example
+*.env.bak
+*.pem
+*.key
+*.pfx
+
+# bancos locais
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
