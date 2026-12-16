@@ -50,7 +50,7 @@ h3 { margin: 22px 0 10px; font-size: 16px; }
 .meta { display: flex; gap: 14px; flex-wrap: wrap; color: var(--mut); margin: 6px 0 10px; }
 .chip { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 2px 10px; font-size: 12px; color: var(--mut); }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
-.eps { display: grid; grid-template-columns: 1fr; gap: 6px; max-height: 340px; overflow-y: auto; }
+.eps { display: grid; grid-template-columns: 1fr; gap: 6px; }
 .ep { display: flex; gap: 12px; align-items: center; padding: 8px 10px; background: var(--card); border: 1px solid transparent; border-radius: 8px; cursor: pointer; }
 .ep:hover, .ep.sel { border-color: var(--acc); }
 .ep img { width: 96px; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; background: #000; }
